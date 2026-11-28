@@ -1107,6 +1107,7 @@ inject:
       <style>
       body{letter-spacing:.03em}
       code,pre,kbd,samp{letter-spacing:0}
+      #site-title,#blog-info .site-name{font-weight:400!important}
       :root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
       [data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
       @keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
@@ -1115,7 +1116,7 @@ inject:
       .card-widget.card-info:hover{box-shadow:none!important}
       .card-widget.card-info .avatar-img{grid-column:1;grid-row:1;margin:16px 0 0 16px;width:80px;height:80px;border-radius:14px;overflow:hidden}
       .card-widget.card-info .avatar-img img{width:80px;height:80px;object-fit:cover;border-radius:14px}
-      .card-widget.card-info .author-info-name{grid-column:2;grid-row:1;text-align:right;margin:16px 16px 0 0;font-size:1.65em;font-weight:800;line-height:1.15;color:var(--ly-card-c);animation:lyFloatUp .38s ease-out both}
+      .card-widget.card-info .author-info-name{grid-column:2;grid-row:1;text-align:right;margin:16px 16px 0 0;font-size:2.2em;font-weight:800;line-height:1.15;color:var(--ly-card-c);animation:lyFloatUp .38s ease-out both}
       .card-widget.card-info .author-info-description{grid-column:1/-1;margin-top:0;font-size:inherit}
       .card-widget.card-info .site-data{grid-column:1/-1;margin:0;padding:8px 8px;border-top:1px solid var(--ly-card-line);background:transparent;text-align:center}
       .card-widget.card-info .site-data a{color:var(--ly-card-c)!important}
