@@ -297,21 +297,24 @@ aside:
     description: |
       <div class="ly-card">
       <p class="ly-sign">被困在十七岁的夏天永远长不大的某人<br>爱好是数码、音乐和写作</p>
-      <div class="ly-links">
-      <a href="https://linsovo.github.io/"><i class="fas fa-home"></i>博客</a>
-      <a href="/archives/"><i class="fas fa-archive"></i>文章</a>
-      <a href="/about/"><i class="fas fa-user"></i>关于</a>
+      <div class="ly-seg-x">
+      <a href="/"><i class="fas fa-home"></i><strong>博客</strong></a>
+      <a href="/archives/"><i class="fas fa-archive"></i><strong>文章</strong></a>
+      <a href="/about/"><i class="fas fa-user"></i><strong>关于</strong></a>
       </div>
-      <div class="ly-rows">
-      <div class="ly-row"><i class="fas fa-venus-mars"></i><span class="k">性别</span><span class="v">男</span></div>
-      <div class="ly-row"><i class="fas fa-clock"></i><span class="k">时区</span><span class="v">UTC+8</span></div>
-      <div class="ly-row"><i class="fas fa-location-dot"></i><span class="k">所在地</span><span class="v">海南海口</span></div>
-      <div class="ly-row"><i class="fas fa-brain"></i><span class="k">MBTI</span><span class="v">ENFP-T</span></div>
-      <div class="ly-row"><i class="fas fa-graduation-cap"></i><span class="k">学校</span><span class="v">海南大学</span></div>
-      <div class="ly-row"><i class="fas fa-book-open"></i><span class="k">专业</span><span class="v">传播学 · 在读</span></div>
-      <div class="ly-row"><i class="fas fa-envelope"></i><span class="k">邮箱</span><span class="v">linsovo@qq.com</span></div>
-      <div class="ly-row"><i class="fab fa-github"></i><span class="k">GitHub</span><span class="v"><a href="https://github.com/linsovo">@linsovo</a></span></div>
-      <div class="ly-row"><i class="fab fa-bilibili"></i><span class="k">B站</span><span class="v"><a href="https://space.bilibili.com/114187952">程泠潇Lab</a></span></div>
+      <div class="ly-seg">
+      <div class="ly-frag"><i class="fas fa-venus-mars"></i><strong>性别</strong><span>男</span></div>
+      <div class="ly-frag"><i class="fas fa-clock"></i><strong>时区</strong><span>UTC+8</span></div>
+      <div class="ly-frag"><i class="fas fa-location-dot"></i><strong>所在地</strong><span>海南海口</span></div>
+      <div class="ly-frag"><i class="fas fa-brain"></i><strong>MBTI</strong><span>ENFP-T</span></div>
+      </div>
+      <div class="ly-seg">
+      <div class="ly-frag"><i class="fas fa-graduation-cap"></i><strong>海南大学</strong><span>传播学 · 在读</span></div>
+      </div>
+      <div class="ly-seg">
+      <a class="ly-frag ly-frag-link" href="mailto:linsovo@qq.com"><i class="fas fa-envelope"></i><strong>邮箱</strong><span>linsovo@qq.com</span></a>
+      <a class="ly-frag ly-frag-link" href="https://github.com/linsovo" target="_blank" rel="noopener"><i class="fab fa-github"></i><strong>GitHub</strong><span>@linsovo</span></a>
+      <a class="ly-frag ly-frag-link" href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><i class="fab fa-bilibili"></i><strong>B站</strong><span>程泠潇Lab</span></a>
       </div>
       </div>
     button:
@@ -801,23 +804,23 @@ site_verification:
 # Theme color for customize
 # Notice: color value must in double quotes like "#000" or may cause error!
 
-# theme_color:
-#   enable: true
-#   main: "#49B1F5"
-#   paginator: "#00c4b6"
-#   button_hover: "#FF7242"
-#   text_selection: "#00c4b6"
-#   link_color: "#99a9bf"
-#   meta_color: "#858585"
-#   hr_color: "#A4D8FA"
-#   code_foreground: "#F47466"
-#   code_background: "rgba(27, 31, 35, .05)"
-#   toc_color: "#00c4b6"
-#   blockquote_padding_color: "#49b1f5"
-#   blockquote_background_color: "#49b1f5"
-#   scrollbar_color: "#49b1f5"
-#   meta_theme_color_light: "ffffff"
-#   meta_theme_color_dark: "#0d0d0d"
+theme_color:
+  enable: true
+  main: "#5FA8B0"
+  paginator: "#5FA8B0"
+  button_hover: "#4B8F97"
+  text_selection: "#5FA8B0"
+  link_color: "#7EB2B8"
+  meta_color: "#859699"
+  hr_color: "#8EC3C9"
+  code_foreground: "#E07A7A"
+  code_background: "rgba(95, 168, 176, .08)"
+  toc_color: "#5FA8B0"
+  blockquote_padding_color: "#5FA8B0"
+  blockquote_background_color: "#5FA8B0"
+  scrollbar_color: "#5FA8B0"
+  meta_theme_color_light: "#ffffff"
+  meta_theme_color_dark: "#0d0d0d"
 
 # The user interface setting of category and tag page
 # Choose: index - same as Homepage UI / default - same as archives UI
@@ -867,8 +870,8 @@ beautify:
 font:
   global_font_size:
   code_font_size:
-  font_family:
-  code_font_family:
+  font_family: "'OPPO Sans 4.0', 'OPPO Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif"
+  code_font_family: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
 # Font settings for the site title and site subtitle
 blog_title_font:
@@ -954,7 +957,7 @@ clickShowText:
 # https://github.com/francoischalifour/medium-zoom
 # https://fancyapps.com/fancybox/
 # Leave it empty if you don't need lightbox
-lightbox:
+lightbox: fancybox
 
 # --------------------------------------
 # Tag Plugins settings
@@ -1051,9 +1054,9 @@ instantpage: false
 # Lazyload
 # https://github.com/verlok/vanilla-lazyload
 lazyload:
-  enable: false
+  enable: true
   # Use browser's native lazyload instead of vanilla-lazyload
-  native: false
+  native: true
   # Specify the field to use lazyload (site or post)
   field: site
   placeholder:
@@ -1099,20 +1102,44 @@ css_prefix: true
 inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
+    - <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
     - |
       <style>
-      .ly-card{text-align:left;margin:10px 0 2px;font-size:13px;line-height:1.65}
-      .ly-sign{text-align:center;opacity:.78;font-size:12.5px;margin:0 0 12px;letter-spacing:.4px}
-      .ly-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-      .ly-links a{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:8px;font-size:12.5px;border:1px solid rgba(140,140,140,.35);color:inherit;text-decoration:none;transition:all .2s}
-      .ly-links a:hover{border-color:#49b1f5;color:#49b1f5}
-      .ly-rows{display:flex;flex-direction:column}
-      .ly-row{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:6px;transition:background .2s}
-      .ly-row:hover{background:rgba(140,140,140,.12)}
-      .ly-row i{width:15px;text-align:center;opacity:.55;font-size:12px}
-      .ly-row .k{opacity:.58;white-space:nowrap}
-      .ly-row .v{margin-left:auto;text-align:right;word-break:break-all}
-      .ly-row .v a{color:#49b1f5;text-decoration:none}
+      body{letter-spacing:.03em}
+      code,pre,kbd,samp{letter-spacing:0}
+      :root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
+      [data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
+      @keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
+      @keyframes lyFadeIn{from{opacity:0}to{opacity:1}}
+      .card-widget.card-info{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:0!important;border-radius:16px!important;border:1px solid var(--ly-card-line);background:var(--ly-card-bg)!important;box-shadow:none!important;color:var(--ly-card-c);overflow:hidden}
+      .card-widget.card-info:hover{box-shadow:none!important}
+      .card-widget.card-info .avatar-img{grid-column:1;grid-row:1;margin:16px 0 0 16px;width:80px;height:80px;border-radius:14px;overflow:hidden}
+      .card-widget.card-info .avatar-img img{width:80px;height:80px;object-fit:cover;border-radius:14px}
+      .card-widget.card-info .author-info-name{grid-column:2;grid-row:1;text-align:right;margin:16px 16px 0 0;font-size:1.65em;font-weight:800;line-height:1.15;color:var(--ly-card-c);animation:lyFloatUp .38s ease-out both}
+      .card-widget.card-info .author-info-description{grid-column:1/-1;margin-top:0;font-size:inherit}
+      .card-widget.card-info .site-data{grid-column:1/-1;margin:0;padding:8px 8px;border-top:1px solid var(--ly-card-line);background:transparent;text-align:center}
+      .card-widget.card-info .site-data a{color:var(--ly-card-c)!important}
+      .card-widget.card-info .site-data .headline{color:var(--ly-card-c);opacity:.72;font-size:12px}
+      .card-widget.card-info .site-data .length-num{color:var(--ly-card-c);font-weight:700}
+      .card-widget.card-info #card-info-btn{grid-column:1/-1;margin:0!important;padding:9px 16px;border-radius:0!important;border-top:1px solid var(--ly-card-line);background:var(--ly-card-bg2)!important;color:var(--ly-card-c)!important;font-weight:700;font-size:13px;transition:background .2s}
+      .card-widget.card-info #card-info-btn:hover{background:color-mix(in srgb,var(--ly-card-c) 20%,transparent)!important}
+      .card-widget.card-info #card-info-btn::before{display:none!important}
+      .card-widget.card-info .card-info-social-icons{display:none}
+      .ly-card{text-align:left;margin:0;font-size:13px;line-height:1.55;color:var(--ly-card-c)}
+      .ly-sign{text-align:left;opacity:.82;font-size:12.5px;margin:12px 16px 14px;line-height:1.6;animation:lyFadeIn .45s ease-out both}
+      .ly-seg-x{display:flex;border-top:1px solid var(--ly-card-line);background:var(--ly-card-bg2);text-align:center}
+      .ly-seg-x a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-size:13.5px;color:var(--ly-card-c)!important;text-decoration:none;transition:background .2s}
+      .ly-seg-x a+a{border-left:1px solid var(--ly-card-div)}
+      .ly-seg-x a:hover{background:var(--ly-card-bg2)}
+      .ly-seg-x i{font-size:12.5px;opacity:.85}
+      .ly-seg{border-top:1px solid var(--ly-card-line)}
+      .ly-frag{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding:5px 16px;font-size:13px;line-height:1.4;color:var(--ly-card-c)!important;text-decoration:none}
+      .ly-frag+.ly-frag{border-top:1px solid var(--ly-card-div)}
+      .ly-frag i{width:13px;text-align:center;font-size:11.5px;opacity:.8}
+      .ly-frag strong{font-weight:700;margin-right:2px}
+      .ly-frag span{opacity:.88;word-break:break-all}
+      .ly-frag-link{transition:background .2s}
+      .ly-frag-link:hover{background:var(--ly-card-bg2)}
       .ly-sk-list,.ly-dev-list{list-style:disc;padding-left:18px;margin:4px 0 0}
       .ly-sk-list>li+li{margin-top:13px}
       .ly-sk-hd{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.5}
@@ -1138,12 +1165,6 @@ inject:
       .ly-dev-main i{width:14px;text-align:center;font-size:12px;opacity:.75}
       .ly-dev-main strong{font-weight:700;margin-right:6px}
       .ly-dev-sub{margin-top:5px;padding-left:20px;font-size:12px;opacity:.62;line-height:1.5}
-      .card-widget.card-info{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left}
-      .card-widget.card-info .avatar-img{grid-column:1;grid-row:1;margin:0;width:76px;height:76px;border-radius:14px}
-      .card-widget.card-info .avatar-img img{width:76px;height:76px;object-fit:cover;border-radius:14px}
-      .card-widget.card-info .author-info-name{grid-column:2;grid-row:1;text-align:left;margin:0;font-size:1.4em;line-height:1.2}
-      .card-widget.card-info .author-info-description{grid-column:1/-1;margin-top:14px}
-      .card-widget.card-info .site-data,.card-widget.card-info #card-info-btn,.card-widget.card-info .card-info-social-icons{grid-column:1/-1}
       .ly-two-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
       .ly-two-cards .card-widget,#recent-posts > .card-widget{background:var(--card-bg);box-shadow:var(--card-box-shadow);border-radius:8px;padding:20px 24px;margin:0;transition:all .3s}
       .ly-two-cards .card-widget:hover,#recent-posts > .card-widget:hover{box-shadow:var(--card-hover-box-shadow)}
@@ -1153,7 +1174,7 @@ inject:
       @media(max-width:768px){.ly-two-cards{grid-template-columns:1fr}}
       .ly-flinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .ly-flink{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(140,140,140,.18);color:inherit;text-decoration:none;transition:all .2s;min-width:0}
-      .ly-flink:hover{border-color:#49b1f5;color:#49b1f5;transform:translateY(-2px)}
+      .ly-flink:hover{border-color:var(--ly-accent);color:var(--ly-accent);transform:translateY(-2px)}
       .ly-flink img{width:32px;height:32px;border-radius:8px;object-fit:cover;flex:none;background:rgba(140,140,140,.12)}
       .ly-flink>div{min-width:0}
       .ly-flink-n{font-size:13px;font-weight:500}

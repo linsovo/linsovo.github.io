@@ -48,6 +48,7 @@ C:\Blog_v1\
 │   ├── about/index.md        关于页
 │   ├── categories/index.md   分类总览页（type: categories）
 │   ├── tags/index.md         标签总览页（type: tags）
+│   ├── fonts/oppo-sans/      ★ OPPO Sans 4.0 按需分片 Webfont（cn-font-split 生成）
 │   └── img/                  图片资源（头像等）
 │
 ├── public/                   ← 【禁止手改】生成的静态站点
@@ -330,3 +331,4 @@ description: 首页卡片上显示的一句话摘要
 | 2026-11-23 | 修复：favicon 404（补 `source/img/favicon.png`，由头像缩放生成）；部署提交信息乱码（`now()` 改用 Luxon token）；首篇 3 处未闭合 `<span>`；代码块语言标注 |
 | 2026-11-23 | 按实况修正手册：首页 10 篇/页、Node v24、卡片降级行为、`hexo new` 用法、PowerShell 清代理命令 |
 | 2026-11-29 | 重构「我的技能」「我的设备」卡片 UI：改为内联单色 SVG 大图标 + 渐变熟练度进度条 + 悬停气泡，阅读与写作改为无框单字大图标，设备改为两行圆点列表 |
+| 2026-11-29 | 全站切换低饱和雾青蓝主题色（`#5FA8B0`）；右侧资料卡改用分段细线+轻透色底风格；引入自托管 `OPPO Sans 4.0` 按需分片字体并微调全局字间距 |
