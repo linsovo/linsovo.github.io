@@ -186,7 +186,7 @@ if (localStorage.getItem('theme') === null && btf.activateDarkMode) {
 
 | 配置 | 值 | 位置 |
 |---|---|---|
-| 首页横幅高度 | `320px`（默认 100vh 满屏） | `index_top_img_height` |
+| 首页横幅高度 | `640px`（默认 100vh 满屏） | `index_top_img_height` |
 | 文章摘要方式 | `method: 2`（description 优先，无则截断） | `index_post_content` |
 | 代码块配色 | `darker`（适配深色页面） | `code_blocks.theme` |
 | 侧栏分类卡 | 关闭 | `card_categories.enable: false` |
