@@ -71,7 +71,7 @@ default_top_img:
 
 # The banner image of index page
 ## 留空 = 显示横幅（无背景图，用默认配色）；设为 false 则整块不渲染
-index_img:
+index_img: https://pub-0124ca7c3b2943e7af425f91247b7049.r2.dev/2026/12/b42543cc613231641e94ef578be08713.jpg
 
 # The banner image of archive page
 archive_img:
@@ -1107,7 +1107,7 @@ inject:
       <style>
       body{letter-spacing:.03em}
       code,pre,kbd,samp{letter-spacing:0}
-      #site-title,#blog-info .site-name{font-weight:500!important}
+      #site-title,#blog-info .site-name{font-weight:550!important}
       :root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
       [data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
       @keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
