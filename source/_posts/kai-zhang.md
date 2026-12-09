@@ -16,9 +16,9 @@ LiNSO ARCHIVE欢迎您来~
 
 从我记忆中接触互联网开始，就一直很想搭建一个属于自己的网站。从2010s的QQ空间到2020s的朋友圈也是记录了不少我的审美变迁和黑历史（捂脸）。
 
-在世界第一可爱哈士奇Siaospeed宝那里学习了一些网站搭建基础知识，于是这个网站就这样上线了！
+学习了一些网站搭建基础知识之后，这个网站就这样上线了！
 
-特别鸣谢：**<span style="color:#4D6BFE">Deepseek V4.1 Flash 1017</span>** & **<span style="color:#14B8A6">Siaospeed</span>** & **<span style="color:#ED1C24">Advanced Micro Devices, Inc.</span>**
+特别鸣谢：**<span style="color:#4D6BFE">Deepseek V4.1 Flash 1017</span>** & **<span style="color:#ED1C24">Advanced Micro Devices, Inc.</span>**
 
 ## 吾乃何许人也？
 
@@ -29,14 +29,12 @@ LiNSO ARCHIVE欢迎您来~
 - 半途而废大赛第一名（包括但不限于K-Pop练习生/NOIPer/公众号写手/Coser/甜品摊摊主/播音生/e.t.c）
 - 获得**T1.5**评级次数的评级中获得**T0**（名言之“…其次是linsovo同学做的不错，但是！别骄傲！”）
 - 因为喜欢数码评测被给打成顺直，因为喜欢在评测视频里使用欧美娟meme被直男打成LGBT入侵
-- 性取向是Siaospeed
 
 经历：
 - 2009年第一次接触互联网赶上了非主流末期，小时候吵着要开黄钻把自己的QQ秀染成白毛
 - 2017年拿下了全湖北第一个Scratch国奖，现在的编程水平大概也是这样
 - 2020年开始幻想自己成为K-Pop Idol于是向乐华韩国、Starship、Woollim等小公司猛投简历，对自己有较为清晰的认知
 - 2021-2025年只上了两年高中，但是在最后一个月爆发了某种神秘的力量来到全世界增速第一的211
-- 2026年很难想象我和Siaospeed是因为兄弟你也玩这个认识的
 
 ## Subscribe & Update
 
