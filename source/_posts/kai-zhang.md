@@ -18,7 +18,7 @@ LiNSO ARCHIVE欢迎您来~
 
 学习了一些网站搭建基础知识之后，这个网站就这样上线了！
 
-特别鸣谢：**<span style="color:#4D6BFE">Deepseek V4.1 Flash 1017</span>** & **<span style="color:#ED1C24">Advanced Micro Devices, Inc.</span>**
+特别鸣谢：**<span style="color:#4D6BFE">Deepseek V4.1 Flash 1017</span>** & **<span style="background:linear-gradient(90deg,#4285F4,#9B72CB,#D96570);-webkit-background-clip:text;color:transparent">Gemini 4 Neon</span>** & **<span style="color:#ED1C24">Advanced Micro Devices, Inc.</span>**
 
 ## 吾乃何许人也？
 
