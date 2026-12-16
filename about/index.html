@@ -193,8 +193,13 @@
 }</script><link rel="stylesheet" href="/fonts/oppo-sans/result.css"><style>
 body{letter-spacing:.03em}
 code,pre,kbd,samp{letter-spacing:0}
-#site-title,#blog-info .site-name{font-weight:550!important}
-#page-header.full_page{height:450px!important}
+#site-title,#blog-info .site-name{font-weight:500!important}
+#page-header.full_page{height:220px!important}
+#page-header.full_page #scroll-down{display:none!important}
+[data-theme="dark"] body{background:#080a0b}
+[data-theme="dark"] .layout{max-width:1360px}
+.layout{max-width:1360px;padding:28px 20px!important}
+[data-theme="dark"] #aside-content .card-widget:not(.card-info),[data-theme="dark"] .ly-two-cards .card-widget,[data-theme="dark"] #recent-posts > .card-widget,[data-theme="dark"] #recent-posts .recent-post-items{background:#0e1113!important;border:1px solid rgba(169,211,216,.11)!important;box-shadow:none!important;border-radius:12px!important}
 :root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
 [data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
 @keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
@@ -280,14 +285,36 @@ code,pre,kbd,samp{letter-spacing:0}
 #recent-posts .recent-post-item .article-meta-wrap{margin:0!important;font-size:12px!important;flex:none;white-space:nowrap;opacity:.68}
 #recent-posts .recent-post-item .article-meta-label{display:none}
 @media(max-width:640px){#recent-posts .recent-post-item .recent-post-info{flex-direction:column;align-items:flex-start;gap:4px;padding:11px 16px!important}#recent-posts .recent-post-item .article-title{white-space:normal}}
+/* 首页文章列表：最新 3 篇 + 首篇略微突出 */
+body.ly-home #recent-posts .recent-post-item:nth-child(n+5){display:none!important}
+body.ly-home #recent-posts #pagination{display:none!important}
+.ly-posts-hd{display:flex;align-items:baseline;justify-content:space-between;padding:14px 22px 10px;border-bottom:1px solid var(--ly-card-div)}
+.ly-posts-hd strong{font-size:15.5px;font-weight:600}
+.ly-posts-hd a{font-size:12.5px;opacity:.68;transition:color .2s,opacity .2s}
+.ly-posts-hd a:hover{color:var(--ly-accent);opacity:1}
+body.ly-home #recent-posts .recent-post-item:nth-child(2) .article-title{font-size:16.5px!important;font-weight:600}
+/* 关于泠潇（正经版 / 不正经版切换卡） */
+.ly-about-wrap{position:relative}
+.ly-about-tabs{display:inline-flex;gap:12px;margin-bottom:10px;font-size:12.5px}
+.ly-about-tabs button{background:none;border:none;border-bottom:1.5px solid transparent;padding:0 0 2px;color:inherit;opacity:.55;cursor:pointer;font-family:inherit;transition:all .2s}
+.ly-about-tabs button.active{color:var(--ly-accent);opacity:1;font-weight:600;border-bottom-color:var(--ly-accent)}
+.ly-about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;font-size:13px;line-height:1.68}
+.ly-about-ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.ly-about-ul li::before{content:"· ";color:var(--ly-accent);font-weight:700}
+.ly-about-edu{border-left:1px solid var(--ly-card-div);padding-left:14px;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.ly-about-note{opacity:.62;font-size:12px}
+.ly-hidden{display:none!important}
+@media(max-width:768px){.ly-about-grid{grid-template-columns:1fr}.ly-about-edu{border-left:none;border-top:1px solid var(--ly-card-div);padding:10px 0 0}}
+/* 侧栏友链单列紧凑显示 */
+#aside-content .ly-flinks{grid-template-columns:1fr}
 /* 公告图标与深色模式页脚配色 */
 .card-announcement .item-headline i{color:var(--ly-accent)!important}
-[data-theme="dark"] #footer{background:#141718;border-top:1px solid rgba(169,211,216,.14)}
-[data-theme="dark"] #footer>*{color:rgba(255,255,255,.58)}
+[data-theme="dark"] #footer{background:#0b0e10;border-top:1px solid rgba(169,211,216,.12)}
+[data-theme="dark"] #footer>*{color:rgba(255,255,255,.55)}
 [data-theme="dark"] #footer a{color:rgba(255,255,255,.68)}
 [data-theme="dark"] #footer a:hover{color:var(--ly-accent)}
-/* 详情页隐藏技能/设备/友链卡（首页被 JS 搬走后不受影响） */
-#aside-content > .card-skill,#aside-content > .card-device,#aside-content > .card-links{display:none}
+/* 详情页隐藏关于/技能/设备卡（首页被 JS 搬走后不受影响；友链常驻右侧栏） */
+#aside-content > .card-about-home,#aside-content > .card-skill,#aside-content > .card-device{display:none}
 </style>
 <script>
 (function () {
@@ -341,7 +368,41 @@ code,pre,kbd,samp{letter-spacing:0}
 <a class="ly-frag ly-frag-link" href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><i class="fab fa-bilibili"></i><strong>B站</strong><span>程泠潇Lab</span></a>
 </div>
 </div>
-</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://space.bilibili.com/114187952"><i class="fab fa-bilibili"></i><span>关注泠潇谢谢喵</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/linsovo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:linsovo@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">泠潇更(mō)新(yú)中……<br>梦想是睡到自然醒(。-ω-)zzz</div></div><div class="card-widget card-skill" id="card-skill"><div class="item-headline"><i class="fas fa-tools"></i><span>我的技能</span></div><div class="item-content"><ul class="ly-sk-list">
+</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://space.bilibili.com/114187952"><i class="fab fa-bilibili"></i><span>关注泠潇谢谢喵</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/linsovo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:linsovo@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">泠潇更(mō)新(yú)中……<br>梦想是睡到自然醒(。-ω-)zzz</div></div><div class="card-widget card-about-home" id="card-about-home"><div class="item-headline"><i class="fas fa-id-card"></i><span>关于泠潇</span></div><div class="item-content"><div class="ly-about-wrap" id="lyAboutHome">
+  <div class="ly-about-tabs">
+    <button type="button" class="active" data-ly-mode="serious">正经版</button>
+    <button type="button" data-ly-mode="starter">不正经版</button>
+  </div>
+  <div class="ly-about-pane" data-ly-pane="serious">
+    <div class="ly-about-grid">
+      <ul class="ly-about-ul">
+        <li><strong>【优秀率拯救计划】</strong> 从现在到 2027.2 疯狂肝作业和补课</li>
+        <li><strong>【B站诈尸中】</strong> 缺钱了，我要狠狠恰米</li>
+        <li>曾任 HMIC 栏目执行编导，擅长视频全流程与台式机/手机维护。</li>
+      </ul>
+      <div class="ly-about-edu">
+        <div><strong>2021–2025</strong> 襄阳市第五中学</div>
+        <div><strong>2025–至今</strong> 海南大学 · 传播学</div>
+        <div class="ly-about-note">按时间排序，按含金量得重排一遍。</div>
+      </div>
+    </div>
+  </div>
+  <div class="ly-about-pane ly-hidden" data-ly-pane="starter">
+    <div class="ly-about-grid">
+      <ul class="ly-about-ul">
+        <li><strong>最爱钻研数码的文科生</strong>：倒卖二手机获没收板凳半个月大礼包</li>
+        <li><strong>半途而废大赛第一名</strong>：K-Pop 练习生 / NOIPer / 播音生等</li>
+        <li><strong>更新频率</strong>：长得像罗小黑战记，停更半年腹泻式更新</li>
+      </ul>
+      <div class="ly-about-edu">
+        <div><strong>2009</strong> 吵着开黄钻染白毛 QQ 秀</div>
+        <div><strong>2017</strong> 全湖北第一个 Scratch 国奖</div>
+        <div class="ly-about-note"><code>cout&lt;&lt;"Hello World!"; Commit?(Y/N) y_</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="card-widget card-skill" id="card-skill"><div class="item-headline"><i class="fas fa-tools"></i><span>我的技能</span></div><div class="item-content"><ul class="ly-sk-list">
 <li>
 <span class="ly-sk-hd"><i class="fas fa-film"></i><strong>视听语言</strong></span>
 <div class="ly-sk-grid">
@@ -411,66 +472,48 @@ code,pre,kbd,samp{letter-spacing:0}
 </div>
 </a>
 </div>
-</div></div><div class="sticky_layout"><div class="card-widget card-archives">
-    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/12/">
-            <span class="card-archive-list-date">
-              十二月 2026
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/04/">
-            <span class="card-archive-list-date">
-              四月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/03/">
-            <span class="card-archive-list-date">
-              三月 2025
-            </span>
-            <span class="card-archive-list-count">2</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2005/12/">
-            <span class="card-archive-list-date">
-              十二月 2005
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-16T05:46:23.098Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 泠潇</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script>
+</div></div><div class="sticky_layout"><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-16T17:54:27.298Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 泠潇</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script>
 (function () {
   function moveCards() {
+    var isHome = location.pathname === '/' || location.pathname === '/index.html'
+    document.body.classList.toggle('ly-home', isHome)
     var rp = document.getElementById('recent-posts')
+    var a = document.getElementById('card-about-home')
     var s = document.getElementById('card-skill')
     var d = document.getElementById('card-device')
-    var l = document.getElementById('card-links')
-    if (!rp || !s || !d) return
-    var wrap = document.getElementById('ly-two-cards')
-    if (!wrap) {
-      wrap = document.createElement('div')
-      wrap.id = 'ly-two-cards'
-      wrap.className = 'ly-two-cards'
-      rp.appendChild(wrap)
+    if (!rp || !isHome) return
+    var items = rp.querySelector('.recent-post-items')
+    if (items && !items.querySelector('.ly-posts-hd')) {
+      var hd = document.createElement('div')
+      hd.className = 'ly-posts-hd'
+      hd.innerHTML = '<strong>最新文章</strong><a href="/archives/">全部归档 ↗</a>'
+      items.insertBefore(hd, items.firstChild)
     }
-    if (s.parentNode !== wrap) wrap.appendChild(s)
-    if (d.parentNode !== wrap) wrap.appendChild(d)
-    if (l && l.previousElementSibling !== wrap) wrap.parentNode.insertBefore(l, wrap.nextSibling)
+    if (a && a.parentNode !== rp) rp.appendChild(a)
+    if (s && d) {
+      var wrap = document.getElementById('ly-two-cards')
+      if (!wrap) {
+        wrap = document.createElement('div')
+        wrap.id = 'ly-two-cards'
+        wrap.className = 'ly-two-cards'
+        rp.appendChild(wrap)
+      }
+      if (s.parentNode !== wrap) wrap.appendChild(s)
+      if (d.parentNode !== wrap) wrap.appendChild(d)
+    }
+    var aboutWrap = document.getElementById('lyAboutHome')
+    if (aboutWrap && !aboutWrap.dataset.bound) {
+      aboutWrap.dataset.bound = '1'
+      var btns = aboutWrap.querySelectorAll('[data-ly-mode]')
+      var panes = aboutWrap.querySelectorAll('[data-ly-pane]')
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-ly-mode')
+          btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-ly-mode') === mode) })
+          panes.forEach(function (p) { p.classList.toggle('ly-hidden', p.getAttribute('data-ly-pane') !== mode) })
+        })
+      })
+    }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', moveCards)
