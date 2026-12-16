@@ -191,7 +191,7 @@ if (localStorage.getItem('theme') === null && btf.activateDarkMode) {
 | 代码块配色 | `darker`（适配深色页面） | `code_blocks.theme` |
 | 侧栏分类卡 | 关闭 | `card_categories.enable: false` |
 | 侧栏标签卡 | 关闭 | `card_tags.enable: false` |
-| 侧栏最新文章 | 3 篇 | `card_recent_post.limit: 3` |
+| 侧栏最新文章 | 关闭 | `card_recent_post.enable: false` |
 | 首页文章数 | 10 篇/页（与归档一致） | `_config.yml` → `index_generator.per_page` |
 | 站内搜索 | 本地搜索（`local_search`） | `search.use` + `hexo-generator-searchdb` |
 | 访问统计 | 不蒜子 | `busuanzi`（默认开启） |
@@ -332,3 +332,4 @@ description: 首页卡片上显示的一句话摘要
 | 2026-11-23 | 按实况修正手册：首页 10 篇/页、Node v24、卡片降级行为、`hexo new` 用法、PowerShell 清代理命令 |
 | 2026-11-29 | 重构「我的技能」「我的设备」卡片 UI：改为内联单色 SVG 大图标 + 渐变熟练度进度条 + 悬停气泡，阅读与写作改为无框单字大图标，设备改为两行圆点列表 |
 | 2026-11-29 | 全站切换低饱和雾青蓝主题色（`#5FA8B0`）；右侧资料卡改用分段细线+轻透色底风格；引入自托管 `OPPO Sans 4.0` 按需分片字体并微调全局字间距 |
+| 2026-12-16 | 深色模式页脚改为暗雾青灰底+细顶边；公告卡喇叭图标改用主题雾青蓝色；关闭侧栏「最新文章」卡片 |
