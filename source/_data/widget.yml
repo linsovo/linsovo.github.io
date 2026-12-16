@@ -6,6 +6,46 @@
 # ============================================================
 
 top:
+  - class_name: card-about-home
+    id_name: card-about-home
+    name: 关于泠潇
+    icon: fas fa-id-card
+    html: |
+      <div class="ly-about-wrap" id="lyAboutHome">
+        <div class="ly-about-tabs">
+          <button type="button" class="active" data-ly-mode="serious">正经版</button>
+          <button type="button" data-ly-mode="starter">不正经版</button>
+        </div>
+        <div class="ly-about-pane" data-ly-pane="serious">
+          <div class="ly-about-grid">
+            <ul class="ly-about-ul">
+              <li><strong>【优秀率拯救计划】</strong> 从现在到 2027.2 疯狂肝作业和补课</li>
+              <li><strong>【B站诈尸中】</strong> 缺钱了，我要狠狠恰米</li>
+              <li>曾任 HMIC 栏目执行编导，擅长视频全流程与台式机/手机维护。</li>
+            </ul>
+            <div class="ly-about-edu">
+              <div><strong>2021–2025</strong> 襄阳市第五中学</div>
+              <div><strong>2025–至今</strong> 海南大学 · 传播学</div>
+              <div class="ly-about-note">按时间排序，按含金量得重排一遍。</div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-about-pane ly-hidden" data-ly-pane="starter">
+          <div class="ly-about-grid">
+            <ul class="ly-about-ul">
+              <li><strong>最爱钻研数码的文科生</strong>：倒卖二手机获没收板凳半个月大礼包</li>
+              <li><strong>半途而废大赛第一名</strong>：K-Pop 练习生 / NOIPer / 播音生等</li>
+              <li><strong>更新频率</strong>：长得像罗小黑战记，停更半年腹泻式更新</li>
+            </ul>
+            <div class="ly-about-edu">
+              <div><strong>2009</strong> 吵着开黄钻染白毛 QQ 秀</div>
+              <div><strong>2017</strong> 全湖北第一个 Scratch 国奖</div>
+              <div class="ly-about-note"><code>cout&lt;&lt;"Hello World!"; Commit?(Y/N) y_</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
   - class_name: card-skill
     id_name: card-skill
     name: 我的技能
