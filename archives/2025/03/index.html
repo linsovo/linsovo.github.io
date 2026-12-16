@@ -192,12 +192,25 @@
 body{letter-spacing:.03em}
 code,pre,kbd,samp{letter-spacing:0}
 #site-title,#blog-info .site-name{font-weight:500!important}
-#page-header.full_page{height:220px!important}
+/* 方案 3：雾青极光轻横幅（替代默认星空大图）+ 左对齐标题 */
+#page-header.full_page{height:210px!important;background-image:radial-gradient(65% 120% at 18% 0%,rgba(95,168,176,.26),transparent 68%),radial-gradient(50% 100% at 84% 10%,rgba(62,102,138,.2),transparent 66%),linear-gradient(180deg,#0b1014 0%,#080a0b 100%)!important;border-bottom:1px solid rgba(169,211,216,.11)}
+[data-theme="light"] #page-header.full_page{background-image:radial-gradient(65% 120% at 18% 0%,rgba(61,133,142,.15),transparent 68%),linear-gradient(180deg,#e7eff1 0%,#f6f8f8 100%)!important;border-bottom:1px solid rgba(43,94,102,.12)}
+[data-theme="light"] #page-header.full_page #site-title,[data-theme="light"] #page-header.full_page #site-subtitle,[data-theme="light"] #page-header.full_page #nav a{color:#142023!important;text-shadow:none!important}
+#page-header.full_page::before{display:none!important}
 #page-header.full_page #scroll-down{display:none!important}
+#page-header.full_page #site-info{top:46%!important;width:min(94vw,1360px)!important;left:50%!important;transform:translateX(-50%)!important;padding:0 20px!important;text-align:left!important}
+#page-header.full_page #site-title{font-size:clamp(30px,3.4vw,42px)!important;letter-spacing:.05em;text-shadow:none!important}
+#page-header.full_page #site-subtitle{margin-top:6px;font-size:14.5px!important;opacity:.75;text-shadow:none!important}
 [data-theme="dark"] body{background:#080a0b}
-[data-theme="dark"] .layout{max-width:1360px}
-.layout{max-width:1360px;padding:28px 20px!important}
-[data-theme="dark"] #aside-content .card-widget:not(.card-info),[data-theme="dark"] .ly-two-cards .card-widget,[data-theme="dark"] #recent-posts > .card-widget,[data-theme="dark"] #recent-posts .recent-post-items{background:#0e1113!important;border:1px solid rgba(169,211,216,.11)!important;box-shadow:none!important;border-radius:12px!important}
+.layout{max-width:1360px!important;padding:28px 20px!important}
+[data-theme="dark"] #aside-content .card-widget:not(.card-info){background:#0e1113!important;border:1px solid rgba(169,211,216,.11)!important;box-shadow:none!important;border-radius:12px!important}
+/* 首页左侧彻底去框化（还原方案 3 杂志通透感） */
+body.ly-home #recent-posts .recent-post-items,body.ly-home #recent-posts > .card-widget,body.ly-home .ly-two-cards .card-widget{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+body.ly-home #recent-posts > .card-widget{margin-top:28px!important}
+body.ly-home .ly-two-cards{gap:28px!important;margin-top:28px!important}
+body.ly-home .ly-two-cards .item-headline,body.ly-home #recent-posts > .card-widget .item-headline{padding:0 0 8px!important;margin-bottom:12px!important;border-bottom:1px solid var(--ly-card-div);font-size:16px!important;font-weight:600}
+body.ly-home #recent-posts .recent-post-item .recent-post-info{padding:12px 10px!important;margin:0 -10px;border-radius:10px;flex-wrap:wrap}
+body.ly-home #recent-posts .recent-post-item:nth-child(2) .content{display:block!important;flex-basis:100%;margin-top:5px!important;font-size:13px!important;line-height:1.6!important;opacity:.72;-webkit-line-clamp:2!important}
 :root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
 [data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
 @keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
@@ -286,7 +299,7 @@ code,pre,kbd,samp{letter-spacing:0}
 /* 首页文章列表：最新 3 篇 + 首篇略微突出 */
 body.ly-home #recent-posts .recent-post-item:nth-child(n+5){display:none!important}
 body.ly-home #recent-posts #pagination{display:none!important}
-.ly-posts-hd{display:flex;align-items:baseline;justify-content:space-between;padding:14px 22px 10px;border-bottom:1px solid var(--ly-card-div)}
+.ly-posts-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--ly-card-div)}
 .ly-posts-hd strong{font-size:15.5px;font-weight:600}
 .ly-posts-hd a{font-size:12.5px;opacity:.68;transition:color .2s,opacity .2s}
 .ly-posts-hd a:hover{color:var(--ly-accent);opacity:1}
@@ -450,7 +463,7 @@ body.ly-home #recent-posts .recent-post-item:nth-child(2) .article-title{font-si
 </div>
 </a>
 </div>
-</div></div><div class="sticky_layout"><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-16T17:54:27.298Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 泠潇</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script>
+</div></div><div class="sticky_layout"><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-16T18:07:13.279Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 泠潇</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script>
 (function () {
   function moveCards() {
     var isHome = location.pathname === '/' || location.pathname === '/index.html'
