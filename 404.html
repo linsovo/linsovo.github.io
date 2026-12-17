@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-skin="colorful" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 找不到文件 — LiNSO ARCHIVE 98</title>
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
+  <link rel="stylesheet" href="/css/win98-home.css">
+  <style>
+    body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-win98);-webkit-font-smoothing:none}
+    .e404-win{width:min(94vw,520px);border:2px outset var(--line-hi);background:var(--panel);box-shadow:6px 6px 0 rgba(0,0,0,.48)}
+    [data-mode="light"] .e404-win{background:#c0c0c0;border-color:#fff}
+    .e404-body{padding:20px 22px 18px}
+    .e404-top{display:flex;align-items:flex-start;gap:16px}
+    .e404-top img{width:40px;height:40px;image-rendering:pixelated;flex:none;margin-top:2px}
+    .e404-code{font-size:22px;font-weight:700;line-height:1.2;color:var(--accent-hi)}
+    [data-mode="light"] .e404-code{color:#000080}
+    .e404-msg{margin-top:8px;font-size:13px;line-height:1.7;color:var(--text)}
+    .e404-path{margin-top:10px;padding:6px 10px;border:2px inset var(--line-hi);background:#141414;font-size:12px;color:#58b4ff;word-break:break-all}
+    [data-mode="light"] .e404-path{background:#fff;border-color:#808080;color:#0044cc}
+    .e404-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <main class="e404-win">
+    <div class="y2k-titlebar">
+      <div class="y2k-tb-left">
+        <img src="/img/win98/win98-flag-0.png" alt="">
+        <span class="y2k-tb-title">C:\LiNSO_ARCHIVE\404.exe — 找不到文件</span>
+      </div>
+      <div class="w98-controls" aria-hidden="true">
+        <a class="w98-btn" href="/" title="返回主页"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></a>
+      </div>
+    </div>
+    <div class="e404-body">
+      <div class="e404-top">
+        <img src="/img/win98/msg-error.png" alt="错误">
+        <div style="min-width:0;flex:1">
+          <div class="e404-code">404 NOT FOUND</div>
+          <p class="e404-msg">Windows 找不到你请求的页面。<br>请确认路径拼写正确，或该文件已遗失在十七岁的夏天。</p>
+          <div class="e404-path" id="errPath">C:\LiNSO_ARCHIVE\...</div>
+        </div>
+      </div>
+      <div class="e404-foot">
+        <button class="y2k-btn" type="button" onclick="history.back()">返回上一页 (B)</button>
+        <a class="y2k-btn" href="/archives/">查看归档 (A)</a>
+        <a class="y2k-btn l-btn-pri" href="/">返回主页 (H)</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function(){
+      try{
+        var m=localStorage.getItem('win98-mode')||'dark';
+        document.documentElement.setAttribute('data-mode',m);
+      }catch(_){}
+      var el=document.getElementById('errPath');
+      if(el) el.textContent='路径：'+location.pathname;
+    })();
+  </script>
+</body>
+</html>

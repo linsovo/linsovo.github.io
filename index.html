@@ -1,562 +1,1184 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>LiNSO ARCHIVE - 数码评测/技术分享/碎碎念</title><meta name="author" content="泠潇"><meta name="copyright" content="泠潇"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="LiNSO ARCHIVE —— 用来记录泠潇的一些技术与日常以及5%的碎碎念">
-<meta property="og:type" content="website">
-<meta property="og:title" content="LiNSO ARCHIVE">
-<meta property="og:url" content="https://linsovo.github.io/index.html">
-<meta property="og:site_name" content="LiNSO ARCHIVE">
-<meta property="og:description" content="LiNSO ARCHIVE —— 用来记录泠潇的一些技术与日常以及5%的碎碎念">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://linsovo.github.io/img/mayadajie.jpg">
-<meta property="article:author" content="泠潇">
-<meta property="article:tag" content="泠潇,LINSO,博客,技术,随笔">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://linsovo.github.io/img/mayadajie.jpg"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "LiNSO ARCHIVE",
-  "alternateName": [
-    "数码评测/技术分享/碎碎念",
-    "linsovo.github.io"
-  ],
-  "url": "https://linsovo.github.io/"
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://linsovo.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
+<!DOCTYPE html>
+<html lang="zh-CN" data-skin="colorful" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiNSO ARCHIVE 98 — 数码评测/技术分享/碎碎念</title>
+  <meta name="description" content="请不要害怕让我们相遇的这个世界">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
+  <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
+  <link rel="stylesheet" href="/css/win98-home.css">
+  <link rel="stylesheet" href="/css/wmp64.css">
+</head>
+<body>
+  <!-- Fast Win98 Welcome Login Splash (Plays once per browser session, ~1.1s, click/key to skip) -->
+  <div class="w98-boot" id="w98Boot" aria-hidden="true">
+    <div class="w98-boot-win">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">欢迎使用 LiNSO ARCHIVE 98</span>
+        </div>
+      </div>
+      <div class="w98-boot-body">
+        <img src="/img/win98/win98-flag.png" alt="">
+        <div style="flex:1;min-width:0">
+          <div class="w98-boot-hd">正在登录到 LiNSO-Workstation ...</div>
+          <div class="w98-boot-sub" id="bootStatus">正在加载个人桌面与 2005 时代组件</div>
+          <div class="w98-boot-bar"><i id="bootBarFill"></i></div>
+        </div>
+      </div>
+      <div class="w98-boot-skip">点击屏幕或按任意键立即跳过 &gt;&gt;</div>
+    </div>
+  </div>
+
+  <div class="y2k-frame">
+    <!-- Authentic Win98 Titlebar -->
+    <div class="y2k-titlebar" id="mainTitlebar" title="双击打开 winver.exe 彩蛋">
+      <div class="y2k-tb-left">
+        <img src="/img/win98/win98-flag-0.png" alt="">
+        <span class="y2k-tb-title">LiNSO_ARCHIVE.exe</span>
+        <span class="y2k-tb-status">— 泠潇更(mō)新(yú)中…… 梦想是睡到自然醒(。-ω-)zzz</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;flex:none">
+        <div class="tb-switches" aria-label="切换显示模式">
+          <button class="tb-sw" id="modeToggleBtn" type="button" title="切换开关灯模式">(つω⊂) 开灯</button>
+        </div>
+        <div class="w98-controls">
+          <button class="w98-btn" id="mainMinBtn" type="button" title="最小化到任务栏">
+            <svg viewBox="0 0 9 9" fill="#000"><rect x="1" y="7" width="6" height="2"/></svg>
+          </button>
+          <button class="w98-btn" id="mainMaxBtn" type="button" title="最大化 / 还原">
+            <svg viewBox="0 0 9 9" fill="#000"><path d="M0 0h9v9H0V0zm1 2v6h7V2H1z"/></svg>
+          </button>
+          <button class="w98-btn" id="mainCloseBtn" type="button" title="关闭窗口">
+            <svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classic Win98 Menu Bar (In-Page Section Jump + Search + Light Switch) -->
+    <nav class="w98-menubar" aria-label="窗口菜单">
+      <a href="#postsBlock">文档(<u>A</u>)</a>
+      <a href="#skillsBlock">技能(<u>K</u>)</a>
+      <a href="#devicesBlock">设备(<u>D</u>)</a>
+      <a href="#friendsBlock">友链(<u>L</u>)</a>
+      <a href="javascript:void(0)" id="menuSearchBtn">搜索(<u>F</u>)</a>
+      <a href="javascript:void(0)" id="menuLightSwitch">开关灯(<u>T</u>)</a>
+      <a href="javascript:void(0)" id="menuWinverBtn">关于(<u>H</u>)</a>
+      <a href="javascript:void(0)" id="menuRebootBtn">重启(<u>R</u>)</a>
+    </nav>
+
+    <!-- Scheme A: Win98 Icon Toolbar (Site Pages + Categories + Tags + Search) -->
+    <div class="w98-toolbar" role="toolbar" aria-label="快捷工具栏">
+      <a class="w98-tbtn w98-tbtn-hi" href="/about/">
+        <img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span>
+      </a>
+      <a class="w98-tbtn w98-tbtn-hi" href="/posts/kai-zhang/">
+        <img src="/img/win98/write_wordpad-0.png" alt=""><span>开篇自述 · 碎碎念</span>
+      </a>
+      <span class="w98-tsep" aria-hidden="true"></span>
+      <a class="w98-tbtn" href="/archives/">
+        <img src="/img/win98/directory_open_file_mydocs-4.png" alt=""><span>全部文章 (6)</span>
+      </a>
+      <a class="w98-tbtn" href="/categories/">
+        <img src="/img/win98/book.png" alt=""><span>分类</span>
+      </a>
+      <a class="w98-tbtn" href="/tags/">
+        <img src="/img/win98/badge.png" alt=""><span>标签</span>
+      </a>
+      <span class="w98-tsep" aria-hidden="true"></span>
+      <button class="w98-tbtn" id="openSearchBtn" type="button" title="站内搜索 (Ctrl+K)">
+        <img src="/img/win98/search.png" alt=""><span>搜索</span>
+      </button>
+    </div>
+
+    <!-- Hero Header: Live Scrolling Typewriter Subtitle + QQ 2005 Card -->
+    <header class="y2k-hero">
+      <div>
+        <h1 class="y2k-h1">LiNSO ARCHIVE</h1>
+        <div class="y2k-typed-row">
+          <span id="typedText">请不要害怕这个让我们相遇的世界</span><span class="y2k-caret" aria-hidden="true"></span>
+        </div>
+        <p class="y2k-tagline">数码评测 / 硬件折腾 / 碎碎念</p>
+      </div>
+
+      <!-- QQ 2005 Classic Profile Card -->
+      <aside class="qq08-card" tabindex="0">
+        <div class="qq08-bar">
+          <span>QQ 2005 · 个人资料</span>
+          <span class="qq08-online" id="qqStatusToggle" title="点击切换 QQ 在线状态"><i id="qqStatusDot"></i><span id="qqStatusTxt">在线</span></span>
+        </div>
+        <div class="qq08-main">
+          <div class="qq08-avatar"><img src="/img/mayadajie.jpg" alt="泠潇"></div>
+          <div style="min-width:0">
+            <div class="qq08-name-row">
+              <span class="qq08-name">泠潇</span>
+              <span class="qq08-lvl-icons" title="QQ等级：1皇冠 2月亮 3星星 (Lv.75)">
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="皇冠"><path fill="#b45309" d="M1 3h1v1h1v1h1V3h1V2h2v1h1v2h1V4h1V3h1v7H1V3z"/><path fill="#facc15" d="M2 5h1v1h2V4h2v2h2V5h1v4H2V5z"/><rect x="5" y="6" width="2" height="2" fill="#dc2626"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="月亮"><path fill="#b45309" d="M5 1h4v1H8v1H7v2h1v2h1v1h1v1H9v1H5V9H4V8H3V4h1V2h1V1z"/><path fill="#fde047" d="M5 2h2v1H6v2H5v2h1v1h2v1H5V8H4V4h1V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="月亮"><path fill="#b45309" d="M5 1h4v1H8v1H7v2h1v2h1v1h1v1H9v1H5V9H4V8H3V4h1V2h1V1z"/><path fill="#fde047" d="M5 2h2v1H6v2H5v2h1v1h2v1H5V8H4V4h1V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+              </span>
+            </div>
+            <p class="qq08-sign">被困在十七岁的夏天永远长不大的某人，<br>爱好是数码、音乐和写作</p>
+            <div class="qq08-hint">◂ 悬停查看详细资料</div>
+          </div>
+        </div>
+        <div class="qq08-drawer">
+          <div class="qq08-drawer-hd">详细资料</div>
+          <div class="qq08-drawer-grid">
+            <div class="qq08-field"><img src="/img/win98/users-2.png" alt=""><b>性别</b>男</div>
+            <div class="qq08-field"><img src="/img/win98/clock.png" alt=""><b>时区</b>UTC+8</div>
+            <div class="qq08-field"><img src="/img/win98/world.png" alt=""><b>所在地</b>海南海口</div>
+            <div class="qq08-field"><img src="/img/win98/badge.png" alt=""><b>MBTI</b>ENFP-T</div>
+            <div class="qq08-field"><img src="/img/win98/book.png" alt=""><b>学校</b>海南大学 · 传播学（在读）</div>
+          </div>
+        </div>
+        <div class="qq08-foot">
+          <a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt=""><span>邮箱</span></a>
+          <a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt=""><span>GitHub</span></a>
+          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/tv.png" alt=""><span>B站 · 程泠潇Lab</span></a>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Main Two-Column MDI Workspace: 4 Authentic Win98 Sub-Windows -->
+    <div class="y2k-body">
+      <div class="y2k-col">
+        <!-- Sub-Window 1: My Documents -->
+        <section class="w98-subwin" id="postsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/directory_open_file_mydocs-4.png" alt="">
+              <span>我的文档</span>
+            </span>
+            <a class="w98-sw-link" href="/archives/">全部归档 (6) &gt;&gt;</a>
+          </div>
+          <div class="w98-sw-body">
+            <article class="y2k-post" data-pid="0">
+              <div class="y2k-post-top"><h3>LiNSO ARCHIVE 98 v2.0 SE 上线日志：把博客装回 2005 年的显像管里啦 ^^</h3><span class="y2k-post-date">2026-12-18</span></div>
+              <p>熬到凌晨四点，终于把小站彻底装修成了 Windows 98 SE × QQ 2005！带开机滴声、WMP 6.4 和一堆彩蛋，快来玩~</p>
+            </article>
+            <article class="y2k-post" data-pid="1">
+              <div class="y2k-post-top"><h3>3500 元的「满配大折叠」，却被大学生用了半年就退货？vivo X Fold3 Pro 使用测评报告</h3><span class="y2k-post-date">2026-12-01</span></div>
+              <p>海鲜市场 3500 元拿下昔日「满配大折叠」标杆 vivo X Fold3 Pro，高强度主力机使用半年后却选择出掉回血——一份来自大学生的真实祛魅报告。</p>
+            </article>
+            <article class="y2k-post" data-pid="2">
+              <div class="y2k-post-top"><h3>X8 Ultra 发布之后，它依然是最均衡、使用体验最好的超大杯旗舰——OPPO Find X6 Pro 冷饭测评</h3><span class="y2k-post-date">2025-04-18</span></div>
+              <p>海鲜市场 2300 元收来的全原 OPPO Find X6 Pro，升至 ColorOS 15 当主力机使用一个半月——在 Pro 与 Ultra 之间，它依然是极少见的「均衡神机」。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Sub-Window 2: System Properties (Exact Skill Percentages) -->
+        <section class="w98-subwin" id="skillsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/media_player-0.png" alt="">
+              <span>系统属性</span>
+            </span>
+            <span class="w98-sw-meta">悬停查看熟练度</span>
+          </div>
+          <div class="w98-sw-body">
+            <div class="sk-groups">
+              <div class="sk-row">
+                <span class="sk-lbl">视听语言</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="剪映专业版 · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/movie_maker-0.png" alt="剪映"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Canva · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/paint_file-2.png" alt="Canva"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="PowerPoint · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/ppt-1994.svg" alt="PowerPoint"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Photoshop · 60%" data-pct="60"><div class="sk-ico"><img src="/img/win98/ps-7.svg" alt="Photoshop"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="FL Studio · 30%" data-pct="30"><div class="sk-ico"><img src="/img/win98/fl-studio.png" alt="FL Studio"></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">计算机</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="Scratch · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/joystick-4.png" alt="Scratch"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Windows · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/win98-flag.png" alt="Windows"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Ubuntu · 45%" data-pct="45"><div class="sk-ico"><img src="/img/win98/ubuntu-2004.svg" alt="Ubuntu 2004"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Python · 35%" data-pct="35"><div class="sk-ico"><img src="/img/win98/python-old.png" alt="Python"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="C++ · 25%" data-pct="25"><div class="sk-ico"><img src="/img/win98/devcpp.png" alt="C++"></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">阅读与写作</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="中文 · 90%" data-pct="90"><div class="sk-ico"><span class="sk-font-paper sk-lang-zh"><img src="/img/win98/file_lines-0.png" alt="中文"><b>文</b></span></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="English · 75%" data-pct="75"><div class="sk-ico"><span class="sk-font-paper sk-lang-en"><img src="/img/win98/file_lines-0.png" alt="English"><b>En</b></span></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="한국어 · 35%" data-pct="35"><div class="sk-ico"><span class="sk-font-paper sk-lang-ko"><img src="/img/win98/file_lines-0.png" alt="한국어"><b>한</b></span></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">其余技能</span>
+                <div class="sk-extra">主持与朗诵、声乐、舞蹈、辩论、摄影、装机</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-Window: Date/Time Properties (Live Analog + Digital Clock) -->
+        <section class="w98-subwin" id="clockBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/clock.png" alt="">
+              <span>日期/时间 属性</span>
+            </span>
+            <span class="w98-sw-meta">TIMEDATE.cpl</span>
+          </div>
+          <div class="w98-sw-body dt-body">
+            <div class="dt-clock-face" aria-hidden="true">
+              <canvas id="clkCanvas" width="42" height="42"></canvas>
+            </div>
+            <div class="dt-info">
+              <div class="dt-time" id="dtDigital">00:00:00</div>
+              <div class="dt-date" id="dtDateStr">加载日期中...</div>
+              <div class="dt-tz">当前时区：(GMT+08:00) 中国标准时间 · 海口</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="y2k-col">
+        <!-- Sub-Window 3: Device Manager -->
+        <section class="w98-subwin" id="devicesBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/dm-title.png" alt="">
+              <span>设备管理器</span>
+            </span>
+            <span class="w98-sw-meta">6 项已安装</span>
+          </div>
+          <div class="w98-sw-body dm-body">
+            <div class="dm-root">
+              <button class="dm-box" id="dmRootToggle" type="button" title="展开/折叠全部">-</button>
+              <img src="/img/win98/monitor-win98.png" alt="">
+              <span class="dm-root-name">LiNSO-Workstation</span>
+            </div>
+            <ul class="dm-tree" id="dmTree">
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/itx.png" alt="计算机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">BEVERLY ITX 主机</span><span class="y2k-dev-role">计算机</span></div>
+                    <div class="y2k-dev-spec">Ryzen 7 5700X + Radeon RX 6600 XT</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/laptop.png" alt="笔记本">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">HUAWEI MateBook E Go</span><span class="y2k-dev-role">笔记本</span></div>
+                    <div class="y2k-dev-spec">Snapdragon 8cx Gen 3</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/w98-pda.png" alt="平板电脑">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">REDMI K Pad</span><span class="y2k-dev-role">平板电脑</span></div>
+                    <div class="y2k-dev-spec">MediaTek Dimensity 9400 Plus</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/w98-phone.png" alt="手机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">vivo S50 Pro mini</span><span class="y2k-dev-role">手机</span></div>
+                    <div class="y2k-dev-spec">Snapdragon 8 Gen 5</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/camera-0.png" alt="相机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">SONY A5000</span><span class="y2k-dev-role">相机</span></div>
+                    <div class="y2k-dev-spec">SONY E PZ 16-50mm F3.5-5.6 OSS</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/dv.png" alt="采编设备">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">DJI Pocket 3</span><span class="y2k-dev-role">采编设备</span></div>
+                    <div class="y2k-dev-spec">with DJI Mic mini</div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sub-Window 4: Network Neighborhood -->
+        <section class="w98-subwin" id="friendsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/network-neighborhood.png" alt="">
+              <span>网上邻居</span>
+            </span>
+            <span class="w98-sw-meta">互换友链请发邮件</span>
+          </div>
+          <div class="w98-sw-body">
+            <div class="y2k-friends-grid">
+              <a class="y2k-friend" href="https://siao.dev" target="_blank" rel="noopener">
+                <img src="https://aloe-assets.23451234.xyz/2026/01/avatar.png" alt="Aloe">
+                <div style="min-width:0"><div class="y2k-friend-n">Aloe</div><div class="y2k-friend-d">網際網路、虛擬機、C++、Arch Linux</div></div>
+              </a>
+              <a class="y2k-friend y2k-friend-add" href="javascript:void(0)" id="openAddLinkBtn">
+                <span class="y2k-friend-ico"><img src="/img/win98/net-wizard.png" alt="网上邻居向导"></span>
+                <div style="min-width:0">
+                  <div class="y2k-friend-n">网上邻居向导</div>
+                  <div class="y2k-friend-d">添加新站点 · 申请互换友链</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dock Slot for Windows Media Player 6.4 on Homepage -->
+        <div id="wmpHomeDock"></div>
+
+        <!-- Classic Web 1.0 88x31 Pixel Badges Strip -->
+        <section class="w98-subwin" id="badgesBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/badge.png" alt="">
+              <span>千禧徽章墙</span>
+            </span>
+            <span class="w98-sw-meta">88×31 Web 1.0</span>
+          </div>
+          <div class="w98-sw-body badges-bar">
+            <img class="w98-badge-img" data-badge="win98" src="/img/badges/badge-win98.png" alt="WIN98 SE" title="点击打开 winver.exe">
+            <img class="w98-badge-img" data-badge="y2k" src="/img/badges/badge-y2k.png" alt="Y2K LAB" title="Y2K Chrome Lab">
+            <img class="w98-badge-img" data-badge="crt" id="crtBadgeBtn" src="/img/badges/badge-crt.png" alt="HEXO 8.1" title="点击开关 CRT 显像管扫描线滤镜">
+            <img class="w98-badge-img" data-badge="audio" src="/img/badges/badge-audio.png" alt="R2 AUDIO" title="Cloudflare R2 Audio">
+            <img class="w98-badge-img" data-badge="haikou" src="/img/badges/badge-haikou.png" alt="HAIKOU" title="Made in Haikou">
+            <img class="w98-badge-img" data-badge="oppo" src="/img/badges/badge-oppo.png" alt="OPPO SANS" title="OPPO Sans 4.0">
+            <img class="w98-badge-img" data-badge="2005" src="/img/badges/badge-2005.png" alt="EST. 2005" title="Est. 2005">
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2000s Retro Status Bar & Real Counters (Hexo + Busuanzi + Uptime) -->
+    <footer class="y2k-statusbar">
+      <div class="y2k-sb-group">
+        <span class="y2k-sb-cell"><span class="y2k-dot"></span><span>Ready · Haikou, China</span></span>
+        <span class="y2k-sb-cell">文章 <span class="y2k-counter">0006</span></span>
+        <span class="y2k-sb-cell">运行 <span class="y2k-counter" id="siteRunDays">0001</span> 天</span>
+        <span class="y2k-sb-cell">访客 <span class="y2k-counter" id="busuanzi_value_site_uv">--</span></span>
+        <span class="y2k-sb-cell">浏览 <span class="y2k-counter" id="busuanzi_value_site_pv">--</span></span>
+      </div>
+      <div class="y2k-sb-group">
+        <span class="y2k-sb-cell" id="sbWinverTrigger" style="cursor:pointer" title="彩蛋：点击查看 winver">cout &lt;&lt; "Hello World!" &lt;&lt; endl; Commit?(Y/N) y_</span>
+        <span class="y2k-sb-cell">© 2026 泠潇</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Retro Win98 Article Preview Modal -->
+  <div class="modal-bg" id="pModal">
+    <div class="modal-box">
+      <div class="y2k-titlebar">
+        <span class="y2k-tb-title">ARTICLE_PREVIEW.txt</span>
+        <button class="w98-btn" id="mCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta"><span id="mCat"></span><span id="mDate"></span></div>
+        <h3 class="modal-title" id="mTitle"></h3>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-foot">
+          <button class="y2k-btn" id="mClose" type="button">关闭</button>
+          <a class="y2k-btn" id="mLink" href="#">阅读全文 &gt;&gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Win98 Local Search Modal -->
+  <div class="modal-bg" id="sModal">
+    <div class="modal-box s-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/search.png" alt="">
+          <span class="y2k-tb-title">查找：所有文件 — FIND.exe</span>
+        </div>
+        <button class="w98-btn" id="sCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body s-modal-body">
+        <div class="s-tip">……很不高兴为您服务^^</div>
+        <div class="s-input-row">
+          <input class="s-input" id="sInput" type="search" placeholder="输入关键词查找文章……很不高兴为您服务^^" autocomplete="off">
+          <button class="y2k-btn" id="sClear" type="button">清空</button>
+        </div>
+        <div class="s-results" id="sResults">
+          <div class="s-empty">输入任意关键词即可检索全站文章与正文内容。</div>
+        </div>
+        <div class="s-foot">
+          <span id="sCount">就绪 · 共索引 6 篇文章</span>
+          <button class="y2k-btn" id="sClose" type="button">关闭 (ESC)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Win98 Add Friend Link Wizard Modal -->
+  <div class="modal-bg" id="lModal">
+    <div class="modal-box l-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/network-neighborhood.png" alt="">
+          <span class="y2k-tb-title">网上邻居向导 — 申请交换友链</span>
+        </div>
+        <button class="w98-btn" id="lCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body l-modal-body">
+        <div class="l-sec-hd">第一步：本站友链信息（点击即可复制）</div>
+        <div class="l-my-info">
+          <div class="l-row"><b>站名</b><span>LiNSO ARCHIVE</span><button class="y2k-btn l-cp" type="button" data-copy="LiNSO ARCHIVE">复制</button></div>
+          <div class="l-row"><b>网址</b><span>https://linsovo.github.io</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io">复制</button></div>
+          <div class="l-row"><b>头像</b><span>https://linsovo.github.io/img/mayadajie.jpg</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io/img/mayadajie.jpg">复制</button></div>
+          <div class="l-row"><b>简介</b><span>请不要害怕让我们相遇的这个世界</span><button class="y2k-btn l-cp" type="button" data-copy="请不要害怕让我们相遇的这个世界">复制</button></div>
+        </div>
+        <div class="l-sec-hd" style="margin-top:12px">第二步：填写你的站点信息</div>
+        <div class="l-form">
+          <label><span>站点名称</span><input class="s-input" id="flName" type="text" placeholder="例如：泠潇的小屋"></label>
+          <label><span>站点网址</span><input class="s-input" id="flUrl" type="url" placeholder="https://example.com"></label>
+          <label><span>头像链接</span><input class="s-input" id="flAvatar" type="url" placeholder="https://example.com/avatar.png"></label>
+          <label><span>一句话简介</span><input class="s-input" id="flDesc" type="text" placeholder="简单介绍一下你的站点吧"></label>
+        </div>
+        <div class="l-foot">
+          <span id="lStatus">欢迎同频的个人博客互换友链</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="y2k-btn" id="lCopyTpl" type="button">复制申请文本</button>
+            <button class="y2k-btn l-btn-pri" id="lSendMail" type="button">发送邮件申请 &gt;&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Windows 98 winver.exe Easter Egg Modal (All 4 Retro Easter Eggs!) -->
+  <div class="modal-bg" id="wvModal">
+    <div class="modal-box wv-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">关于 LiNSO ARCHIVE — winver.exe</span>
+        </div>
+        <button class="w98-btn" id="wvCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body wv-body">
+        <div class="wv-banner">
+          <img src="/img/win98/win98-flag.png" alt="Win98">
+          <div>
+            <div class="wv-brand">LiNSO ARCHIVE <span>98</span></div>
+            <div class="wv-ver">Second Edition · Version 4.10.2222 A</div>
+          </div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-text">
+          <p><strong>LiNSO ARCHIVE</strong> 个人归档系统（Win98 复古外壳）</p>
+          <div class="wv-lic">
+            <div><b>产品 ID：</b>20051-OEM-2051205-ENFPT</div>
+            <div><b>安装目录：</b>C:\HAINAN\HAIKOU\LiNSO_ARCHIVE\</div>
+            <div><b>授权给：</b>正在屏幕前浏览这里的你</div>
+          </div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-specs">
+          <div class="wv-hint">▸ 鼠标悬停在下方硬件配置上查看彩蛋：</div>
+          <div class="wv-hw"><span>处理器：</span>Intel Pentium III 800MHz (Coppermine)<em class="wv-secret"> / 虚拟超频至 Ryzen 7 5700X</em></div>
+          <div class="wv-hw"><span>显卡：</span>3dfx Voodoo3 3000 (16MB SDRAM)<em class="wv-secret"> / 其实是 RX 6600 XT</em></div>
+          <div class="wv-hw"><span>声卡：</span>Sound Blaster Live! 5.1<em class="wv-secret" id="wvNowPlaying">（正在循环播放千禧金曲中）</em></div>
+          <div class="wv-hw"><span>网络：</span>56K 拨号 Modem<em class="wv-secret">（拨号音滋滋作响中…）</em></div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-res">
+          <div><span>可用物理内存：</span>64,000 KB（其中 63,999 KB 用于怀念十七岁的夏天）</div>
+          <div><span>系统资源：</span>88% 可用（摸鱼中，请勿强制结束任务）</div>
+        </div>
+        <div class="wv-msg" id="wvMemMsg" style="display:none"></div>
+        <div class="wv-foot">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="y2k-btn" id="wvCleanMem" type="button">清理内存</button>
+            <button class="y2k-btn" id="wvBsodBtn" type="button">蓝屏测试</button>
+          </div>
+          <button class="y2k-btn l-btn-pri wv-ok" id="wvOk" type="button">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win98 Close Window Confirm Modal (Synced Line-by-Line Grayscale Veil) -->
+  <div class="w98-gray-fade" id="qModal" role="dialog" aria-label="关闭 Windows">
+    <div class="w98-gray-veil" id="qVeil"></div>
+    <div class="w98-gray-dialog">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">关闭 Windows</span>
+        </div>
+        <button class="w98-btn" id="qCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/img/win98/win98-flag.png" alt="" style="width:36px;height:36px;image-rendering:pixelated;flex:none">
+          <div style="font-family:var(--font-win98);font-size:13px;line-height:1.65">无法关闭 LiNSO ARCHIVE：<br>你确定要离开 2005 年吗？</div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button class="y2k-btn" id="qRebootFromClose" type="button">重新启动</button>
+          <button class="y2k-btn" id="qFakeShutdown" type="button">假装关机</button>
+          <button class="y2k-btn l-btn-pri" id="qStay" type="button">再逛一会</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Windows 98 Line-by-Line Grayscale Reboot Dialog -->
+  <div class="w98-gray-fade" id="rbModal" role="dialog" aria-label="重新启动计算机">
+    <div class="w98-gray-veil" id="rbVeil"></div>
+    <div class="w98-gray-dialog">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">重新启动 Windows 98</span>
+        </div>
+        <button class="w98-btn" id="rbCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:18px 20px">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <img src="/img/win98/win98-flag.png" alt="" style="width:36px;height:36px;image-rendering:pixelated;flex:none;margin-top:2px">
+          <div style="font-family:var(--font-win98);font-size:12.5px;line-height:1.7">
+            确定要重新启动 <b>LiNSO ARCHIVE 98</b> 吗？<br>
+            <span style="opacity:.82">将清空本次本地状态缓存（开机记录、音量与开关灯偏好、播放进度），并从开机动画重新开始。</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+          <button class="y2k-btn" id="rbCancel" type="button">取消</button>
+          <button class="y2k-btn l-btn-pri" id="rbConfirm" type="button">确定重启</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Win98 Safe-to-Turn-Off Shutdown Screen -->
+  <div class="w98-shutdown" id="w98Shutdown" role="dialog" aria-label="Windows 98 关机画面">
+    <div class="w98-shutdown-main">现在您可以安全地关闭计算机了。</div>
+    <div class="w98-shutdown-sub">（点击屏幕或按任意键重新开机回到 LiNSO ARCHIVE）</div>
+  </div>
+
+  <!-- Authentic Windows 98 BSOD Easter Egg Overlay -->
+  <div class="w98-bsod" id="w98Bsod" role="dialog" aria-label="Windows 98 蓝屏彩蛋">
+    <div class="w98-bsod-inner">
+      <div class="w98-bsod-tag-wrap"><span class="w98-bsod-tag">LiNSO ARCHIVE 98</span></div>
+      <p>发生了致命异常 0E，位于 0028:C0051205，模块 LINSO.VXD。当前应用程序将被终止。</p>
+      <p>* 按任意键或点击屏幕任意位置返回正常的 LiNSO ARCHIVE。</p>
+      <p>* 按 CTRL+ALT+DEL……算了，还是别重启了，刚写好的博客还没保存呢。</p>
+      <p class="w98-bsod-cta">按任意键继续 <span class="w98-bsod-cur">_</span></p>
+    </div>
+  </div>
+
+  <!-- Authentic Win98 Bottom Taskbar (Shown when Main Window is Minimized) -->
+  <div class="w98-taskbar" id="w98Taskbar" aria-label="Windows 98 任务栏">
+    <div class="w98-tb-l">
+      <button class="w98-start-btn" id="tbStartBtn" type="button" title="开始菜单 / 还原窗口">
+        <img src="/img/win98/win98-flag-0.png" alt=""><span>开始</span>
+      </button>
+      <button class="w98-task-item" id="tbRestoreBtn" type="button" title="点击还原 LiNSO_ARCHIVE.exe">
+        <img src="/img/win98/win98-flag-0.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+      </button>
+    </div>
+    <div class="w98-tray" id="tbClock">00:00</div>
+  </div>
+
+  <!-- Optional CRT Scanline Overlay & Win98 Toast & Desktop Context Menu -->
+  <div class="w98-crt-overlay" aria-hidden="true"></div>
+  <div class="w98-toast" id="w98Toast" role="status" aria-live="polite"></div>
+  <div class="w98-ctxmenu" id="w98CtxMenu" role="menu">
+    <button class="w98-ctx-item" type="button" data-act="refresh"><span>刷新桌面 (E)</span><span>F5</span></button>
+    <button class="w98-ctx-item" type="button" data-act="light"><span>切换开关灯 (T)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="crt"><span>CRT 显像管滤镜 (C)</span></button>
+    <div class="w98-ctx-sep"></div>
+    <button class="w98-ctx-item" type="button" data-act="winver"><span>关于本机 winver (A)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="bsod"><span>触发蓝屏测试 (B)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="reboot"><span>重新启动 (R)...</span></button>
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script src="/js/win98-sfx.js"></script>
+  <script src="/js/wmp64.js"></script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const modeBtn = document.getElementById('modeToggleBtn');
+      root.setAttribute('data-skin', 'colorful');
+      function setMode(m) {
+        root.setAttribute('data-mode', m);
+        modeBtn.textContent = m === 'dark' ? '(つω⊂) 开灯' : '(-ω-) 关灯';
         try {
-          const data = { value }
-
-          if (ttl != null) {
-            data.expiry = Date.now() + ttl * 86400000
-          }
-
-          localStorage.setItem(key, JSON.stringify(data))
-        } catch (e) {
-          console.error(e)
+          localStorage.setItem('win98-mode', m);
+          localStorage.setItem('theme', JSON.stringify({ value: m, expiry: Date.now() + 86400000 * 365 }));
+        } catch (_) {}
+      }
+      const toggleMode = () => setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark');
+      modeBtn.addEventListener('click', toggleMode);
+      const menuSwitch = document.getElementById('menuLightSwitch');
+      if (menuSwitch) menuSwitch.addEventListener('click', toggleMode);
+      try {
+        let initMode = localStorage.getItem('win98-mode');
+        if (!initMode) {
+          const btfTheme = JSON.parse(localStorage.getItem('theme') || 'null');
+          if (btfTheme && (btfTheme.value === 'dark' || btfTheme.value === 'light')) initMode = btfTheme.value;
         }
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
+        setMode(initMode || 'dark');
+      } catch (_) {}
 
+      // Fast Win98 Login Splash (Once per session, ~1.1s, skippable)
+      const bootEl = document.getElementById('w98Boot');
+      const bootFill = document.getElementById('bootBarFill');
+      const bootStatus = document.getElementById('bootStatus');
+      if (bootEl && bootFill) {
+        let alreadyBooted = false;
+        try { alreadyBooted = sessionStorage.getItem('w98-booted') === '1'; } catch (_) {}
+        if (alreadyBooted) {
+          bootEl.style.display = 'none';
+        } else {
+          bootEl.classList.add('show');
+          let done = false;
+          const finishBoot = () => {
+            if (done) return;
+            done = true;
+            document.removeEventListener('keydown', finishBoot);
+            try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
+            if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
+            bootEl.classList.add('fade-out');
+            setTimeout(() => { bootEl.style.display = 'none'; }, 240);
+          };
+          bootEl.addEventListener('click', finishBoot);
+          document.addEventListener('keydown', finishBoot);
+          setTimeout(() => { bootFill.style.width = '30%'; }, 100);
+          setTimeout(() => { bootFill.style.width = '62%'; if (bootStatus) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...'; }, 900);
+          setTimeout(() => { bootFill.style.width = '88%'; if (bootStatus) bootStatus.textContent = '欢迎回来，正在打开桌面...'; }, 1850);
+          setTimeout(() => { bootFill.style.width = '100%'; }, 2550);
+          setTimeout(finishBoot, 3000);
+        }
+      }
+
+      // Site uptime counter (since 2026-11-22)
+      const daysEl = document.getElementById('siteRunDays');
+      if (daysEl) {
+        const diff = Math.max(1, Math.floor((Date.now() - Date.parse('2026-11-22T00:00:00+08:00')) / 86400000));
+        daysEl.textContent = String(diff).padStart(4, '0');
+      }
+
+      // Solid continuous Win98 progress bars (exact percentages)
+      document.querySelectorAll('.sk-item[data-pct]').forEach((el) => {
+        const pct = Math.max(0, Math.min(100, Number(el.dataset.pct)));
+        const bar = el.querySelector('.sk-bar-10');
+        const fill = document.createElement('i');
+        fill.className = 'on';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+      });
+
+      // Interactive Win98 Device Manager Tree
+      const dmRoot = document.getElementById('dmRootToggle');
+      const dmTree = document.getElementById('dmTree');
+      if (dmRoot && dmTree) {
+        dmRoot.addEventListener('click', () => {
+          const collapsed = dmTree.classList.toggle('collapsed');
+          dmRoot.textContent = collapsed ? '+' : '-';
+        });
+        dmTree.querySelectorAll('.dm-node').forEach((node) => {
+          const btn = node.querySelector('.dm-box');
+          if (btn) btn.addEventListener('click', () => {
+            const c = node.classList.toggle('spec-hidden');
+            btn.textContent = c ? '+' : '-';
+          });
+        });
+      }
+
+      // Live Typewriter Scrolling Subtitle
+      const SUBS = [
+        '请不要害怕这个让我们相遇的世界',
+        '因为怀着喜欢复古科技的心情，所以这样做了……！(｡•̀ᴗ-)✧',
+        '会更新数码测评 / 硬件折腾记录 / 碎碎念',
+        '不知道……先空着吧'
+      ];
+      const typedEl = document.getElementById('typedText');
+      let s = 0, c = SUBS[0].length, del = false;
+      function tick() {
+        const cur = SUBS[s];
+        if (!del) {
+          if (c < cur.length) { typedEl.textContent = cur.slice(0, ++c); setTimeout(tick, 85); }
+          else { del = true; setTimeout(tick, 2500); }
+        } else {
+          if (c > 0) { typedEl.textContent = cur.slice(0, --c); setTimeout(tick, 42); }
+          else { del = false; s = (s + 1) % SUBS.length; setTimeout(tick, 350); }
+        }
+      }
+      setTimeout(() => { del = true; tick(); }, 2600);
+
+      // Article Quick Preview Modal (Dynamic Hexo Posts)
+      const POSTS = [{"title":"LiNSO ARCHIVE 98 v2.0 SE 上线日志：把博客装回 2005 年的显像管里啦 ^^","date":"2026-12-18","cat":"碎碎念","desc":"熬到凌晨四点，终于把小站彻底装修成了 Windows 98 SE × QQ 2005！带开机滴声、WMP 6.4 和一堆彩蛋，快来玩~","url":"/posts/v2-se-changelog/"},{"title":"3500 元的「满配大折叠」，却被大学生用了半年就退货？vivo X Fold3 Pro 使用测评报告","date":"2026-12-01","cat":"数码评测","desc":"海鲜市场 3500 元拿下昔日「满配大折叠」标杆 vivo X Fold3 Pro，高强度主力机使用半年后却选择出掉回血——一份来自大学生的真实祛魅报告。","url":"/posts/vivo-x-fold3-pro-review/"},{"title":"X8 Ultra 发布之后，它依然是最均衡、使用体验最好的超大杯旗舰——OPPO Find X6 Pro 冷饭测评","date":"2025-04-18","cat":"数码评测","desc":"海鲜市场 2300 元收来的全原 OPPO Find X6 Pro，升至 ColorOS 15 当主力机使用一个半月——在 Pro 与 Ultra 之间，它依然是极少见的「均衡神机」。","url":"/posts/oppo-find-x6-pro-review/"}];
+      const modal = document.getElementById('pModal');
+      const close = () => modal.classList.remove('open');
+      document.querySelectorAll('[data-pid]').forEach((el) => el.addEventListener('click', () => {
+        const p = POSTS[Number(el.dataset.pid)];
+        if (!p) return;
+        document.getElementById('mCat').textContent = p.cat;
+        document.getElementById('mDate').textContent = p.date;
+        document.getElementById('mTitle').textContent = p.title;
+        document.getElementById('mDesc').textContent = p.desc;
+        document.getElementById('mLink').href = p.url;
+        modal.classList.add('open');
+      }));
+      document.getElementById('mClose').addEventListener('click', close);
+      document.getElementById('mCloseTop').addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+      // Win98 Local Search Modal (reads Hexo /search.xml)
+      const sModal = document.getElementById('sModal');
+      const sInput = document.getElementById('sInput');
+      const sResults = document.getElementById('sResults');
+      const sCount = document.getElementById('sCount');
+      let searchIndex = null;
+      const escHtml = (t) => String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      async function ensureIndex() {
+        if (searchIndex) return searchIndex;
+        sCount.textContent = '正在读取索引 /search.xml ...';
         try {
-          const data = JSON.parse(itemStr)
+          const res = await fetch('/search.xml');
+          const txt = await res.text();
+          const doc = new DOMParser().parseFromString(txt, 'text/xml');
+          searchIndex = Array.from(doc.querySelectorAll('entry')).map((el) => ({
+            title: (el.querySelector('title') && el.querySelector('title').textContent || '').trim(),
+            url: (el.querySelector('url') && el.querySelector('url').textContent || '').trim(),
+            content: (el.querySelector('content') && el.querySelector('content').textContent || '').replace(/<[^>]+>/g, ' ').replace(/s+/g, ' ').trim()
+          }));
+          sCount.textContent = '就绪 · 共索引 ' + searchIndex.length + ' 篇文章';
+        } catch (_) {
+          searchIndex = POSTS.map((p) => ({ title: p.title, url: p.url, content: p.desc }));
+          sCount.textContent = '就绪 · 已回退首页索引';
+        }
+        return searchIndex;
+      }
+      function runSearch() {
+        if (!searchIndex) return;
+        const q = sInput.value.trim().toLowerCase();
+        if (q === 'winver' || q === 'winver.exe') {
+          closeSearch();
+          openWinver(true);
+          return;
+        }
+        if (q === 'bsod') {
+          closeSearch();
+          document.getElementById('wvBsodBtn').click();
+          return;
+        }
+        if (q === 'tada') {
+          if (window.Win98SFX && window.Win98SFX.tada) window.Win98SFX.tada();
+          sCount.textContent = '彩蛋已触发！';
+          sResults.innerHTML = '<div class="s-empty">Tada! 恭喜发现隐藏音效指令 ~ 试试输入 cmd / bsod / winver</div>';
+          return;
+        }
+        if (q === 'cmd' || q === 'cmd.exe') {
+          sCount.textContent = 'MS-DOS Prompt';
+          sResults.innerHTML = '<div class="s-empty" style="text-align:left;line-height:1.7">Microsoft(R) Windows 98<br>&nbsp;&nbsp;&nbsp;(C)Copyright Microsoft Corp 1981-1998.<br><br>C:\LiNSO_ARCHIVE&gt; dir<br>01/01/2005  00:00  &lt;DIR&gt;  DOCS (' + searchIndex.length + ' posts)<br>12/18/2026  03:20  &lt;DIR&gt;  WMP64 (13 tracks)<br>提示：欢迎回到 2005 年的终端！</div>';
+          return;
+        }
+        if (!q) {
+          sResults.innerHTML = '<div class="s-empty">输入任意关键词即可检索全站文章与正文内容。</div>';
+          sCount.textContent = '就绪 · 共索引 ' + searchIndex.length + ' 篇文章';
+          return;
+        }
+        const hits = searchIndex.filter((it) => it.title.toLowerCase().includes(q) || it.content.toLowerCase().includes(q));
+        sCount.textContent = '找到 ' + hits.length + ' 条匹配结果';
+        if (!hits.length) {
+          sResults.innerHTML = '<div class="s-empty">没找到包含「' + escHtml(sInput.value.trim()) + '」的文件……换个词试试？</div>';
+          return;
+        }
+        sResults.innerHTML = hits.map((it) => {
+          const idx = it.content.toLowerCase().indexOf(q);
+          const start = Math.max(0, idx - 26);
+          const snip = (start > 0 ? '…' : '') + it.content.slice(start, start + 100) + (start + 100 < it.content.length ? '…' : '');
+          return '<a class="s-hit" href="' + escHtml(it.url) + '"><div class="s-hit-t">' + escHtml(it.title) + '</div><div class="s-hit-d">' + escHtml(snip) + '</div></a>';
+        }).join('');
+      }
+      const openSearch = async () => {
+        sModal.classList.add('open');
+        setTimeout(() => sInput.focus(), 40);
+        await ensureIndex();
+        runSearch();
+      };
+      const closeSearch = () => sModal.classList.remove('open');
+      document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+      document.getElementById('menuSearchBtn').addEventListener('click', openSearch);
+      document.getElementById('sClose').addEventListener('click', closeSearch);
+      document.getElementById('sCloseTop').addEventListener('click', closeSearch);
+      document.getElementById('sClear').addEventListener('click', () => { sInput.value = ''; runSearch(); sInput.focus(); });
+      sInput.addEventListener('input', runSearch);
+      sModal.addEventListener('click', (e) => { if (e.target === sModal) closeSearch(); });
+      // Add Friend Link Wizard Modal
+      const lModal = document.getElementById('lModal');
+      const lStatus = document.getElementById('lStatus');
+      const openAddLink = () => lModal.classList.add('open');
+      const closeAddLink = () => lModal.classList.remove('open');
+      document.getElementById('openAddLinkBtn').addEventListener('click', openAddLink);
+      document.getElementById('lCloseTop').addEventListener('click', closeAddLink);
+      lModal.addEventListener('click', (e) => { if (e.target === lModal) closeAddLink(); });
+      lModal.querySelectorAll('.l-cp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy || '';
+          if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+          const old = btn.textContent;
+          btn.textContent = '已复制';
+          lStatus.textContent = '已复制：' + val;
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+      });
+      function buildLinkBody() {
+        const n = (document.getElementById('flName').value || '').trim() || '（请填写站名）';
+        const u = (document.getElementById('flUrl').value || '').trim() || '（请填写网址）';
+        const a = (document.getElementById('flAvatar').value || '').trim() || '（请填写头像链接）';
+        const d = (document.getElementById('flDesc').value || '').trim() || '（请填写简介）';
+        return '你好泠潇，想和你交换友链！\n\n站名：' + n + '\n网址：' + u + '\n头像：' + a + '\n简介：' + d + '\n\n我已将 LiNSO ARCHIVE 添加到我的友链页面。';
+      }
+      document.getElementById('lCopyTpl').addEventListener('click', () => {
+        const txt = buildLinkBody();
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        lStatus.textContent = '已复制友链申请文本，直接粘贴发到 linsovo@qq.com 即可！';
+      });
+      document.getElementById('lSendMail').addEventListener('click', () => {
+        const subj = encodeURIComponent('申请交换友链 - ' + ((document.getElementById('flName').value || '').trim() || '来自访客'));
+        const body = encodeURIComponent(buildLinkBody());
+        location.href = 'mailto:linsovo@qq.com?subject=' + subj + '&body=' + body;
+        lStatus.textContent = '正在呼出邮件客户端……若未弹出可点击左侧「复制申请文本」。';
+      });
 
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
+      // Sync Sound Blaster easter egg with WMP 6.4 live track
+      const wvNowPlaying = document.getElementById('wvNowPlaying');
+      function syncSoundcardTrack(detail) {
+        if (!wvNowPlaying) return;
+        const info = detail || (window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null);
+        if (info && info.label) {
+          wvNowPlaying.textContent = (info.playing ? '（正在播放：' : '（当前待播：') + info.label + '）';
+        }
+      }
+      window.addEventListener('wmp64:trackChange', (e) => syncSoundcardTrack(e.detail));
+
+      // Win98 winver.exe Easter Egg Modal + Clean Memory + BSOD Test
+      const wvModal = document.getElementById('wvModal');
+      const wvMemMsg = document.getElementById('wvMemMsg');
+      const bsodEl = document.getElementById('w98Bsod');
+      const openWinver = () => {
+        if (wvMemMsg) wvMemMsg.style.display = 'none';
+        syncSoundcardTrack();
+        if (window.Win98SFX && window.Win98SFX.tada) window.Win98SFX.tada();
+        wvModal.classList.add('open');
+      };
+      const closeWinver = () => wvModal.classList.remove('open');
+      const closeBsod = () => bsodEl.classList.remove('open');
+      document.getElementById('menuWinverBtn').addEventListener('click', openWinver);
+      document.getElementById('sbWinverTrigger').addEventListener('click', openWinver);
+      document.getElementById('mainTitlebar').addEventListener('dblclick', (e) => {
+        if (e.target && e.target.closest && e.target.closest('button')) return;
+        openWinver();
+      });
+      document.getElementById('wvCloseTop').addEventListener('click', closeWinver);
+      document.getElementById('wvOk').addEventListener('click', closeWinver);
+      wvModal.addEventListener('click', (e) => { if (e.target === wvModal) closeWinver(); });
+      document.getElementById('wvCleanMem').addEventListener('click', () => {
+        wvMemMsg.style.display = 'block';
+        wvMemMsg.textContent = '[提示] 已成功释放 128 KB 烦恼与焦虑，当前心情良好！';
+      });
+      function playBsodSound() {
+        if (window.Win98SFX && window.Win98SFX.error) {
+          window.Win98SFX.error();
+        }
+      }
+      document.getElementById('wvBsodBtn').addEventListener('click', (e) => {
+        if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        closeWinver();
+        bsodEl.classList.remove('open');
+        void bsodEl.offsetWidth;
+        bsodEl.classList.add('open');
+        playBsodSound();
+      });
+      bsodEl.addEventListener('click', closeBsod);
+
+      // 1) Live Pixelated Win98 Analog & Digital Clock (42x42 Bresenham pixel canvas)
+      const dtDigital = document.getElementById('dtDigital');
+      const dtDateStr = document.getElementById('dtDateStr');
+      const clkCv = document.getElementById('clkCanvas');
+      const clkCtx = clkCv ? clkCv.getContext('2d') : null;
+      const WEEKS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      function drawPxLine(ctx, x0, y0, x1, y1, color) {
+        x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+        ctx.fillStyle = color;
+        let dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+        let sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx - dy;
+        while (true) {
+          ctx.fillRect(x0, y0, 1, 1);
+          if (x0 === x1 && y0 === y1) break;
+          let e2 = 2 * err;
+          if (e2 > -dy) { err -= dy; x0 += sx; }
+          if (e2 < dx) { err += dx; y0 += sy; }
+        }
+      }
+      function updateClock() {
+        const now = new Date();
+        const pad = (n) => (n < 10 ? '0' : '') + n;
+        const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+        if (dtDigital) dtDigital.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+        const tbClk = document.getElementById('tbClock');
+        if (tbClk) tbClk.textContent = pad(h) + ':' + pad(m);
+        if (dtDateStr) dtDateStr.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + WEEKS[now.getDay()];
+        if (!clkCtx) return;
+        const cx = 21, cy = 21, r = 18;
+        clkCtx.clearRect(0, 0, 42, 42);
+        // Pixel circle face (Win98 TIMEDATE.cpl style)
+        for (let y = 0; y < 42; y++) {
+          for (let x = 0; x < 42; x++) {
+            const dist = Math.hypot(x - cx, y - cy);
+            if (dist <= r - 1) { clkCtx.fillStyle = '#c0c0c0'; clkCtx.fillRect(x, y, 1, 1); }
+            else if (dist <= r + 0.4) { clkCtx.fillStyle = '#000000'; clkCtx.fillRect(x, y, 1, 1); }
           }
+        }
+        // 12 hour pixel dots
+        for (let i = 0; i < 12; i++) {
+          const ang = (i * Math.PI) / 6;
+          const px = Math.round(cx + Math.sin(ang) * 14);
+          const py = Math.round(cy - Math.cos(ang) * 14);
+          clkCtx.fillStyle = i % 3 === 0 ? '#008080' : '#404040';
+          clkCtx.fillRect(px, py, i % 3 === 0 ? 2 : 1, i % 3 === 0 ? 2 : 1);
+        }
+        const hAng = (((h % 12) + m / 60) * Math.PI) / 6;
+        const mAng = ((m + s / 60) * Math.PI) / 30;
+        const sAng = (s * Math.PI) / 30;
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(hAng) * 9, cy - Math.cos(hAng) * 9, '#000080');
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(mAng) * 13, cy - Math.cos(mAng) * 13, '#000000');
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(sAng) * 14, cy - Math.cos(sAng) * 14, '#cc0000');
+        clkCtx.fillStyle = '#000000';
+        clkCtx.fillRect(cx, cy, 2, 2);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
 
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
+      // 2) QQ 2005 Online Status Clickable Cycle
+      const qqToggle = document.getElementById('qqStatusToggle');
+      const qqDot = document.getElementById('qqStatusDot');
+      const qqTxt = document.getElementById('qqStatusTxt');
+      if (qqToggle && qqDot && qqTxt) {
+        const STATES = [
+          { t: '在线', c: '#4ade80' },
+          { t: '忙碌', c: '#ef4444' },
+          { t: '离开', c: '#facc15' },
+          { t: '隐身', c: '#9ca3af' }
+        ];
+        let stIdx = 0;
+        qqToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stIdx = (stIdx + 1) % STATES.length;
+          qqTxt.textContent = STATES[stIdx].t;
+          qqDot.style.background = STATES[stIdx].c;
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        });
+      }
+
+      // 3) Main Window Close Button -> Leave 2005 Confirm (Synced Grayscale Scan) -> Safe Shutdown Screen
+      const qModal = document.getElementById('qModal');
+      const qVeil = document.getElementById('qVeil');
+      const sdEl = document.getElementById('w98Shutdown');
+      const closeQ = () => qModal.classList.remove('open');
+      const closeSd = () => sdEl.classList.remove('open');
+      document.getElementById('mainCloseBtn').addEventListener('click', () => {
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+        qModal.classList.remove('open');
+        if (qVeil) { qVeil.style.animation = 'none'; void qVeil.offsetWidth; qVeil.style.animation = ''; }
+        qModal.classList.add('open');
+      });
+      document.getElementById('qCloseTop').addEventListener('click', closeQ);
+      document.getElementById('qStay').addEventListener('click', closeQ);
+      qModal.addEventListener('click', (e) => { if (e.target === qModal) closeQ(); });
+      document.getElementById('qFakeShutdown').addEventListener('click', () => {
+        closeQ();
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
+        sdEl.classList.add('open');
+      });
+      sdEl.addEventListener('click', closeSd);
+
+      // 4) Win98 Line-by-Line Grayscale Reboot (Clears local site cache & restarts from boot)
+      const rbModal = document.getElementById('rbModal');
+      const rbVeil = document.getElementById('rbVeil');
+      const openReboot = () => {
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+        rbModal.classList.remove('open');
+        if (rbVeil) { rbVeil.style.animation = 'none'; void rbVeil.offsetWidth; rbVeil.style.animation = ''; }
+        rbModal.classList.add('open');
+      };
+      const closeReboot = () => rbModal.classList.remove('open');
+      document.getElementById('menuRebootBtn').addEventListener('click', openReboot);
+      document.getElementById('qRebootFromClose').addEventListener('click', () => { closeQ(); openReboot(); });
+      document.getElementById('rbCloseTop').addEventListener('click', closeReboot);
+      document.getElementById('rbCancel').addEventListener('click', closeReboot);
+      document.getElementById('rbConfirm').addEventListener('click', () => {
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
+        try {
+          sessionStorage.clear();
+          ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'theme'].forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
+        setTimeout(() => { location.reload(); }, 950);
+      });
+
+      // 5) Toast Helper + Badge Wall Interactive Easter Eggs (Including CRT Scanline Toggle)
+      const toastEl = document.getElementById('w98Toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2600);
+      }
+      const crtBadge = document.getElementById('crtBadgeBtn');
+      function setCrt(on, silent) {
+        document.body.classList.toggle('crt-on', !!on);
+        if (crtBadge) crtBadge.classList.toggle('active', !!on);
+        try { localStorage.setItem('w98-crt', on ? '1' : '0'); } catch (_) {}
+        if (!silent) {
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          showToast(on ? '[CRT 显像管滤镜] 已开启扫描线模式（再次点击徽章可关闭）' : '[CRT 显像管滤镜] 已关闭，恢复清晰显示');
         }
       }
-    }
+      try { if (localStorage.getItem('w98-crt') === '1') setCrt(true, true); } catch (_) {}
 
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
+      const BADGE_TIPS = {
+        y2k: '✦ Y2K Chrome Lab — 致敬 1998–2005 千禧数码黄金年代',
+        audio: '♫ Cloudflare R2 Audio — 13 首 1999–2011 复古金曲随时待命',
+        haikou: '🌴 Made in Haikou — 海南大学传播学在读，海风与代码同频',
+        oppo: 'Aa OPPO Sans 4.0 — 现代阅读体验 × 点阵像素外壳的混搭美学',
+        '2005': '★ Est. 2005 — 请不要害怕让我们相遇的这个世界'
+      };
+      document.querySelectorAll('.w98-badge-img[data-badge]').forEach((img) => {
+        img.addEventListener('click', () => {
+          const k = img.dataset.badge;
+          if (k === 'win98') { openWinver(); return; }
+          if (k === 'crt') { setCrt(!document.body.classList.contains('crt-on')); return; }
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          if (BADGE_TIPS[k]) showToast(BADGE_TIPS[k]);
+        });
+      });
+
+      // 6) Functional Minimize (_) -> Win98 Bottom Taskbar & Maximize (□) Toggle
+      const mainFrame = document.querySelector('.y2k-frame');
+      const taskbarEl = document.getElementById('w98Taskbar');
+      const restoreWin = () => {
+        if (!mainFrame) return;
+        mainFrame.classList.remove('minimized');
+        if (taskbarEl) taskbarEl.classList.remove('show');
+        if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+      };
+      const minBtnMain = document.getElementById('mainMinBtn');
+      const maxBtnMain = document.getElementById('mainMaxBtn');
+      if (minBtnMain && mainFrame && taskbarEl) {
+        minBtnMain.addEventListener('click', () => {
+          mainFrame.classList.add('minimized');
+          taskbarEl.classList.add('show');
+          if (window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
+          showToast('窗口已最小化至底部任务栏，点击任务栏即可还原');
+        });
+        document.getElementById('tbRestoreBtn').addEventListener('click', restoreWin);
+        document.getElementById('tbStartBtn').addEventListener('click', restoreWin);
+      }
+      if (maxBtnMain && mainFrame) {
+        maxBtnMain.addEventListener('click', () => {
+          const isMax = mainFrame.classList.toggle('maximized');
+          if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+          maxBtnMain.title = isMax ? '还原窗口大小' : '最大化 / 还原';
+        });
+      }
+
+      // 7) Authentic Win98 Desktop Context Menu (Only on Empty Teal Desktop Background)
+      const ctxMenu = document.getElementById('w98CtxMenu');
+      const hideCtx = () => { if (ctxMenu) ctxMenu.classList.remove('open'); };
+      document.addEventListener('contextmenu', (e) => {
+        if (!ctxMenu) return;
+        if (e.target !== document.body && e.target !== document.documentElement) return;
+        e.preventDefault();
+        ctxMenu.classList.add('open');
+        const mw = ctxMenu.offsetWidth || 180;
+        const mh = ctxMenu.offsetHeight || 190;
+        const x = Math.min(e.clientX, window.innerWidth - mw - 8);
+        const y = Math.min(e.clientY, window.innerHeight - mh - 8);
+        ctxMenu.style.left = Math.max(8, x) + 'px';
+        ctxMenu.style.top = Math.max(8, y) + 'px';
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+      });
+      document.addEventListener('click', (e) => {
+        if (ctxMenu && ctxMenu.classList.contains('open') && !ctxMenu.contains(e.target)) hideCtx();
+      });
+      if (ctxMenu) {
+        ctxMenu.querySelectorAll('.w98-ctx-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            const act = item.dataset.act;
+            hideCtx();
+            if (act === 'refresh') location.reload();
+            else if (act === 'light') toggleMode();
+            else if (act === 'crt') setCrt(!document.body.classList.contains('crt-on'));
+            else if (act === 'winver') openWinver();
+            else if (act === 'bsod') document.getElementById('wvBsodBtn').click();
+            else if (act === 'reboot') openReboot();
+          });
+        });
+      }
+
+      // 8) Page Visibility Tab Title Easter Egg
+      const origTitle = document.title;
+      let titleTimer = null;
+      document.addEventListener('visibilitychange', () => {
+        if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+        if (document.hidden) {
+          document.title = '(-ω-) 泠潇在 2005 年等你回来...';
+        } else {
+          document.title = '(｡•̀ᴗ-)✧ 欢迎回到 2005！';
+          titleTimer = setTimeout(() => { document.title = origTitle; }, 2000);
         }
+      });
 
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
+      document.addEventListener('keydown', (e) => {
+        if (sdEl.classList.contains('open')) { e.preventDefault(); closeSd(); return; }
+        if (bsodEl.classList.contains('open')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeBsod();
+          return;
         }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'LiNSO ARCHIVE',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><link rel="stylesheet" href="/fonts/oppo-sans/result.css"><style>
-body{letter-spacing:.03em}
-code,pre,kbd,samp{letter-spacing:0}
-#site-title,#blog-info .site-name{font-weight:500!important}
-/* 方案 3：雾青极光轻横幅（替代默认星空大图）+ 左对齐标题 */
-#page-header.full_page{height:210px!important;background-image:radial-gradient(65% 120% at 18% 0%,rgba(95,168,176,.26),transparent 68%),radial-gradient(50% 100% at 84% 10%,rgba(62,102,138,.2),transparent 66%),linear-gradient(180deg,#0b1014 0%,#080a0b 100%)!important;border-bottom:1px solid rgba(169,211,216,.11)}
-[data-theme="light"] #page-header.full_page{background-image:radial-gradient(65% 120% at 18% 0%,rgba(61,133,142,.15),transparent 68%),linear-gradient(180deg,#e7eff1 0%,#f6f8f8 100%)!important;border-bottom:1px solid rgba(43,94,102,.12)}
-[data-theme="light"] #page-header.full_page #site-title,[data-theme="light"] #page-header.full_page #site-subtitle,[data-theme="light"] #page-header.full_page #nav a{color:#142023!important;text-shadow:none!important}
-#page-header.full_page::before{display:none!important}
-#page-header.full_page #scroll-down{display:none!important}
-#page-header.full_page #site-info{top:46%!important;width:min(94vw,1360px)!important;left:50%!important;transform:translateX(-50%)!important;padding:0 20px!important;text-align:left!important}
-#page-header.full_page #site-title{font-size:clamp(30px,3.4vw,42px)!important;letter-spacing:.05em;text-shadow:none!important}
-#page-header.full_page #site-subtitle{margin-top:6px;font-size:14.5px!important;opacity:.75;text-shadow:none!important}
-[data-theme="dark"] body{background:#080a0b}
-.layout{max-width:1360px!important;padding:28px 20px!important}
-[data-theme="dark"] #aside-content .card-widget:not(.card-info){background:#0e1113!important;border:1px solid rgba(169,211,216,.11)!important;box-shadow:none!important;border-radius:12px!important}
-/* 首页左侧彻底去框化（还原方案 3 杂志通透感） */
-body.ly-home #recent-posts .recent-post-items,body.ly-home #recent-posts > .card-widget,body.ly-home .ly-two-cards .card-widget{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
-body.ly-home #recent-posts > .card-widget{margin-top:28px!important}
-body.ly-home .ly-two-cards{gap:28px!important;margin-top:28px!important}
-body.ly-home .ly-two-cards .item-headline,body.ly-home #recent-posts > .card-widget .item-headline{padding:0 0 8px!important;margin-bottom:12px!important;border-bottom:1px solid var(--ly-card-div);font-size:16px!important;font-weight:600}
-body.ly-home #recent-posts .recent-post-item .recent-post-info{padding:12px 10px!important;margin:0 -10px;border-radius:10px;flex-wrap:wrap}
-body.ly-home #recent-posts .recent-post-item:nth-child(2) .content{display:block!important;flex-basis:100%;margin-top:5px!important;font-size:13px!important;line-height:1.6!important;opacity:.72;-webkit-line-clamp:2!important}
-:root{--ly-accent:#5FA8B0;--ly-card-c:#2B5E66;--ly-card-bg:color-mix(in srgb,#2B5E66 6%,transparent);--ly-card-bg2:color-mix(in srgb,#2B5E66 10%,transparent);--ly-card-line:color-mix(in srgb,#2B5E66 22%,transparent);--ly-card-div:color-mix(in srgb,#2B5E66 14%,transparent)}
-[data-theme="dark"]{--ly-accent:#79BDC4;--ly-card-c:#A9D3D8;--ly-card-bg:color-mix(in srgb,#A9D3D8 9%,transparent);--ly-card-bg2:color-mix(in srgb,#A9D3D8 12%,transparent);--ly-card-line:color-mix(in srgb,#A9D3D8 34%,transparent);--ly-card-div:color-mix(in srgb,#A9D3D8 13%,transparent)}
-@keyframes lyFloatUp{from{opacity:0;transform:translateY(24%)}to{opacity:1;transform:translateY(0)}}
-@keyframes lyFadeIn{from{opacity:0}to{opacity:1}}
-.card-widget.card-info{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:0!important;border-radius:16px!important;border:1px solid var(--ly-card-line);background:var(--ly-card-bg)!important;box-shadow:none!important;color:var(--ly-card-c);overflow:hidden}
-.card-widget.card-info:hover{box-shadow:none!important}
-.card-widget.card-info .avatar-img{grid-column:1;grid-row:1;margin:16px 0 0 16px;width:80px;height:80px;border-radius:14px;overflow:hidden}
-.card-widget.card-info .avatar-img img{width:80px;height:80px;object-fit:cover;border-radius:14px}
-.card-widget.card-info .author-info-name{grid-column:2;grid-row:1;text-align:right;margin:16px 16px 0 0;font-size:2.2em;font-weight:800;line-height:1.15;color:var(--ly-card-c);animation:lyFloatUp .38s ease-out both}
-.card-widget.card-info .author-info-description{grid-column:1/-1;margin-top:0;font-size:inherit}
-.card-widget.card-info .site-data{display:none!important}
-.card-widget.card-info .site-data a{color:var(--ly-card-c)!important}
-.card-widget.card-info .site-data .headline{color:var(--ly-card-c);opacity:.72;font-size:12px}
-.card-widget.card-info .site-data .length-num{color:var(--ly-card-c);font-weight:700}
-.card-widget.card-info #card-info-btn{grid-column:1/-1;margin:0!important;padding:9px 16px;border-radius:0!important;border-top:1px solid var(--ly-card-line);background:var(--ly-card-bg2)!important;color:var(--ly-card-c)!important;font-weight:700;font-size:13px;transition:background .2s}
-.card-widget.card-info #card-info-btn:hover{background:color-mix(in srgb,var(--ly-card-c) 20%,transparent)!important}
-.card-widget.card-info #card-info-btn::before{display:none!important}
-.card-widget.card-info .card-info-social-icons{display:none}
-.ly-card{text-align:left;margin:0;font-size:13px;line-height:1.55;color:var(--ly-card-c)}
-.ly-sign{text-align:left;opacity:.82;font-size:12.5px;margin:12px 16px 14px;line-height:1.6;animation:lyFadeIn .45s ease-out both}
-.ly-seg-x{display:flex;border-top:1px solid var(--ly-card-line);background:var(--ly-card-bg2);text-align:center}
-.ly-seg-x a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-size:13.5px;color:var(--ly-card-c)!important;text-decoration:none;transition:background .2s}
-.ly-seg-x a+a{border-left:1px solid var(--ly-card-div)}
-.ly-seg-x a:hover{background:var(--ly-card-bg2)}
-.ly-seg-x i{font-size:12.5px;opacity:.85}
-.ly-seg{border-top:1px solid var(--ly-card-line)}
-.ly-frag{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding:5px 16px;font-size:13px;line-height:1.4;color:var(--ly-card-c)!important;text-decoration:none}
-.ly-frag+.ly-frag{border-top:1px solid var(--ly-card-div)}
-.ly-frag i{width:13px;text-align:center;font-size:11.5px;opacity:.8}
-.ly-frag strong{font-weight:700;margin-right:2px}
-.ly-frag span{opacity:.88;word-break:break-all}
-.ly-frag-link{transition:background .2s}
-.ly-frag-link:hover{background:var(--ly-card-bg2)}
-.ly-sk-list,.ly-dev-list{list-style:disc;padding-left:18px;margin:4px 0 0}
-.ly-sk-list>li+li{margin-top:13px}
-.ly-sk-hd{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.5}
-.ly-sk-hd i{font-size:12px;opacity:.75;width:14px;text-align:center}
-.ly-sk-hd strong{font-weight:700}
-.ly-sk-grid{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:7px}
-.ly-sk-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:42px;cursor:default;transition:transform .2s ease}
-.ly-sk-item:hover{transform:translateY(-2px)}
-.ly-sk-ico{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
-.ly-sk-ico svg{width:36px;height:36px;display:block}
-.ly-sk-glyph{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1;letter-spacing:-.5px}
-.ly-sk-bar{width:100%;height:7px;border-radius:999px;border:1px solid currentColor;overflow:hidden;box-sizing:border-box;opacity:.88}
-.ly-sk-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 45%,transparent),currentColor);animation:lyFlyIn .9s cubic-bezier(.22,1,.36,1) both}
-@keyframes lyFlyIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-.ly-sk-item::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translate(-50%,4px);padding:3px 8px;border-radius:6px;font-size:11.5px;line-height:1.4;white-space:nowrap;background:rgba(20,20,24,.92);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:20}
-[data-theme="dark"] .ly-sk-item::after{background:rgba(245,245,248,.94);color:#141418}
-.ly-sk-item::before{content:"";position:absolute;bottom:calc(100% + 2px);left:50%;transform:translate(-50%,4px);border:5px solid transparent;border-top-color:rgba(20,20,24,.92);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:20}
-[data-theme="dark"] .ly-sk-item::before{border-top-color:rgba(245,245,248,.94)}
-.ly-sk-item:hover::after,.ly-sk-item:hover::before,.ly-sk-item:focus-visible::after,.ly-sk-item:focus-visible::before{opacity:1;transform:translate(-50%,0)}
-.ly-sk-text{margin-top:5px;font-size:13.5px;opacity:.85;line-height:1.6}
-.ly-dev-list>li+li{margin-top:13px}
-.ly-dev-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:13.5px;line-height:1.5}
-.ly-dev-main i{width:14px;text-align:center;font-size:12px;opacity:.75}
-.ly-dev-main strong{font-weight:700;margin-right:6px}
-.ly-dev-sub{margin-top:5px;padding-left:20px;font-size:12px;opacity:.62;line-height:1.5}
-.ly-two-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
-.ly-two-cards .card-widget,#recent-posts > .card-widget{background:var(--card-bg);box-shadow:var(--card-box-shadow);border-radius:8px;padding:20px 24px;margin:0;transition:all .3s}
-.ly-two-cards .card-widget:hover,#recent-posts > .card-widget:hover{box-shadow:var(--card-hover-box-shadow)}
-#recent-posts > .card-widget{margin-top:20px}
-.ly-two-cards .item-headline,#recent-posts > .card-widget .item-headline{padding-bottom:6px;font-size:1.2em}
-.ly-two-cards .item-headline span,#recent-posts > .card-widget .item-headline span{margin-left:6px}
-@media(max-width:768px){.ly-two-cards{grid-template-columns:1fr}}
-.ly-flinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ly-flink{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(140,140,140,.18);color:inherit;text-decoration:none;transition:all .2s;min-width:0}
-.ly-flink:hover{border-color:var(--ly-accent);color:var(--ly-accent);transform:translateY(-2px)}
-.ly-flink img{width:32px;height:32px;border-radius:8px;object-fit:cover;flex:none;background:rgba(140,140,140,.12)}
-.ly-flink>div{min-width:0}
-.ly-flink-n{font-size:13px;font-weight:500}
-.ly-flink-d{font-size:11.5px;opacity:.55;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:768px){.ly-flinks{grid-template-columns:1fr}}
-/* 首页文章列表精简为紧凑单行目录（突出下方技能/设备/友链组件） */
-#recent-posts .recent-post-items{background:var(--card-bg);box-shadow:var(--card-box-shadow);border-radius:8px;overflow:hidden;transition:box-shadow .3s}
-#recent-posts .recent-post-items:hover{box-shadow:var(--card-hover-box-shadow)}
-#recent-posts .recent-post-item{height:auto!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:block!important}
-#recent-posts .recent-post-item+.recent-post-item{border-top:1px solid var(--ly-card-div)}
-#recent-posts .recent-post-item .post_cover,#recent-posts .recent-post-item .content{display:none!important}
-#recent-posts .recent-post-item .recent-post-info{width:100%!important;padding:12px 22px!important;display:flex!important;align-items:center;justify-content:space-between;gap:16px;transition:background .2s}
-#recent-posts .recent-post-item .recent-post-info:hover{background:var(--ly-card-bg)}
-#recent-posts .recent-post-item .article-title{font-size:15px!important;line-height:1.5!important;font-weight:500;margin:0!important;-webkit-line-clamp:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-#recent-posts .recent-post-item .article-meta-wrap{margin:0!important;font-size:12px!important;flex:none;white-space:nowrap;opacity:.68}
-#recent-posts .recent-post-item .article-meta-label{display:none}
-@media(max-width:640px){#recent-posts .recent-post-item .recent-post-info{flex-direction:column;align-items:flex-start;gap:4px;padding:11px 16px!important}#recent-posts .recent-post-item .article-title{white-space:normal}}
-/* 首页文章列表：最新 3 篇 + 首篇略微突出 */
-body.ly-home #recent-posts .recent-post-item:nth-child(n+5){display:none!important}
-body.ly-home #recent-posts #pagination{display:none!important}
-.ly-posts-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--ly-card-div)}
-.ly-posts-hd strong{font-size:15.5px;font-weight:600}
-.ly-posts-hd a{font-size:12.5px;opacity:.68;transition:color .2s,opacity .2s}
-.ly-posts-hd a:hover{color:var(--ly-accent);opacity:1}
-body.ly-home #recent-posts .recent-post-item:nth-child(2) .article-title{font-size:16.5px!important;font-weight:600}
-/* 关于泠潇（双入口按钮） */
-.ly-about-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ly-about-btn{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;border:1px solid var(--ly-card-div);background:var(--ly-card-bg);color:inherit!important;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
-.ly-about-btn:hover{border-color:var(--ly-accent);background:var(--ly-card-bg2);transform:translateY(-1px)}
-.ly-about-btn>i:first-child{color:var(--ly-accent);font-size:15px;width:18px;text-align:center;flex:none}
-.ly-about-btn span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.ly-about-btn strong{font-size:14px;font-weight:600;line-height:1.35}
-.ly-about-btn em{font-style:normal;font-size:12px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ly-about-arr{font-size:12px;opacity:.45;transition:transform .2s,opacity .2s}
-.ly-about-btn:hover .ly-about-arr{opacity:1;color:var(--ly-accent);transform:translateX(3px)}
-@media(max-width:768px){.ly-about-links{grid-template-columns:1fr}}
-/* 侧栏友链单列紧凑显示 */
-#aside-content .ly-flinks{grid-template-columns:1fr}
-/* 公告图标与深色模式页脚配色 */
-.card-announcement .item-headline i{color:var(--ly-accent)!important}
-[data-theme="dark"] #footer{background:#0b0e10;border-top:1px solid rgba(169,211,216,.12)}
-[data-theme="dark"] #footer>*{color:rgba(255,255,255,.55)}
-[data-theme="dark"] #footer a{color:rgba(255,255,255,.68)}
-[data-theme="dark"] #footer a:hover{color:var(--ly-accent)}
-/* 详情页隐藏关于/技能/设备卡（首页被 JS 搬走后不受影响；友链常驻右侧栏） */
-#aside-content > .card-about-home,#aside-content > .card-skill,#aside-content > .card-device{display:none}
-</style>
-<script>
-(function () {
-  try {
-    if (localStorage.getItem('theme') === null && window.btf && btf.activateDarkMode) {
-      localStorage.setItem('theme', JSON.stringify({ value: 'dark' }));
-      btf.activateDarkMode();
-    }
-  } catch (e) {}
-})();
-</script>
-<meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/mayadajie.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(https://pub-0124ca7c3b2943e7af425f91247b7049.r2.dev/2026/12/b42543cc613231641e94ef578be08713.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">LiNSO ARCHIVE</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">LiNSO ARCHIVE</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/linsovo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:linsovo@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/posts/vivo-x-fold3-pro-review/" title="3500 元的「满配大折叠」，却被大学生用了半年就退货？vivo X Fold3 Pro 使用测评报告">3500 元的「满配大折叠」，却被大学生用了半年就退货？vivo X Fold3 Pro 使用测评报告</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-01T12:00:00.000Z" title="发表于 2026-12-01 20:00:00">2026-12-01</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%95%B0%E7%A0%81%E8%AF%84%E6%B5%8B/">数码评测</a></span></div><div class="content">海鲜市场 3500 元拿下昔日「满配大折叠」标杆 vivo X Fold3 Pro，高强度主力机使用半年后却选择出掉回血——一份来自大学生的真实祛魅报告。</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/posts/oppo-find-x6-pro-review/" title="X8 Ultra 发布之后，它依然是最均衡、使用体验最好的超大杯旗舰——OPPO Find X6 Pro 冷饭测评">X8 Ultra 发布之后，它依然是最均衡、使用体验最好的超大杯旗舰——OPPO Find X6 Pro 冷饭测评</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-04-18T12:00:00.000Z" title="发表于 2025-04-18 20:00:00">2025-04-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%95%B0%E7%A0%81%E8%AF%84%E6%B5%8B/">数码评测</a></span></div><div class="content">海鲜市场 2300 元收来的全原 OPPO Find X6 Pro，升至 ColorOS 15 当主力机使用一个半月——在 Pro 与 Ultra 之间，它依然是极少见的「均衡神机」。</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/posts/huawei-p30-review/" title="超越 Pro 版！P 系列的小米 13，标准版小屏荣光——华为 P30 冷饭测评">超越 Pro 版！P 系列的小米 13，标准版小屏荣光——华为 P30 冷饭测评</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-03-22T12:00:00.000Z" title="发表于 2025-03-22 20:00:00">2025-03-22</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%95%B0%E7%A0%81%E8%AF%84%E6%B5%8B/">数码评测</a></span></div><div class="content">165g 极佳手感、三星钻排直屏倒反天罡打败 Pro 版周冬雨屏、还自带 3.5mm 耳机孔与鸿蒙 4——如今海鲜市场 300 元的华为 P30，依然是 P 系列的标准版小屏荣光。</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/posts/huawei-mate20-review/" title="末代 LCD 影像旗舰！小米 15 Ultra 祖师爷，第一台全焦段徕卡手机——华为 Mate 20 冷饭测评">末代 LCD 影像旗舰！小米 15 Ultra 祖师爷，第一台全焦段徕卡手机——华为 Mate 20 冷饭测评</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-03-08T12:00:00.000Z" title="发表于 2025-03-08 20:00:00">2025-03-08</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%95%B0%E7%A0%81%E8%AF%84%E6%B5%8B/">数码评测</a></span></div><div class="content">七年过去，这台搭载麒麟 980、极窄边框 LCD 屏、3.5mm 耳机孔和初代全焦段徕卡三摄的华为 Mate 20 标准版，如今 350 元均价依然是极佳的实用主义备用机。</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/posts/kai-zhang/" title="LiNSO Starter Edition">LiNSO Starter Edition</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2005-12-04T16:00:00.000Z" title="发表于 2005-12-05 00:00:00">2005-12-05</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">碎碎念</a></span></div><div class="content">LiNSO ARCHIVE欢迎您来~本篇是Linso全手搓的第一篇碎碎念文章</div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/mayadajie.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">泠潇</div><div class="author-info-description"><div class="ly-card">
-<p class="ly-sign">被困在十七岁的夏天永远长不大的某人<br>爱好是数码、音乐和写作</p>
-<div class="ly-seg">
-<div class="ly-frag"><i class="fas fa-venus-mars"></i><strong>性别</strong><span>男</span></div>
-<div class="ly-frag"><i class="fas fa-clock"></i><strong>时区</strong><span>UTC+8</span></div>
-<div class="ly-frag"><i class="fas fa-location-dot"></i><strong>所在地</strong><span>海南海口</span></div>
-<div class="ly-frag"><i class="fas fa-brain"></i><strong>MBTI</strong><span>ENFP-T</span></div>
-</div>
-<div class="ly-seg">
-<a class="ly-frag ly-frag-link" href="mailto:linsovo@qq.com"><i class="fas fa-envelope"></i><strong>邮箱</strong><span>linsovo@qq.com</span></a>
-<a class="ly-frag ly-frag-link" href="https://github.com/linsovo" target="_blank" rel="noopener"><i class="fab fa-github"></i><strong>GitHub</strong><span>@linsovo</span></a>
-</div>
-</div>
-</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://space.bilibili.com/114187952"><i class="fab fa-bilibili"></i><span>关注泠潇谢谢喵</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/linsovo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:linsovo@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">泠潇更(mō)新(yú)中……<br>梦想是睡到自然醒(。-ω-)zzz</div></div><div class="card-widget card-about-home" id="card-about-home"><div class="item-headline"><i class="fas fa-id-card"></i><span>关于泠潇</span></div><div class="item-content"><div class="ly-about-links">
-  <a class="ly-about-btn" href="/about/">
-    <i class="fas fa-user"></i>
-    <span><strong>正经版</strong><em>关于我 / 近况与学历</em></span>
-    <i class="fas fa-arrow-right ly-about-arr"></i>
-  </a>
-  <a class="ly-about-btn" href="/posts/kai-zhang/">
-    <i class="fas fa-terminal"></i>
-    <span><strong>不正经版</strong><em>LiNSO Starter Edition · 奖项与 TMI</em></span>
-    <i class="fas fa-arrow-right ly-about-arr"></i>
-  </a>
-</div>
-</div></div><div class="card-widget card-skill" id="card-skill"><div class="item-headline"><i class="fas fa-tools"></i><span>我的技能</span></div><div class="item-content"><ul class="ly-sk-list">
-<li>
-<span class="ly-sk-hd"><i class="fas fa-film"></i><strong>视听语言</strong></span>
-<div class="ly-sk-grid">
-<div class="ly-sk-item" tabindex="0" data-tip="剪映专业版 · 90%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91v3.81L6.354 12L0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12l10.55-5.557zM9.982 13.873l7.797 4.083H2.157zm7.741-7.828l-7.742 4.057l-7.825-4.057z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:90%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="Canva · 80%"><div class="ly-sk-ico"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:80%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="PowerPoint · 80%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 3.2a8.2 8.2 0 0 1 8.2 8.2h-8.2V3.2zm-1 9.2h9a8.5 8.5 0 0 1-9 8.4v-8.4z" opacity=".78" /><path fill-rule="evenodd" d="M3.2 5.6h7.6c1 0 1.8.8 1.8 1.8v9.2c0 1-.8 1.8-1.8 1.8H3.2c-1 0-1.8-.8-1.8-1.8V7.4c0-1 .8-1.8 1.8-1.8zm1.4 3v6.8h1.5v-2.3h1.2c1.7 0 2.7-.9 2.7-2.3S9 8.6 7.3 8.6H4.6zm1.5 1.2h1.1c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1H6.1V9.8z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:80%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="Photoshop · 60%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="currentColor" d="M22.666 1.6C10.133 1.6 0 11.734 0 24.268v79.464C0 116.266 10.133 126.4 22.666 126.4h82.668c12.533 0 22.666-10.134 22.666-22.668V24.268C128 11.734 117.867 1.6 105.334 1.6H22.666zm23.201 31.734c4.373 0 8 .532 10.986 1.652A19.05 19.05 0 0 1 64 39.361a16.976 16.976 0 0 1 3.894 6.079c.8 2.24 1.225 4.533 1.225 6.933 0 4.587-1.066 8.373-3.2 11.36-2.132 2.986-5.118 5.227-8.585 6.507-3.627 1.334-7.627 1.813-12 1.813-1.28 0-2.135 0-2.668-.053-.533-.053-1.28-.053-2.293-.053v17.12c.053.373-.213.694-.586.747H29.44c-.426 0-.638-.215-.638-.695V34.24c0-.373.16-.588.533-.588.907 0 1.76 0 2.986-.052 1.28-.054 2.613-.052 4.053-.106 1.44-.053 2.987-.054 4.64-.107 1.654-.054 3.254-.053 4.854-.053zm1.19 10.504a18.68 18.68 0 0 0-.817.002c-1.386 0-2.613.001-3.627.055-1.066-.054-1.812-.001-2.185.052v17.92c.746.054 1.438.106 2.078.106h2.828c2.08 0 4.16-.32 6.133-.96 1.707-.48 3.2-1.494 4.373-2.827 1.12-1.334 1.654-3.146 1.654-5.493a8.776 8.776 0 0 0-1.226-4.746c-.907-1.386-2.188-2.454-3.735-3.04-1.727-.7-3.576-1.033-5.476-1.07zm44.73 2.723c2.187 0 4.427.158 6.613.478 1.6.213 3.146.642 4.586 1.229.214.053.427.265.533.478.054.213.108.427.108.64v8.694a.655.655 0 0 1-.266.533c-.48.107-.747.107-.96 0-1.6-.853-3.308-1.439-5.122-1.812-1.973-.427-3.946-.695-5.972-.695-1.067-.054-2.188.108-3.201.374-.694.16-1.28.534-1.653 1.067-.266.427-.426.96-.426 1.44s.214.96.534 1.386c.48.587 1.119 1.068 1.812 1.442a48.8 48.8 0 0 0 3.787 1.757c2.88.96 5.653 2.295 8.213 3.895 1.76 1.12 3.2 2.614 4.213 4.427a11.509 11.509 0 0 1 1.228 5.493 12.412 12.412 0 0 1-2.082 7.093 13.362 13.362 0 0 1-5.972 4.746c-2.614 1.12-5.814 1.707-9.654 1.707-2.454 0-4.852-.213-7.252-.693a21.51 21.51 0 0 1-5.44-1.707c-.373-.213-.641-.587-.588-1.014V78.24c0-.16.053-.374.213-.48.16-.107.32-.052.48.054a22.83 22.83 0 0 0 6.614 2.614c2.027.533 4.161.799 6.295.799 2.026 0 3.466-.267 4.426-.747.853-.373 1.439-1.28 1.439-2.24 0-.746-.426-1.441-1.28-2.135-.853-.693-2.613-1.492-5.226-2.505a32.638 32.638 0 0 1-7.574-3.84 13.81 13.81 0 0 1-4.053-4.533 11.44 11.44 0 0 1-1.226-5.44c0-2.293.639-4.48 1.812-6.453 1.333-2.133 3.308-3.84 5.602-4.906 2.506-1.28 5.652-1.867 9.44-1.867z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:60%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="FL Studio · 30%"><div class="ly-sk-ico"><svg stroke-width="2.5" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M14.81 16.195c-1.19 2.081-2.379 5.55-2.775 7.631c-1.388 7.037.198 18.236 3.964 19.525c3.865 1.288 10.307-6.046 13.479-11.398c1.387-2.28 2.676-6.244 2.973-9.118" /><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M24.622 11.933c-.793-1.387-2.874-3.37-4.857-3.27c-4.261.099-7.83 3.964-7.334 6.739c.397 1.685 3.965.198 7.83-.793m9.911 4.261c1.486 2.479 3.171 5.452 4.559 5.452c2.478.099 2.28-6.541-.496-9.614c-1.09-1.288-3.766-1.883-5.847-1.288" /><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M26.505 12.627c4.856 1.685 4.162 4.46 3.37 6.244c-.992 2.478-4.163 5.253-6.74 4.46s-4.163-5.352-2.478-9.614c.991-2.478 3.37-1.883 5.848-1.09M32.65 4.5c-.992.694-2.18 1.784-3.271 3.27c-1.09 1.487-2.379 3.668-2.874 4.758" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:30%"></div></div></div>
-</div>
-</li>
-<li>
-<span class="ly-sk-hd"><i class="fas fa-code"></i><strong>计算机</strong></span>
-<div class="ly-sk-grid">
-<div class="ly-sk-item" tabindex="0" data-tip="Scratch · 90%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 2h2.2l1.2 1.7h3.2L12.8 2H19a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm10.6 5.5c-1-.7-2.4-1.1-3.8-1.1-2.6 0-4.6 1.4-4.6 3.5 0 1.9 1.4 3 3.9 3.6l1.4.3c1.3.3 1.9.7 1.9 1.4 0 .9-.9 1.5-2.3 1.5-1.3 0-2.5-.5-3.4-1.2l-1.5 2c1.2 1 2.9 1.6 4.8 1.6 3 0 5-1.5 5-3.8 0-1.9-1.2-3.1-4-3.7l-1.4-.3c-1.2-.3-1.8-.6-1.8-1.3 0-.8.8-1.3 2-1.3 1 0 2 .3 2.8.9l1-2.1z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:90%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="Windows · 75%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="currentColor" d="M67.328 67.331h60.669V128H67.328zm-67.325 0h60.669V128H.003zM67.328 0h60.669v60.669H67.328zM.003 0h60.669v60.669H.003z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:75%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="macOS · 75%"><div class="ly-sk-ico"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M97.905 67.885c.174 18.8 16.494 25.057 16.674 25.137-.138.44-2.607 8.916-8.597 17.669-5.178 7.568-10.553 15.108-19.018 15.266-8.318.152-10.993-4.934-20.504-4.934-9.508 0-12.479 4.776-20.354 5.086-8.172.31-14.395-8.185-19.616-15.724C15.822 94.961 7.669 66.8 18.616 47.791c5.438-9.44 15.158-15.417 25.707-15.571 8.024-.153 15.598 5.398 20.503 5.398 4.902 0 14.106-6.676 23.782-5.696 4.051.169 15.421 1.636 22.722 12.324-.587.365-13.566 7.921-13.425 23.639M82.272 21.719c4.338-5.251 7.258-12.563 6.462-19.836-6.254.251-13.816 4.167-18.301 9.416-4.02 4.647-7.54 12.087-6.591 19.216 6.971.54 14.091-3.542 18.43-8.796" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:75%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="Ubuntu · 45%"><div class="ly-sk-ico"><svg fill="currentColor" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path d="M24 0v128h80.662V0H24zm53.22 55.023c4.613 0 8.35 3.768 8.35 8.416 0 4.648-3.737 8.416-8.35 8.416-4.61 0-8.35-3.768-8.35-8.416 0-4.648 3.74-8.416 8.35-8.416zm-11.486.854c.653.004 1.309.033 1.965.086a12.213 12.213 0 00-2.533 6.824c-6.573.122-12.64 3.392-16.398 8.842a11.834 11.834 0 00-3.815-1.549 11.785 11.785 0 00-2.52-.271c-.21 0-.421.002-.634.015l-.004.002c4.872-8.663 14.146-14.006 23.94-13.949zm22.594 12.328a27.771 27.771 0 013.938 20.963 27.677 27.677 0 01-5.303 11.342l.002.006-.004-.004.002-.002a12.092 12.092 0 00-3.996-6.268 20.658 20.658 0 002.597-6.52 20.736 20.736 0 00-1.93-13.976 12.1 12.1 0 004.694-5.54zM42.443 73.48c4.611 0 8.35 3.768 8.35 8.416 0 4.648-3.739 8.416-8.35 8.416-4.612 0-8.35-3.768-8.35-8.416 0-4.648 3.738-8.416 8.35-8.416zm4.963 19.417c2.826 5.492 7.853 9.364 13.87 10.663l.001-.004a20.048 20.048 0 002.05.336 12.107 12.107 0 002.443 7.037 27.24 27.24 0 01-5.93-.614c-8.903-1.924-16.153-8.07-19.572-16.535a11.934 11.934 0 007.138-.883zm27.936 2.291c4.612 0 8.35 3.769 8.35 8.417 0 4.647-3.738 8.416-8.35 8.416-4.611 0-8.352-3.769-8.352-8.416 0-4.648 3.74-8.416 8.352-8.416z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:45%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="Python · 35%"><div class="ly-sk-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="currentColor" d="M49.33 62h29.159C86.606 62 93 55.132 93 46.981V19.183c0-7.912-6.632-13.856-14.555-15.176-5.014-.835-10.195-1.215-15.187-1.191-4.99.023-9.612.448-13.805 1.191C37.098 6.188 35 10.758 35 19.183V30h29v4H23.776c-8.484 0-15.914 5.108-18.237 14.811-2.681 11.12-2.8 17.919 0 29.53C7.614 86.983 12.569 93 21.054 93H31V79.952C31 70.315 39.428 62 49.33 62zm-1.838-39.11c-3.026 0-5.478-2.479-5.478-5.545 0-3.079 2.451-5.581 5.478-5.581 3.015 0 5.479 2.502 5.479 5.581-.001 3.066-2.465 5.545-5.479 5.545zm74.789 25.921C120.183 40.363 116.178 34 107.682 34H97v12.981C97 57.031 88.206 65 78.489 65H49.33C41.342 65 35 72.326 35 80.326v27.8c0 7.91 6.745 12.564 14.462 14.834 9.242 2.717 17.994 3.208 29.051 0C85.862 120.831 93 116.549 93 108.126V97H64v-4h43.682c8.484 0 11.647-5.776 14.599-14.66 3.047-9.145 2.916-17.799 0-29.529zm-41.955 55.606c3.027 0 5.479 2.479 5.479 5.547 0 3.076-2.451 5.579-5.479 5.579-3.015 0-5.478-2.502-5.478-5.579 0-3.068 2.463-5.547 5.478-5.547z" /></svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:35%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="C++ · 25%"><div class="ly-sk-ico"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"> <path fill="currentColor" d="M63.443 0c-1.782 0-3.564.39-4.916 1.172L11.594 28.27C8.89 29.828 6.68 33.66 6.68 36.78v54.197c0 1.562.55 3.298 1.441 4.841l-.002.002c.89 1.543 2.123 2.89 3.475 3.672l46.931 27.094c2.703 1.562 7.13 1.562 9.832 0h.002l46.934-27.094c1.352-.78 2.582-2.129 3.473-3.672.89-1.543 1.441-3.28 1.441-4.843V36.779c0-1.557-.55-3.295-1.441-4.838v-.002c-.891-1.545-2.121-2.893-3.473-3.67L68.359 1.173C67.008.39 65.226 0 63.443 0zm.002 26.033c13.465 0 26.02 7.246 32.77 18.91l-16.38 9.479c-3.372-5.836-9.66-9.467-16.39-9.467-10.432 0-18.922 8.49-18.922 18.924S53.013 82.8 63.445 82.8c6.735 0 13.015-3.625 16.395-9.465l16.375 9.477c-6.746 11.662-19.305 18.91-32.77 18.91-20.867 0-37.843-16.977-37.843-37.844s16.976-37.844 37.843-37.844v-.002zM92.881 57.57h4.201v4.207h4.203v4.203h-4.203v4.207h-4.201V65.98h-4.207v-4.203h4.207V57.57zm15.765 0h4.208v4.207h4.203v4.203h-4.203v4.207h-4.208V65.98h-4.205v-4.203h4.205V57.57z" /> </svg></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:25%"></div></div></div>
-</div>
-</li>
-<li>
-<span class="ly-sk-hd"><i class="fas fa-language"></i><strong>阅读与写作</strong></span>
-<div class="ly-sk-grid">
-<div class="ly-sk-item" tabindex="0" data-tip="中文 · 90%"><div class="ly-sk-ico"><span class="ly-sk-glyph">中</span></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:90%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="English · 75%"><div class="ly-sk-ico"><span class="ly-sk-glyph">En</span></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:75%"></div></div></div>
-<div class="ly-sk-item" tabindex="0" data-tip="한국어 · 35%"><div class="ly-sk-ico"><span class="ly-sk-glyph">한</span></div><div class="ly-sk-bar"><div class="ly-sk-fill" style="width:35%"></div></div></div>
-</div>
-</li>
-<li>
-<span class="ly-sk-hd"><i class="fas fa-star"></i><strong>其余技能</strong></span>
-<div class="ly-sk-text">主持与朗诵、声乐、舞蹈、辩论、摄影、装机</div>
-</li>
-</ul>
-</div></div><div class="card-widget card-device" id="card-device"><div class="item-headline"><i class="fas fa-laptop"></i><span>我的设备</span></div><div class="item-content"><ul class="ly-dev-list">
-<li>
-<div class="ly-dev-main"><i class="fas fa-desktop"></i><strong>计算机</strong><span>BEVERLY ITX主机</span></div>
-<div class="ly-dev-sub">Ryzen 7 5700X + Radeon RX 6600 XT</div>
-</li>
-<li>
-<div class="ly-dev-main"><i class="fas fa-laptop"></i><strong>笔记本</strong><span>HUAWEI MateBook E Go</span></div>
-<div class="ly-dev-sub">Snapdragon 8cx Gen 3</div>
-</li>
-<li>
-<div class="ly-dev-main"><i class="fas fa-tablet-screen-button"></i><strong>平板电脑</strong><span>REDMI K Pad</span></div>
-<div class="ly-dev-sub">Mediatek Dimensity 9400 Plus</div>
-</li>
-<li>
-<div class="ly-dev-main"><i class="fas fa-mobile-screen"></i><strong>手机</strong><span>vivo S50 Pro mini</span></div>
-<div class="ly-dev-sub">Snapdragon 8 Gen 5</div>
-</li>
-<li>
-<div class="ly-dev-main"><i class="fas fa-camera"></i><strong>相机</strong><span>SONY A5000</span></div>
-<div class="ly-dev-sub">SONY E PZ 16-50mm F3.5-5.6 OSS</div>
-</li>
-<li>
-<div class="ly-dev-main"><i class="fas fa-microphone"></i><strong>采编设备</strong><span>DJI Pocket 3</span></div>
-<div class="ly-dev-sub">with DJI Mic mini</div>
-</li>
-</ul>
-</div></div><div class="card-widget card-links" id="card-links"><div class="item-headline"><i class="fas fa-link"></i><span>友情链接</span></div><div class="item-content"><div class="ly-flinks">
-<a class="ly-flink" href="https://siao.dev" target="_blank" rel="noopener">
-<img src="https://aloe-assets.23451234.xyz/2026/01/avatar.png" alt="" loading='lazy'>
-<div>
-<div class="ly-flink-n">Aloe</div>
-<div class="ly-flink-d">網際網路、虛擬機、C++、Arch Linux</div>
-</div>
-</a>
-</div>
-</div></div><div class="sticky_layout"><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-17T16:05:41.391Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 泠潇</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
-  _seq: 0,
-  init: str => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: subtitleType => {
-    const seq = ++window.typedJSFn._seq
-    const invoke = () => {
-      if (seq === window.typedJSFn._seq) subtitleType()
-    }
-
-    if (true) {
-      if (typeof Typed === 'function') invoke()
-      else btf.getScript('https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.min.js').then(invoke)
-    } else {
-      invoke()
-    }
-  },
-  fetchSubtitle: (fetcher, parser) => {
-    const seq = window.typedJSFn._seq
-    Promise.resolve()
-      .then(fetcher)
-      .then(parser)
-      .then(({ content, extra = [] }) => {
-        if (seq !== window.typedJSFn._seq) return
-        typedJSFn.processSubtitle(content, extra)
-      })
-      .catch(err => {
-        if (seq !== window.typedJSFn._seq) return
-        console.error('Failed to get the subtitle API:', err)
-        typedJSFn.processSubtitle(["请不要害怕这个让我们相遇的世界","会更新数码测评/硬件折腾记录/碎碎念","不知道……先空着吧"])
-      })
-  },
-  processSubtitle: (content, extraContents = []) => {
-    if (true) {
-      const sub = ["请不要害怕这个让我们相遇的世界","会更新数码测评/硬件折腾记录/碎碎念","不知道……先空着吧"].slice()
-
-      if (extraContents.length > 0) {
-        sub.unshift(...extraContents)
-      }
-
-      if (typeof content === 'string') {
-        sub.unshift(content)
-      } else if (Array.isArray(content)) {
-        sub.unshift(...content)
-      }
-
-      sub.length > 0 && typedJSFn.init(sub)
-    } else {
-      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
-        (Array.isArray(content) && content.length > 0 ? content[0] : '')
-    }
-  }
-}
-btf.addGlobalFn('pjaxSendOnce', () => {
-  window.typedJSFn._seq++
-  typed && typed.destroy()
-  window.typed = null
-}, 'typedDestroy')
-</script><script>function subtitleType () {
-  typedJSFn.processSubtitle(["请不要害怕这个让我们相遇的世界","会更新数码测评/硬件折腾记录/碎碎念","不知道……先空着吧"])
-}
-typedJSFn.run(subtitleType)</script></div><script>
-(function () {
-  function moveCards() {
-    var isHome = location.pathname === '/' || location.pathname === '/index.html'
-    document.body.classList.toggle('ly-home', isHome)
-    var rp = document.getElementById('recent-posts')
-    var a = document.getElementById('card-about-home')
-    var s = document.getElementById('card-skill')
-    var d = document.getElementById('card-device')
-    if (!rp || !isHome) return
-    var items = rp.querySelector('.recent-post-items')
-    if (items && !items.querySelector('.ly-posts-hd')) {
-      var hd = document.createElement('div')
-      hd.className = 'ly-posts-hd'
-      hd.innerHTML = '<strong>最新文章</strong><a href="/archives/">全部归档 ↗</a>'
-      items.insertBefore(hd, items.firstChild)
-    }
-    if (a && a.parentNode !== rp) rp.appendChild(a)
-    if (s && d) {
-      var wrap = document.getElementById('ly-two-cards')
-      if (!wrap) {
-        wrap = document.createElement('div')
-        wrap.id = 'ly-two-cards'
-        wrap.className = 'ly-two-cards'
-        rp.appendChild(wrap)
-      }
-      if (s.parentNode !== wrap) wrap.appendChild(s)
-      if (d.parentNode !== wrap) wrap.appendChild(d)
-    }
-    var aboutWrap = document.getElementById('lyAboutHome')
-    if (aboutWrap && !aboutWrap.dataset.bound) {
-      aboutWrap.dataset.bound = '1'
-      var btns = aboutWrap.querySelectorAll('[data-ly-mode]')
-      var panes = aboutWrap.querySelectorAll('[data-ly-pane]')
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var mode = btn.getAttribute('data-ly-mode')
-          btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-ly-mode') === mode) })
-          panes.forEach(function (p) { p.classList.toggle('ly-hidden', p.getAttribute('data-ly-pane') !== mode) })
-        })
-      })
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', moveCards)
-  } else {
-    moveCards()
-  }
-  if (window.btf && btf.addGlobalFn) btf.addGlobalFn('pjaxComplete', moveCards, 'ly-two-cards')
-})();
-</script>
-<script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="泠潇潇很不高兴为您服务^^" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div></body></html>
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        if (e.key === 'Escape') { hideCtx(); close(); closeSearch(); closeAddLink(); closeWinver(); closeQ(); closeReboot(); }
+      });
+    })();
+  </script>
+</body>
+</html>
