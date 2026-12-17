@@ -208,9 +208,16 @@ blockquote,
   display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px;
   padding: 10px 10px 8px; align-items: center;
 }
-.qq05-ava { width: 52px; height: 52px; padding: 2px; border: 2px inset #808080; background: #0b121c; }
+.qq05-ava { position: relative; width: 52px; height: 52px; padding: 2px; border: 2px inset #808080; background: #0b121c; overflow: hidden; cursor: var(--w98-cur-hand); }
 [data-theme="light"] .qq05-ava { background: #ffffff; }
 .qq05-ava img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important; }
+.qq05-ava img.qq-ava-retro { image-rendering: pixelated; image-rendering: crisp-edges; }
+.qq05-ava img.qq-ava-hd {
+  position: absolute; inset: 2px;
+  width: calc(100% - 4px); height: calc(100% - 4px);
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.qq05-ava:hover img.qq-ava-hd { opacity: 1; }
 .qq05-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .qq05-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
 [data-theme="light"] .qq05-name { color: #000080; }

@@ -37,7 +37,7 @@
     <!-- Authentic Win98 Titlebar -->
     <div class="y2k-titlebar" id="mainTitlebar" title="双击打开 winver.exe 彩蛋">
       <div class="y2k-tb-left">
-        <img src="/img/win98/win98-flag-0.png" alt="">
+        <img src="/img/win98/linso-app-icon.png" alt="">
         <span class="y2k-tb-title">LiNSO_ARCHIVE.exe</span>
         <span class="y2k-tb-status">— 泠潇更(mō)新(yú)中…… 梦想是睡到自然醒(。-ω-)zzz</span>
       </div>
@@ -112,7 +112,10 @@
           <span class="qq08-online" id="qqStatusToggle" title="点击切换 QQ 在线状态"><i id="qqStatusDot"></i><span id="qqStatusTxt">在线</span></span>
         </div>
         <div class="qq08-main">
-          <div class="qq08-avatar"><img src="/img/mayadajie.jpg" alt="泠潇"></div>
+          <div class="qq08-avatar" title="2005 像素版 · 悬停穿越回 2026 高清原图">
+            <img class="qq-ava-retro" src="/img/mayadajie-2005.png" alt="泠潇">
+            <img class="qq-ava-hd" src="/img/mayadajie.jpg" alt="泠潇">
+          </div>
           <div style="min-width:0">
             <div class="qq08-name-row">
               <span class="qq08-name">泠潇</span>
@@ -341,6 +344,10 @@
                 <img src="https://aloe-assets.23451234.xyz/2026/01/avatar.png" alt="Aloe">
                 <div style="min-width:0"><div class="y2k-friend-n">Aloe</div><div class="y2k-friend-d">網際網路、虛擬機、C++、Arch Linux</div></div>
               </a>
+              <a class="y2k-friend" href="https://cloveryan.com/" target="_blank" rel="noopener">
+                <img src="https://cloveryan.com/favicon.png" alt="Clover Yan 的小屋">
+                <div style="min-width:0"><div class="y2k-friend-n">Clover Yan 的小屋</div><div class="y2k-friend-d">生命是灰色的，理论之树常青。</div></div>
+              </a>
               <a class="y2k-friend y2k-friend-add" href="javascript:void(0)" id="openAddLinkBtn">
                 <span class="y2k-friend-ico"><img src="/img/win98/net-wizard.png" alt="网上邻居向导"></span>
                 <div style="min-width:0">
@@ -452,7 +459,7 @@
       <div class="modal-body l-modal-body">
         <div class="l-sec-hd">第一步：本站友链信息（点击即可复制）</div>
         <div class="l-my-info">
-          <div class="l-row"><b>站名</b><span>LiNSO ARCHIVE</span><button class="y2k-btn l-cp" type="button" data-copy="LiNSO ARCHIVE">复制</button></div>
+          <div class="l-row"><b>站名</b><span>LiNSO ARCHIVE 98</span><button class="y2k-btn l-cp" type="button" data-copy="LiNSO ARCHIVE 98">复制</button></div>
           <div class="l-row"><b>网址</b><span>https://linsovo.github.io</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io">复制</button></div>
           <div class="l-row"><b>头像</b><span>https://linsovo.github.io/img/mayadajie.jpg</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io/img/mayadajie.jpg">复制</button></div>
           <div class="l-row"><b>简介</b><span>请不要害怕让我们相遇的这个世界</span><button class="y2k-btn l-cp" type="button" data-copy="请不要害怕让我们相遇的这个世界">复制</button></div>
@@ -578,6 +585,27 @@
     </div>
   </div>
 
+  <!-- Authentic Win98 Shutting Down Splash (Matches Boot Screen, Block-by-Block Progress -> Orange Screen) -->
+  <div class="w98-boot" id="w98ShuttingDown" role="dialog" aria-label="正在关闭 Windows 98">
+    <div class="w98-boot-win">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title" id="sdSplashTitle">正在关闭 LiNSO ARCHIVE 98</span>
+        </div>
+      </div>
+      <div class="w98-boot-body">
+        <img src="/img/win98/win98-flag.png" alt="">
+        <div style="flex:1;min-width:0">
+          <div class="w98-boot-hd" id="sdSplashHd">正在关闭 LiNSO-Workstation ...</div>
+          <div class="w98-boot-sub" id="sdSplashStatus">正在保存十七岁的夏天与个人桌面设置...</div>
+          <div class="w98-boot-bar"><i id="sdBarFill"></i></div>
+        </div>
+      </div>
+      <div class="w98-boot-skip" id="sdSplashSkip">点击屏幕或按任意键立即跳过 &gt;&gt;</div>
+    </div>
+  </div>
+
   <!-- Authentic Win98 Safe-to-Turn-Off Shutdown Screen -->
   <div class="w98-shutdown" id="w98Shutdown" role="dialog" aria-label="Windows 98 关机画面">
     <div class="w98-shutdown-main">现在您可以安全地关闭计算机了。</div>
@@ -598,7 +626,7 @@
   <!-- Authentic Win98 Desktop Icons (Visible when Main Window is Minimized) -->
   <div class="w98-desktop-icons" id="w98DesktopIcons" aria-label="Windows 98 桌面图标">
     <button class="w98-dicon" type="button" data-dicon="restore" title="双击还原 LiNSO_ARCHIVE.exe">
-      <img src="/img/win98/win98-flag.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+      <img src="/img/win98/linso-app-icon.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="computer" title="双击查看系统属性">
       <img src="/img/win98/monitor-win98.png" alt=""><span>我的电脑</span>
@@ -618,7 +646,7 @@
   <div class="w98-startmenu" id="w98StartMenu" role="menu" aria-label="Windows 98 开始菜单">
     <div class="w98-sm-side"><span>LiNSO<b>98</b></span></div>
     <div class="w98-sm-list">
-      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/win98/win98-flag-0.png" alt=""><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
+      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/win98/linso-app-icon.png" alt=""><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
       <div class="w98-sm-sep"></div>
       <a class="w98-sm-item" href="/archives/"><img src="/img/win98/directory_open_file_mydocs-4.png" alt=""><span>文档(<u>D</u>) · 全部归档</span></a>
       <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span></a>
@@ -640,7 +668,7 @@
         <img src="/img/win98/win98-flag-0.png" alt=""><span>开始</span>
       </button>
       <button class="w98-task-item active" id="tbRestoreBtn" type="button" title="点击最小化 / 还原 LiNSO_ARCHIVE.exe">
-        <img src="/img/win98/win98-flag-0.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+        <img src="/img/win98/linso-app-icon.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
       </button>
     </div>
     <div class="w98-tray" id="tbClock">00:00</div>
@@ -716,10 +744,12 @@
         } else {
           document.body.classList.add('w98-boot-pending');
           bootEl.classList.add('show');
+          let bootStepTimer = null;
           let done = false;
           const finishBoot = () => {
             if (done) return;
             done = true;
+            if (bootStepTimer) { clearTimeout(bootStepTimer); bootStepTimer = null; }
             document.removeEventListener('keydown', finishBoot);
             try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
             if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
@@ -730,11 +760,30 @@
           };
           bootEl.addEventListener('click', finishBoot);
           document.addEventListener('keydown', finishBoot);
-          setTimeout(() => { bootFill.style.width = '30%'; }, 100);
-          setTimeout(() => { bootFill.style.width = '62%'; if (bootStatus) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...'; }, 900);
-          setTimeout(() => { bootFill.style.width = '88%'; if (bootStatus) bootStatus.textContent = '欢迎回来，正在打开桌面...'; }, 1850);
-          setTimeout(() => { bootFill.style.width = '100%'; }, 2550);
-          setTimeout(finishBoot, 3000);
+          // Authentic Win98 discrete block-by-block progress bar (15px per block, zero smooth slide)
+          const bootBarWrap = bootFill.parentElement;
+          const maxW = Math.max(150, (bootBarWrap ? bootBarWrap.clientWidth : 390) - 8);
+          const totalBlocks = Math.max(10, Math.floor((maxW + 3) / 15));
+          let curBlock = 0;
+          const stepBootBar = () => {
+            if (done) return;
+            curBlock = Math.min(totalBlocks, curBlock + 1);
+            bootFill.style.width = (curBlock >= totalBlocks ? maxW : curBlock * 15 - 3) + 'px';
+            const ratio = curBlock / totalBlocks;
+            if (bootStatus) {
+              if (ratio >= 0.72) bootStatus.textContent = '欢迎回来，正在打开桌面...';
+              else if (ratio >= 0.36) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...';
+            }
+            if (curBlock >= totalBlocks) {
+              bootStepTimer = setTimeout(finishBoot, 220);
+              return;
+            }
+            // Slight authentic Win98 disk-read stutter rhythm (fast ticks with occasional brief pause)
+            const baseMs = Math.round(2550 / totalBlocks);
+            const jitter = (curBlock % 7 === 0) ? baseMs * 2.1 : (curBlock % 4 === 0 ? baseMs * 0.55 : baseMs);
+            bootStepTimer = setTimeout(stepBootBar, Math.max(45, Math.round(jitter)));
+          };
+          bootStepTimer = setTimeout(stepBootBar, 90);
         }
       }
 
@@ -861,7 +910,7 @@
         }
         if (q === 'cmd' || q === 'cmd.exe') {
           sCount.textContent = 'MS-DOS Prompt';
-          sResults.innerHTML = '<div class="s-empty" style="text-align:left;line-height:1.7">Microsoft(R) Windows 98<br>&nbsp;&nbsp;&nbsp;(C)Copyright Microsoft Corp 1981-1998.<br><br>C:\LiNSO_ARCHIVE&gt; dir<br>01/01/2005  00:00  &lt;DIR&gt;  DOCS (' + searchIndex.length + ' posts)<br>12/18/2026  03:20  &lt;DIR&gt;  WMP64 (13 tracks)<br>提示：欢迎回到 2005 年的终端！</div>';
+          sResults.innerHTML = '<div class="s-empty" style="text-align:left;line-height:1.7">Microsoft(R) Windows 98<br>&nbsp;&nbsp;&nbsp;(C)Copyright Microsoft Corp 1981-1998.<br><br>C:\\LiNSO_ARCHIVE&gt; dir<br>01/01/2005  00:00  &lt;DIR&gt;  DOCS (' + searchIndex.length + ' posts)<br>12/18/2026  03:20  &lt;DIR&gt;  WMP64 (13 tracks)<br>提示：欢迎回到 2005 年的终端！</div>';
           return;
         }
         if (!q) {
@@ -919,7 +968,7 @@
         const u = (document.getElementById('flUrl').value || '').trim() || '（请填写网址）';
         const a = (document.getElementById('flAvatar').value || '').trim() || '（请填写头像链接）';
         const d = (document.getElementById('flDesc').value || '').trim() || '（请填写简介）';
-        return '你好泠潇，想和你交换友链！\n\n站名：' + n + '\n网址：' + u + '\n头像：' + a + '\n简介：' + d + '\n\n我已将 LiNSO ARCHIVE 添加到我的友链页面。';
+        return '你好泠潇，想和你交换友链！\n\n站名：' + n + '\n网址：' + u + '\n头像：' + a + '\n简介：' + d + '\n\n我已将 LiNSO ARCHIVE 98 添加到我的友链页面。';
       }
       document.getElementById('lCopyTpl').addEventListener('click', () => {
         const txt = buildLinkBody();
@@ -1064,12 +1113,73 @@
         });
       }
 
-      // 3) Main Window Close Button -> Leave 2005 Confirm (Synced Grayscale Scan) -> Safe Shutdown Screen
+      // 3) Main Window Close Button -> Leave 2005 Confirm (Synced Grayscale Scan) -> Win98 Shutdown Splash -> Safe Shutdown Screen
       const qModal = document.getElementById('qModal');
       const qVeil = document.getElementById('qVeil');
+      const sdSplashEl = document.getElementById('w98ShuttingDown');
+      const sdSplashTitle = document.getElementById('sdSplashTitle');
+      const sdSplashHd = document.getElementById('sdSplashHd');
+      const sdSplashStatus = document.getElementById('sdSplashStatus');
+      const sdBarFill = document.getElementById('sdBarFill');
       const sdEl = document.getElementById('w98Shutdown');
       const closeQ = () => qModal.classList.remove('open');
       const closeSd = () => sdEl.classList.remove('open');
+
+      function runShutdownSplash(isReboot, onComplete) {
+        if (!sdSplashEl || !sdBarFill) { if (onComplete) onComplete(); return; }
+        if (sdSplashTitle) sdSplashTitle.textContent = isReboot ? '正在重新启动 LiNSO ARCHIVE 98' : '正在关闭 LiNSO ARCHIVE 98';
+        if (sdSplashHd) sdSplashHd.textContent = isReboot ? '正在重新启动 LiNSO-Workstation ...' : '正在关闭 LiNSO-Workstation ...';
+        const msgs = isReboot
+          ? ['正在清空本地状态缓存与个人偏好...', '正在停止 Windows Media Player 6.4 与声卡驱动...', '即将重新启动 LiNSO-Workstation，请稍候...']
+          : ['正在保存十七岁的夏天与个人桌面设置...', '正在停止 Windows Media Player 6.4 与声卡驱动...', '正在安全关闭 LiNSO_ARCHIVE.exe，请稍候...'];
+        if (sdSplashStatus) sdSplashStatus.textContent = msgs[0];
+        sdBarFill.style.width = '0px';
+        sdSplashEl.style.display = '';
+        sdSplashEl.classList.add('show');
+
+        let sdTimer = null;
+        let finished = false;
+        const finishSplash = (e) => {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (finished) return;
+          finished = true;
+          if (sdTimer) { clearTimeout(sdTimer); sdTimer = null; }
+          sdSplashEl.removeEventListener('click', finishSplash);
+          document.removeEventListener('keydown', finishSplash, true);
+          sdSplashEl.classList.remove('show');
+          if (onComplete) onComplete();
+        };
+        setTimeout(() => {
+          if (finished) return;
+          sdSplashEl.addEventListener('click', finishSplash);
+          document.addEventListener('keydown', finishSplash, true);
+        }, 80);
+
+        const barWrap = sdBarFill.parentElement;
+        const maxW = Math.max(150, (barWrap ? barWrap.clientWidth : 390) - 8);
+        const totalBlocks = Math.max(10, Math.floor((maxW + 3) / 15));
+        let curBlock = 0;
+        const stepBar = () => {
+          if (finished) return;
+          curBlock = Math.min(totalBlocks, curBlock + 1);
+          sdBarFill.style.width = (curBlock >= totalBlocks ? maxW : curBlock * 15 - 3) + 'px';
+          const ratio = curBlock / totalBlocks;
+          if (sdSplashStatus) {
+            if (ratio >= 0.70) sdSplashStatus.textContent = msgs[2];
+            else if (ratio >= 0.35) sdSplashStatus.textContent = msgs[1];
+          }
+          if (curBlock >= totalBlocks) {
+            sdTimer = setTimeout(() => finishSplash(), 260);
+            return;
+          }
+          // ~3.3s total so it resolves right with the 3.6s Win98 shutdown chime
+          const baseMs = Math.round(3050 / totalBlocks);
+          const jitter = (curBlock % 6 === 0) ? baseMs * 2.0 : (curBlock % 4 === 0 ? baseMs * 0.6 : baseMs);
+          sdTimer = setTimeout(stepBar, Math.max(50, Math.round(jitter)));
+        };
+        sdTimer = setTimeout(stepBar, 100);
+      }
+
       document.getElementById('mainCloseBtn').addEventListener('click', () => {
         if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
         qModal.classList.remove('open');
@@ -1083,7 +1193,9 @@
         closeQ();
         if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
         if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
-        sdEl.classList.add('open');
+        runShutdownSplash(false, () => {
+          sdEl.classList.add('open');
+        });
       });
       sdEl.addEventListener('click', closeSd);
 
@@ -1102,13 +1214,16 @@
       document.getElementById('rbCloseTop').addEventListener('click', closeReboot);
       document.getElementById('rbCancel').addEventListener('click', closeReboot);
       document.getElementById('rbConfirm').addEventListener('click', () => {
+        closeReboot();
         if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
         if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
         try {
           sessionStorage.clear();
           ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'theme'].forEach((k) => localStorage.removeItem(k));
         } catch (_) {}
-        setTimeout(() => { location.reload(); }, 950);
+        runShutdownSplash(true, () => {
+          location.reload();
+        });
       });
 
       // 5) Toast Helper + Badge Wall Interactive Easter Eggs (Including CRT Scanline Toggle)
@@ -1171,46 +1286,6 @@
         if (!mainFrame || mainFrame.classList.contains('minimized')) return;
         mainFrame.classList.add('minimized');
         syncTaskbarState();
-
-      // 6b) Classic Win98 Desktop Icons (Click to Select, Double-Click or Touch to Open)
-      const dIcons = document.querySelectorAll('.w98-dicon[data-dicon]');
-      const clearDIconSel = () => dIcons.forEach((b) => b.classList.remove('selected'));
-      function openDesktopIcon(act) {
-        clearDIconSel();
-        if (act === 'restore') { restoreWin(); return; }
-        if (act === 'computer') { openWinver(); return; }
-        if (act === 'network') { openAddLink(); return; }
-        if (act === 'wmp') {
-          const wmpPlay = document.getElementById('wmpPlay');
-          if (wmpPlay) wmpPlay.click();
-          setTimeout(() => {
-            const info = window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null;
-            if (info) showToast((info.playing ? '▶ 正在播放：' : '❚❚ 已暂停：') + info.label);
-          }, 120);
-          return;
-        }
-        if (act === 'readme') {
-          if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
-          document.getElementById('mWinTitle').textContent = 'README_2005.txt - 记事本';
-          document.getElementById('mCat').textContent = 'C:\WINDOWS\Desktop\README_2005.txt';
-          document.getElementById('mDate').textContent = '2005-12-05';
-          document.getElementById('mTitle').textContent = '给翻到桌面角落的你：';
-          document.getElementById('mDesc').textContent = '你竟然真的把主窗口最小化来翻我的桌面了……既然都逛到这里了，别忘了点一下左下角开始菜单，或者早点去睡觉吧 ^^ —— 来自 2005 年的泠潇';
-          document.getElementById('mLink').style.display = 'none';
-          modal.classList.add('open');
-        }
-      }
-      dIcons.forEach((btn) => {
-        btn.addEventListener('pointerup', (e) => {
-          if (e.pointerType === 'touch') { openDesktopIcon(btn.dataset.dicon); return; }
-          clearDIconSel();
-          btn.classList.add('selected');
-        });
-        btn.addEventListener('dblclick', () => openDesktopIcon(btn.dataset.dicon));
-      });
-      document.addEventListener('click', (e) => {
-        if (e.target === document.body || e.target === document.documentElement) clearDIconSel();
-      });
         if (window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
       };
       const restoreWin = () => {
@@ -1218,46 +1293,6 @@
         if (!mainFrame || !mainFrame.classList.contains('minimized')) return;
         mainFrame.classList.remove('minimized');
         syncTaskbarState();
-
-      // 6b) Classic Win98 Desktop Icons (Click to Select, Double-Click or Touch to Open)
-      const dIcons = document.querySelectorAll('.w98-dicon[data-dicon]');
-      const clearDIconSel = () => dIcons.forEach((b) => b.classList.remove('selected'));
-      function openDesktopIcon(act) {
-        clearDIconSel();
-        if (act === 'restore') { restoreWin(); return; }
-        if (act === 'computer') { openWinver(); return; }
-        if (act === 'network') { openAddLink(); return; }
-        if (act === 'wmp') {
-          const wmpPlay = document.getElementById('wmpPlay');
-          if (wmpPlay) wmpPlay.click();
-          setTimeout(() => {
-            const info = window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null;
-            if (info) showToast((info.playing ? '▶ 正在播放：' : '❚❚ 已暂停：') + info.label);
-          }, 120);
-          return;
-        }
-        if (act === 'readme') {
-          if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
-          document.getElementById('mWinTitle').textContent = 'README_2005.txt - 记事本';
-          document.getElementById('mCat').textContent = 'C:\WINDOWS\Desktop\README_2005.txt';
-          document.getElementById('mDate').textContent = '2005-12-05';
-          document.getElementById('mTitle').textContent = '给翻到桌面角落的你：';
-          document.getElementById('mDesc').textContent = '你竟然真的把主窗口最小化来翻我的桌面了……既然都逛到这里了，别忘了点一下左下角开始菜单，或者早点去睡觉吧 ^^ —— 来自 2005 年的泠潇';
-          document.getElementById('mLink').style.display = 'none';
-          modal.classList.add('open');
-        }
-      }
-      dIcons.forEach((btn) => {
-        btn.addEventListener('pointerup', (e) => {
-          if (e.pointerType === 'touch') { openDesktopIcon(btn.dataset.dicon); return; }
-          clearDIconSel();
-          btn.classList.add('selected');
-        });
-        btn.addEventListener('dblclick', () => openDesktopIcon(btn.dataset.dicon));
-      });
-      document.addEventListener('click', (e) => {
-        if (e.target === document.body || e.target === document.documentElement) clearDIconSel();
-      });
         if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
       };
       const toggleMinWin = () => {
@@ -1314,7 +1349,7 @@
         if (act === 'readme') {
           if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
           document.getElementById('mWinTitle').textContent = 'README_2005.txt - 记事本';
-          document.getElementById('mCat').textContent = 'C:\WINDOWS\Desktop\README_2005.txt';
+          document.getElementById('mCat').textContent = 'C:\\WINDOWS\\Desktop\\README_2005.txt';
           document.getElementById('mDate').textContent = '2005-12-05';
           document.getElementById('mTitle').textContent = '给翻到桌面角落的你：';
           document.getElementById('mDesc').textContent = '你竟然真的把主窗口最小化来翻我的桌面了……既然都逛到这里了，别忘了点一下左下角开始菜单，或者早点去睡觉吧 ^^ —— 来自 2005 年的泠潇';
