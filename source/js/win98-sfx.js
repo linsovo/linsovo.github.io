@@ -161,7 +161,7 @@
       return;
     }
     if (id === 'wvCleanMem') {
-      play('tada', 0.75);
+      play('recycle', 0.85);
       return;
     }
     if (id === 'lCopyTpl' || target.classList.contains('l-cp')) {
