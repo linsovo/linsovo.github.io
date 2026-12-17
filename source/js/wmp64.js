@@ -6,8 +6,8 @@
   if (window.__WMP64_INIT__) return;
   window.__WMP64_INIT__ = true;
 
-  // ★ 已接入你的 Cloudflare R2 公开桶（13 首 1999–2011 复古精选 + 自动读取内嵌马赛克封面）
-  var R2 = 'https://pub-0124ca7c3b2943e7af425f91247b7049.r2.dev/music/';
+  // ★ 已接入自定义域 Cloudflare R2 公开桶（13 首 1999–2011 复古精选 + 自动读取内嵌马赛克封面）
+  var R2 = 'https://r2.linsovo.com/music/';
   var PLAYLIST = [
     { title: 'First Love (1999)', artist: '宇多田光', url: R2 + '01-first-love.mp3', cover: '' },
     { title: '勇气 (2000)', artist: '梁静茹', url: R2 + '02-yongqi.mp3', cover: '' },
@@ -247,6 +247,11 @@
         cleanup();
         return;
       }
+      if (window.__W98_STARTUP_PLAYING__) {
+        cleanup();
+        noteEl.textContent = '等待 Win98 开机音乐播完...';
+        return;
+      }
       cleanup();
       if (audio.paused && audio.src) {
         audio.volume = 0;
@@ -439,6 +444,12 @@
   };
 
   // Wait for Win98 startup sound to finish before starting random BGM
+  window.addEventListener('w98:startupStarted', function () {
+    if (!hasSaved && audio.paused) noteEl.textContent = '等待 Win98 开机音乐播完...';
+  });
+  window.addEventListener('w98:startupWaiting', function () {
+    if (!hasSaved && audio.paused) noteEl.textContent = '轻点页面任意处开启 Win98 音效与歌单';
+  });
   window.addEventListener('w98:startupEnded', function () {
     if (!hasSaved) startRandomAfterStartup();
   });

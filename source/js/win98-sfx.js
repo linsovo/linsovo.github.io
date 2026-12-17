@@ -99,7 +99,8 @@
 
   // Try BIOS POST beep 200ms after homepage opens (once per session)
   var logonKey = 'w98-logon-sfx-played';
-  if (location.pathname === '/' || location.pathname === '/index.html') {
+  var isHomePage = (location.pathname === '/' || location.pathname === '/index.html');
+  if (isHomePage) {
     var alreadyBootedSfx = false;
     try { alreadyBootedSfx = sessionStorage.getItem(logonKey) === '1'; } catch (_) {}
     if (!alreadyBootedSfx) {
@@ -107,46 +108,84 @@
     }
   }
 
-  function tryPlayLogonOnce() {
+  var logonPlaying = false;
+  var logonGestureArmed = false;
+
+  function armLogonGesture() {
+    if (logonGestureArmed || !isHomePage) return;
+    logonGestureArmed = true;
+    function cleanup() {
+      logonGestureArmed = false;
+      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+    }
+    function onFirstGesture(e) {
+      cleanup();
+      var t = e && e.target;
+      if (t && t.closest && t.closest('#wmpPlay, #wmpNext, #wmpPrev, #wmpStop, #wmpMute')) {
+        try { sessionStorage.setItem(logonKey, '1'); } catch (_) {}
+        return;
+      }
+      tryPlayLogonOnce(true);
+    }
+    document.addEventListener('pointerdown', onFirstGesture, true);
+    document.addEventListener('keydown', onFirstGesture, true);
+  }
+
+  function tryPlayLogonOnce(fromGesture) {
+    if (logonPlaying) return;
     try {
       if (sessionStorage.getItem(logonKey) === '1') return;
-      sessionStorage.setItem(logonKey, '1');
     } catch (_) {}
-    window.__W98_STARTUP_PLAYING__ = true;
+
     var done = false;
+    var safetyTimer = null;
     function onFinish() {
       if (done) return;
       done = true;
+      if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+      logonPlaying = false;
       window.__W98_STARTUP_PLAYING__ = false;
       window.dispatchEvent(new CustomEvent('w98:startupEnded'));
     }
-    var delay = beepPlayed ? 0 : 280;
-    if (!beepPlayed) playPostBeep();
-    setTimeout(function () {
-      try {
-        var a = new Audio(FILES.startup);
-        a.volume = 0.42;
-        a.addEventListener('ended', onFinish);
-        a.addEventListener('error', onFinish);
-        var p = a.play();
-        if (p && p.catch) p.catch(onFinish);
-        setTimeout(onFinish, 6500);
-      } catch (_) {
-        onFinish();
+
+    try {
+      var a = new Audio(FILES.startup);
+      a.volume = 0.42;
+      a.addEventListener('ended', onFinish);
+      a.addEventListener('error', onFinish);
+      logonPlaying = true;
+      window.__W98_STARTUP_PLAYING__ = true;
+      var p = a.play();
+      if (p && p.then) {
+        p.then(function () {
+          try { sessionStorage.setItem(logonKey, '1'); } catch (_) {}
+          if (!beepPlayed && !fromGesture) playPostBeep();
+          window.dispatchEvent(new CustomEvent('w98:startupStarted'));
+          safetyTimer = setTimeout(onFinish, 6500);
+        }).catch(function () {
+          // Autoplay blocked by browser: do NOT mark played; arm first-gesture unlock instead
+          logonPlaying = false;
+          window.__W98_STARTUP_PLAYING__ = false;
+          armLogonGesture();
+          window.dispatchEvent(new CustomEvent('w98:startupWaiting'));
+        });
+      } else {
+        try { sessionStorage.setItem(logonKey, '1'); } catch (_) {}
+        window.dispatchEvent(new CustomEvent('w98:startupStarted'));
+        safetyTimer = setTimeout(onFinish, 6500);
       }
-    }, delay);
+    } catch (_) {
+      logonPlaying = false;
+      window.__W98_STARTUP_PLAYING__ = false;
+      armLogonGesture();
+      window.dispatchEvent(new CustomEvent('w98:startupWaiting'));
+    }
   }
 
   document.addEventListener('pointerdown', function (e) {
     var target = e.target && e.target.closest && e.target.closest('a, button, .y2k-post, .dm-box, .menus_item, #rightside button');
     if (!target) return;
-
-    var played = false;
-    try { played = sessionStorage.getItem(logonKey) === '1'; } catch (_) {}
-    if (!played && (location.pathname === '/' || location.pathname === '/index.html')) {
-      tryPlayLogonOnce();
-      return;
-    }
 
     var id = target.id || '';
     if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;

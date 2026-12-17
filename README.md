@@ -54,7 +54,7 @@ git add -A; git commit -m "update"; git push origin source
 - **首页与 404**：由 `scripts/win98-home.js` 通过 `after_generate` 覆盖生成，动态读取最新 3 篇文章、真实文章数、不蒜子统计与运行天数；子页（`/posts/*` `/archives/` `/categories/` `/tags/` `/about/`）沿用 Butterfly 并在 `win98-subpages.css` 与 `inject` 中统一 Win98 皮肤与 QQ 2005 侧栏资料卡。
 - **专属复古图标与双态头像**：像素 Q 版自画像作浏览器 `favicon.png`；米白 CRT 显像管内嵌同款像素小人作 `LiNSO_ARCHIVE.exe` 专属程序图标（标题栏/桌面/开始菜单/任务栏）；全站 QQ 2005 资料卡默认展示 2005 有序抖动像素头像（`mayadajie-2005.png`），悬停可穿越回 2026 高清原图（`mayadajie.jpg`）。
 - **日夜模式**：默认**自动跟随系统 `prefers-color-scheme`**（实时监听切换，兜底按 07:00–19:00 白天）；手动点「开灯/关灯」后锁定偏好至 `localStorage`，点菜单栏「重启(R)」清缓存可恢复自动跟随。
-- **WMP 6.4 播放器**：歌单托管于 Cloudflare R2（`source/js/wmp64.js`），支持 Range 抠取内嵌 MP3 封面转像素马赛克、25% 柔和渐入、首页右侧停靠 / 子页右下角悬浮与跨页续播。
+- **WMP 6.4 播放器**：歌单托管于 Cloudflare R2 自定义域 `r2.linsovo.com`（`source/js/wmp64.js`），支持 Range 抠取内嵌 MP3 封面转像素马赛克、25% 柔和渐入、首页右侧停靠 / 子页右下角悬浮与跨页续播。
 - **音效与彩蛋**：`win98-sfx.js` 驱动 BIOS 自检滴声与全套原版 Win95/98 音效（`DING`/`TADA`/`CHORD`/关机/回收站等）；开机、关机与重启均配 15px 逐格跳动 Win98 进度条（关机卡点切换橙字黑屏）；内置 `winver.exe`（「清理内存」联动回收站音效）、`LINSO.VXD` 蓝屏、最小化至 Win98 任务栏、CRT 显像管扫描线徽章、桌面右键菜单与 `Ctrl+K` 搜索指令（`winver`/`bsod`/`tada`/`cmd`）。
 
 ---
