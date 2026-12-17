@@ -52,7 +52,10 @@
   <script>
     (function(){
       try{
-        var m=localStorage.getItem('win98-mode')||'dark';
+        var m=localStorage.getItem('win98-mode');
+        if(m!=='dark'&&m!=='light'){
+          m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+        }
         document.documentElement.setAttribute('data-mode',m);
       }catch(_){}
       var el=document.getElementById('errPath');

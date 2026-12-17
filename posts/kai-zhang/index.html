@@ -347,14 +347,25 @@ body.ly-home #recent-posts .recent-post-item:nth-child(2) .article-title{font-si
 (function () {
   try {
     var wm = localStorage.getItem('win98-mode');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function applySubMode(m) {
+      localStorage.setItem('theme', JSON.stringify({ value: m, expiry: Date.now() + 86400000 * 365 }));
+      if (m === 'dark' && window.btf && btf.activateDarkMode) btf.activateDarkMode();
+      if (m === 'light' && window.btf && btf.activateLightMode) btf.activateLightMode();
+    }
     if (wm === 'dark' || wm === 'light') {
-      localStorage.setItem('theme', JSON.stringify({ value: wm, expiry: Date.now() + 86400000 * 365 }));
-      if (wm === 'dark' && window.btf && btf.activateDarkMode) btf.activateDarkMode();
-      if (wm === 'light' && window.btf && btf.activateLightMode) btf.activateLightMode();
-    } else if (localStorage.getItem('theme') === null && window.btf && btf.activateDarkMode) {
-      localStorage.setItem('theme', JSON.stringify({ value: 'dark' }));
-      localStorage.setItem('win98-mode', 'dark');
-      btf.activateDarkMode();
+      applySubMode(wm);
+    } else {
+      var autoM = mq ? (mq.matches ? 'dark' : 'light') : ((new Date().getHours() >= 7 && new Date().getHours() < 19) ? 'light' : 'dark');
+      applySubMode(autoM);
+    }
+    if (mq) {
+      var onMq = function (e) {
+        try { if (localStorage.getItem('win98-mode')) return; } catch (_) {}
+        applySubMode(e.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onMq);
+      else if (mq.addListener) mq.addListener(onMq);
     }
     document.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#darkmode')) {

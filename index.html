@@ -630,26 +630,42 @@
       const root = document.documentElement;
       const modeBtn = document.getElementById('modeToggleBtn');
       root.setAttribute('data-skin', 'colorful');
-      function setMode(m) {
+      const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const getAutoMode = () => {
+        if (mqDark) return mqDark.matches ? 'dark' : 'light';
+        const hr = new Date().getHours();
+        return (hr >= 7 && hr < 19) ? 'light' : 'dark';
+      };
+      function setMode(m, manual) {
         root.setAttribute('data-mode', m);
         modeBtn.textContent = m === 'dark' ? '(つω⊂) 开灯' : '(-ω-) 关灯';
         try {
-          localStorage.setItem('win98-mode', m);
+          if (manual) localStorage.setItem('win98-mode', m);
           localStorage.setItem('theme', JSON.stringify({ value: m, expiry: Date.now() + 86400000 * 365 }));
         } catch (_) {}
       }
-      const toggleMode = () => setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark');
+      const toggleMode = () => setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark', true);
       modeBtn.addEventListener('click', toggleMode);
       const menuSwitch = document.getElementById('menuLightSwitch');
       if (menuSwitch) menuSwitch.addEventListener('click', toggleMode);
       try {
-        let initMode = localStorage.getItem('win98-mode');
-        if (!initMode) {
-          const btfTheme = JSON.parse(localStorage.getItem('theme') || 'null');
-          if (btfTheme && (btfTheme.value === 'dark' || btfTheme.value === 'light')) initMode = btfTheme.value;
+        const manualMode = localStorage.getItem('win98-mode');
+        if (manualMode === 'dark' || manualMode === 'light') {
+          setMode(manualMode, false);
+        } else {
+          setMode(getAutoMode(), false);
         }
-        setMode(initMode || 'dark');
-      } catch (_) {}
+      } catch (_) {
+        setMode(getAutoMode(), false);
+      }
+      if (mqDark) {
+        const onSysTheme = (e) => {
+          try { if (localStorage.getItem('win98-mode')) return; } catch (_) {}
+          setMode(e.matches ? 'dark' : 'light', false);
+        };
+        if (mqDark.addEventListener) mqDark.addEventListener('change', onSysTheme);
+        else if (mqDark.addListener) mqDark.addListener(onSysTheme);
+      }
 
       // Fast Win98 Login Splash (Once per session, ~1.1s, skippable)
       const bootEl = document.getElementById('w98Boot');
