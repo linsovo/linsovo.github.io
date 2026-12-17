@@ -40,7 +40,7 @@ button { font-family: var(--font); color: inherit; background: none; border: non
 /* Main Retro Window Frame (Unified Box Model for Zero Light/Dark Shift) */
 .y2k-frame {
   width: min(94vw, 1340px);
-  margin: 20px auto 32px;
+  margin: 20px auto 52px;
   border: 2px solid var(--line-hi);
   background: var(--panel);
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08);
@@ -655,63 +655,39 @@ button { font-family: var(--font); color: inherit; background: none; border: non
 }
 .w98-boot-skip:hover { background: #1084d0; outline: 1px dotted #ffff00; outline-offset: -3px; }
 
-/* Staggered Inside-Out Win98 Window-by-Window Desktop Reveal After Boot Splash */
+/* Staggered Outside-In Win98 Hard-Paint Window Reveal (~3.0s, Zero Fade/Gradient) */
+body.w98-boot-pending .w98-taskbar,
 body.w98-boot-pending .y2k-frame,
-body.w98-desktop-reveal .y2k-frame {
-  border-color: transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  animation: w98OuterShell 0.25s steps(4, end) 2160ms forwards;
-}
-body.w98-boot-pending #mainTitlebar,
-body.w98-boot-pending .w98-menubar,
-body.w98-boot-pending .w98-toolbar,
 body.w98-boot-pending .y2k-hero > div,
 body.w98-boot-pending .qq08-card,
 body.w98-boot-pending .w98-subwin,
-body.w98-boot-pending #wmpHomeDock,
-body.w98-boot-pending .y2k-statusbar {
-  opacity: 0;
+body.w98-boot-pending #wmpHomeDock {
+  visibility: hidden;
 }
-body.w98-boot-pending .y2k-hero,
-body.w98-desktop-reveal .y2k-hero,
-body.w98-boot-pending .y2k-body,
-body.w98-desktop-reveal .y2k-body {
-  background: transparent !important;
-  border-color: transparent !important;
-}
-body.w98-desktop-reveal #mainTitlebar,
-body.w98-desktop-reveal .w98-menubar,
-body.w98-desktop-reveal .w98-toolbar,
+body.w98-desktop-reveal .w98-taskbar,
+body.w98-desktop-reveal .y2k-frame,
 body.w98-desktop-reveal .y2k-hero > div,
 body.w98-desktop-reveal .qq08-card,
 body.w98-desktop-reveal .w98-subwin,
-body.w98-desktop-reveal #wmpHomeDock,
-body.w98-desktop-reveal .y2k-statusbar {
-  opacity: 0;
-  animation: w98WinReveal 0.26s steps(6, end) forwards;
+body.w98-desktop-reveal #wmpHomeDock {
+  visibility: hidden;
+  animation: w98HardPaint 0.13s steps(3, end) forwards;
 }
-/* Inside-out order: inner MDI sub-windows one by one -> Hero/QQ -> outer chrome */
-body.w98-desktop-reveal #postsBlock { animation-delay: 40ms; }
-body.w98-desktop-reveal #devicesBlock { animation-delay: 260ms; }
-body.w98-desktop-reveal #skillsBlock { animation-delay: 480ms; }
-body.w98-desktop-reveal #friendsBlock { animation-delay: 700ms; }
-body.w98-desktop-reveal #wmpHomeDock { animation-delay: 920ms; }
-body.w98-desktop-reveal #clockBlock { animation-delay: 1140ms; }
-body.w98-desktop-reveal #badgesBlock { animation-delay: 1360ms; }
-body.w98-desktop-reveal .qq08-card { animation-delay: 1580ms; }
-body.w98-desktop-reveal .y2k-hero > div { animation-delay: 1780ms; }
-body.w98-desktop-reveal .w98-toolbar { animation-delay: 1960ms; }
-body.w98-desktop-reveal .w98-menubar { animation-delay: 2080ms; }
-body.w98-desktop-reveal #mainTitlebar { animation-delay: 2200ms; }
-body.w98-desktop-reveal .y2k-statusbar { animation-delay: 2280ms; }
-@keyframes w98WinReveal {
-  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
-  100% { opacity: 1; clip-path: inset(0 0 0 0); }
-}
-@keyframes w98OuterShell {
-  0% { opacity: 0.96; }
-  100% { opacity: 1; }
+/* Main outer window & taskbar first, then inner sub-windows one by one (~3.0s total) */
+body.w98-desktop-reveal .w98-taskbar { animation-delay: 40ms; }
+body.w98-desktop-reveal .y2k-frame { animation-delay: 80ms; }
+body.w98-desktop-reveal .y2k-hero > div { animation-delay: 420ms; }
+body.w98-desktop-reveal .qq08-card { animation-delay: 720ms; }
+body.w98-desktop-reveal #postsBlock { animation-delay: 1020ms; }
+body.w98-desktop-reveal #devicesBlock { animation-delay: 1340ms; }
+body.w98-desktop-reveal #skillsBlock { animation-delay: 1660ms; }
+body.w98-desktop-reveal #friendsBlock { animation-delay: 1980ms; }
+body.w98-desktop-reveal #wmpHomeDock { animation-delay: 2280ms; }
+body.w98-desktop-reveal #clockBlock { animation-delay: 2580ms; }
+body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
+@keyframes w98HardPaint {
+  0% { visibility: visible; clip-path: inset(0 0 100% 0); }
+  100% { visibility: visible; clip-path: inset(0 0 0 0); }
 }
 
 /* Authentic Windows 98 BSOD Overlay (CRT Scanlines + Line-by-Line Reveal + Centered Tag) */
@@ -796,18 +772,18 @@ body.w98-desktop-reveal .y2k-statusbar { animation-delay: 2280ms; }
   filter: brightness(1.15);
 }
 
-/* Main Window Maximized / Minimized + Authentic Win98 Bottom Taskbar */
+/* Main Window Maximized / Minimized + Always-On Authentic Win98 Bottom Taskbar */
 .y2k-frame.maximized {
   width: calc(100vw - 16px);
   max-width: none;
-  margin: 8px auto 16px;
+  margin: 8px auto 44px;
 }
 .y2k-frame.minimized {
   display: none;
 }
 .w98-taskbar {
   position: fixed; left: 0; right: 0; bottom: 0; height: 32px; z-index: 9500;
-  display: none; align-items: center; justify-content: space-between; gap: 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
   padding: 2px 6px;
   background: #2b2b2b; border-top: 2px solid #666666;
   font-family: var(--font-win98); font-size: 12px; color: #eaeaea;
@@ -816,7 +792,6 @@ body.w98-desktop-reveal .y2k-statusbar { animation-delay: 2280ms; }
 [data-mode="light"] .w98-taskbar {
   background: #c0c0c0; border-top-color: #ffffff; color: #000000;
 }
-.w98-taskbar.show { display: flex; }
 .w98-tb-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .w98-start-btn,
 .w98-task-item {
@@ -834,7 +809,88 @@ body.w98-desktop-reveal .y2k-statusbar { animation-delay: 2280ms; }
 .w98-task-item img { width: 15px; height: 15px; image-rendering: pixelated; flex: none; }
 .w98-start-btn:hover,
 .w98-task-item:hover { background: #000080; color: #ffffff; }
+.w98-start-btn.active,
+.w98-task-item.active {
+  box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+  padding: 1px 8px 0 10px;
+  font-weight: 700;
+}
+[data-mode="dark"] .w98-task-item.active {
+  background: #1f1f1f;
+  box-shadow: inset 1px 1px #000000, inset -1px -1px #555555, inset 2px 2px #111111;
+}
+[data-mode="light"] .w98-task-item.active {
+  background: #dfdfdf;
+}
 .w98-task-item { font-weight: 400; min-width: 170px; justify-content: flex-start; }
+
+/* Classic Win98 Desktop Icons (Shown When Main Window Is Minimized) */
+.w98-desktop-icons {
+  position: fixed; top: 20px; left: 20px; z-index: 20;
+  display: none; flex-direction: column; gap: 14px;
+  user-select: none;
+}
+body.w98-minimized .w98-desktop-icons { display: flex; }
+.w98-dicon {
+  width: 86px; padding: 5px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  color: #ffffff; text-align: center;
+  font-family: var(--font-win98); font-size: 11.5px; line-height: 1.3;
+  -webkit-font-smoothing: none;
+  cursor: var(--cur-hand);
+}
+.w98-dicon img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+.w98-dicon span {
+  padding: 1px 4px; word-break: break-word;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+}
+.w98-dicon:hover span { background: rgba(0, 0, 128, 0.55); }
+.w98-dicon.selected span {
+  background: #000080; color: #ffffff;
+  outline: 1px dotted #ffff00; text-shadow: none;
+}
+.w98-dicon.selected img { filter: brightness(0.88) sepia(0.35) hue-rotate(190deg) saturate(2); }
+
+/* Authentic Windows 98 Start Menu (Left Vertical Banner + Pixel Icons) */
+.w98-startmenu {
+  position: fixed; left: 4px; bottom: 34px; z-index: 9600;
+  display: none; align-items: stretch;
+  width: 248px; padding: 2px;
+  background: #2b2b2b; color: #eaeaea; border: 2px outset #666666;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+  font-family: var(--font-win98); font-size: 12px; -webkit-font-smoothing: none;
+}
+[data-mode="light"] .w98-startmenu {
+  background: #c0c0c0; color: #000000; border-color: #ffffff;
+}
+.w98-startmenu.open { display: flex; }
+.w98-sm-side {
+  width: 26px; flex: none;
+  background: linear-gradient(0deg, #000080 0%, #1084d0 100%);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 10px 0;
+}
+.w98-sm-side span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  color: #ffffff; font-family: var(--font); font-size: 15px; font-weight: 800;
+  letter-spacing: 0.06em; white-space: nowrap;
+}
+.w98-sm-side b { font-weight: 400; color: #dcecff; margin-top: 2px; }
+.w98-sm-list {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2px 0;
+}
+.w98-sm-item {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; text-align: left;
+  font-family: var(--font-win98); font-size: 12px; color: inherit;
+}
+.w98-sm-item img { width: 20px; height: 20px; image-rendering: pixelated; flex: none; }
+.w98-sm-item:hover { background: #000080; color: #ffffff; }
+.w98-sm-sep {
+  height: 2px; margin: 3px 4px;
+  border-top: 1px solid #181818; border-bottom: 1px solid #555555;
+}
+[data-mode="light"] .w98-sm-sep { border-top-color: #808080; border-bottom-color: #ffffff; }
 .w98-tray {
   height: 24px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
   font-size: 12px;

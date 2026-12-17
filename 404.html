@@ -60,6 +60,13 @@
       }catch(_){}
       var el=document.getElementById('errPath');
       if(el) el.textContent='路径：'+location.pathname;
+      try{
+        var errSfx=new Audio('/audio/win98/error.mp3');
+        errSfx.volume=0.85;
+        errSfx.play().catch(function(){
+          document.addEventListener('pointerdown',function(){errSfx.play().catch(function(){});},{once:true});
+        });
+      }catch(_){}
     })();
   </script>
 </body>
