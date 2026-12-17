@@ -655,6 +655,37 @@ button { font-family: var(--font); color: inherit; background: none; border: non
 }
 .w98-boot-skip:hover { background: #1084d0; outline: 1px dotted #ffff00; outline-offset: -3px; }
 
+/* Staggered Win98 Window-by-Window Desktop Reveal After Boot Splash */
+body.w98-boot-pending .y2k-frame,
+body.w98-boot-pending .y2k-hero,
+body.w98-boot-pending .w98-subwin,
+body.w98-boot-pending #wmpHomeDock,
+body.w98-boot-pending .y2k-statusbar {
+  opacity: 0;
+}
+body.w98-desktop-reveal .y2k-frame,
+body.w98-desktop-reveal .y2k-hero,
+body.w98-desktop-reveal .w98-subwin,
+body.w98-desktop-reveal #wmpHomeDock,
+body.w98-desktop-reveal .y2k-statusbar {
+  opacity: 0;
+  animation: w98WinReveal 0.18s steps(4, end) forwards;
+}
+body.w98-desktop-reveal .y2k-frame { animation-delay: 0ms; }
+body.w98-desktop-reveal .y2k-hero { animation-delay: 90ms; }
+body.w98-desktop-reveal #postsBlock { animation-delay: 170ms; }
+body.w98-desktop-reveal #devicesBlock { animation-delay: 250ms; }
+body.w98-desktop-reveal #skillsBlock { animation-delay: 330ms; }
+body.w98-desktop-reveal #friendsBlock { animation-delay: 410ms; }
+body.w98-desktop-reveal #wmpHomeDock { animation-delay: 490ms; }
+body.w98-desktop-reveal #clockBlock { animation-delay: 570ms; }
+body.w98-desktop-reveal #badgesBlock { animation-delay: 650ms; }
+body.w98-desktop-reveal .y2k-statusbar { animation-delay: 730ms; }
+@keyframes w98WinReveal {
+  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
 /* Authentic Windows 98 BSOD Overlay (CRT Scanlines + Line-by-Line Reveal + Centered Tag) */
 .w98-bsod {
   position: fixed; inset: 0; z-index: 10000; display: none;

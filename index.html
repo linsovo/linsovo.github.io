@@ -677,6 +677,7 @@
         if (alreadyBooted) {
           bootEl.style.display = 'none';
         } else {
+          document.body.classList.add('w98-boot-pending');
           bootEl.classList.add('show');
           let done = false;
           const finishBoot = () => {
@@ -686,7 +687,10 @@
             try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
             if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
             bootEl.classList.add('fade-out');
+            document.body.classList.remove('w98-boot-pending');
+            document.body.classList.add('w98-desktop-reveal');
             setTimeout(() => { bootEl.style.display = 'none'; }, 240);
+            setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 1150);
           };
           bootEl.addEventListener('click', finishBoot);
           document.addEventListener('keydown', finishBoot);
