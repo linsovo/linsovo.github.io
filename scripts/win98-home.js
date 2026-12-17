@@ -307,8 +307,8 @@ ${postArticlesHtml}
                 <div class="dm-item">
                   <img src="/img/win98/laptop.png" alt="笔记本">
                   <div class="dm-info">
-                    <div class="y2k-dev-top"><span class="y2k-dev-model">HUAWEI MateBook E Go</span><span class="y2k-dev-role">笔记本</span></div>
-                    <div class="y2k-dev-spec">Snapdragon 8cx Gen 3</div>
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">HP EliteBook Dragonfly G2</span><span class="y2k-dev-role">笔记本</span></div>
+                    <div class="y2k-dev-spec">Intel Core i5-1135G7 with Iris Xe Graphics</div>
                   </div>
                 </div>
               </li>
