@@ -9,8 +9,9 @@
 
 | 项 | 值 |
 |---|---|
-| 站点名 | LiNSO ARCHIVE |
+| 站点名 | LiNSO ARCHIVE 98 |
 | 副标题 | 数码评测/技术分享/碎碎念 |
+| 站点简介 | 请不要害怕让我们相遇的这个世界 |
 | 作者 | 程泠潇（泠潇 / Linso / linsovo） |
 | 线上地址 | https://linsovo.github.io |
 | 类型 | Hexo 静态博客，托管于 GitHub Pages |
@@ -42,14 +43,21 @@ C:\Blog_v1\
 ├── publish.bat               ← 一键发布脚本
 ├── preview.bat               ← 一键本地预览脚本
 │
+├── scripts/                  ← 【可改】Hexo 构建期脚本
+│   └── win98-home.js         ★ Win98 × QQ 2005 动态首页与 404 生成器
+│
 ├── source/                   ← 【可改】所有内容源文件
 │   ├── _posts/               文章（.md）
 │   ├── _data/widget.yml      ★ 侧栏自定义卡片（技能/设备/友链）
 │   ├── about/index.md        关于页
 │   ├── categories/index.md   分类总览页（type: categories）
 │   ├── tags/index.md         标签总览页（type: tags）
+│   ├── audio/win98/          ★ Win98 原版系统音效（+12dB 归一化 MP3）
+│   ├── css/                  ★ win98-home.css / win98-subpages.css / wmp64.css
+│   ├── js/                   ★ wmp64.js（R2 音频与封面提取）/ win98-sfx.js
 │   ├── fonts/oppo-sans/      ★ OPPO Sans 4.0 按需分片 Webfont（cn-font-split 生成）
-│   └── img/                  图片资源（头像等）
+│   ├── fonts/chill-bitmap/   ★ ChillBitmap_16px 原生点阵字体分片
+│   └── img/                  图片资源（win98/ 像素图标、badges/ 88×31 像素徽章等）
 │
 ├── public/                   ← 【禁止手改】生成的静态站点
 ├── .deploy_git/              ← 【禁止手改】部署用的临时 git 仓库
@@ -334,3 +342,4 @@ description: 首页卡片上显示的一句话摘要
 | 2026-11-29 | 全站切换低饱和雾青蓝主题色（`#5FA8B0`）；右侧资料卡改用分段细线+轻透色底风格；引入自托管 `OPPO Sans 4.0` 按需分片字体并微调全局字间距 |
 | 2026-12-16 | 深色模式页脚改为暗雾青灰底+细顶边；公告卡喇叭图标改用主题雾青蓝色；关闭侧栏「最新文章」卡片 |
 | 2026-12-17 | 落地「方案 3 · 轻头图独立数码杂志」布局：横幅收至 `220px`、宽屏 `1360px`、首页仅展示最新 3 篇 + 全部归档入口、新增「关于泠潇（正经版 / 不正经版）」双面切换卡、友链常驻右侧栏并关闭侧栏归档卡 |
+| 2026-12-18 | **v2.0 SE 全站重构为 Windows 98 SE × QQ 2005 千禧复古主题**：新增 `scripts/win98-home.js` 动态生成首页与 404 页，全站子页统一 Win98 皮肤与 QQ 2005 侧栏卡片；引入 `ChillBitmap16` 原生点阵体混搭 `OPPO Sans 4.0`；接入 Cloudflare R2 托管 13 首复古金曲的 Windows Media Player 6.4（自动抠内嵌封面转马赛克、25% 渐入、跨页续播）；实装真 Win98 音效与 BIOS 自检滴声、3 秒开机登录、灰阶扫描重启/假装关机、`winver.exe` + `LINSO.VXD` 蓝屏、7 枚 88×31 像素徽章（含 CRT 扫描线开关）、顶部 `_`/`□` 任务栏最小化/最大化、桌面空白处右键菜单与失焦动态标题；站点头标题更新为 `LiNSO ARCHIVE 98` 并发布 `v2-se-changelog.md` 更新日志 |

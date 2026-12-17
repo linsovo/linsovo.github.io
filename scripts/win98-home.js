@@ -1,0 +1,1281 @@
+'use strict';
+
+/**
+ * LiNSO ARCHIVE — Win98 x QQ 2005 Dynamic Homepage Generator
+ * Overrides root index.html while keeping all Butterfly subpages
+ * (/posts/*, /archives/, /categories/, /tags/, /about/) intact.
+ */
+hexo.extend.filter.register('after_generate', function () {
+  const posts = hexo.locals.get('posts').sort('date', -1).toArray();
+  const totalPosts = String(posts.length).padStart(4, '0');
+  const latest = posts.slice(0, 3).map((p) => {
+    const dt = p.date ? p.date.format('YYYY-MM-DD') : '';
+    const cat = p.categories && p.categories.length ? p.categories.toArray()[0].name : '随笔';
+    const rawDesc = p.description || (p.excerpt ? p.excerpt.replace(/<[^>]+>/g, '').trim() : '');
+    const desc = rawDesc.replace(/\s+/g, ' ').slice(0, 120);
+    const url = '/' + String(p.path || '').replace(/^\/+/, '');
+    return { title: p.title || '未命名文章', date: dt, cat, desc, url };
+  });
+
+  const esc = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const postArticlesHtml = latest
+    .map(
+      (p, idx) =>
+        `            <article class="y2k-post" data-pid="${idx}">\n` +
+        `              <div class="y2k-post-top"><h3>${esc(p.title)}</h3><span class="y2k-post-date">${esc(p.date)}</span></div>\n` +
+        `              <p>${esc(p.desc)}</p>\n` +
+        `            </article>`
+    )
+    .join('\n');
+
+  const postsJson = JSON.stringify(latest).replace(/</g, '\\u003c');
+
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN" data-skin="colorful" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiNSO ARCHIVE 98 — 数码评测/技术分享/碎碎念</title>
+  <meta name="description" content="请不要害怕让我们相遇的这个世界">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
+  <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
+  <link rel="stylesheet" href="/css/win98-home.css">
+  <link rel="stylesheet" href="/css/wmp64.css">
+</head>
+<body>
+  <!-- Fast Win98 Welcome Login Splash (Plays once per browser session, ~1.1s, click/key to skip) -->
+  <div class="w98-boot" id="w98Boot" aria-hidden="true">
+    <div class="w98-boot-win">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">欢迎使用 LiNSO ARCHIVE 98</span>
+        </div>
+      </div>
+      <div class="w98-boot-body">
+        <img src="/img/win98/win98-flag.png" alt="">
+        <div style="flex:1;min-width:0">
+          <div class="w98-boot-hd">正在登录到 LiNSO-Workstation ...</div>
+          <div class="w98-boot-sub" id="bootStatus">正在加载个人桌面与 2005 时代组件</div>
+          <div class="w98-boot-bar"><i id="bootBarFill"></i></div>
+        </div>
+      </div>
+      <div class="w98-boot-skip">点击屏幕或按任意键立即跳过 &gt;&gt;</div>
+    </div>
+  </div>
+
+  <div class="y2k-frame">
+    <!-- Authentic Win98 Titlebar -->
+    <div class="y2k-titlebar" id="mainTitlebar" title="双击打开 winver.exe 彩蛋">
+      <div class="y2k-tb-left">
+        <img src="/img/win98/win98-flag-0.png" alt="">
+        <span class="y2k-tb-title">LiNSO_ARCHIVE.exe</span>
+        <span class="y2k-tb-status">— 泠潇更(mō)新(yú)中…… 梦想是睡到自然醒(。-ω-)zzz</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;flex:none">
+        <div class="tb-switches" aria-label="切换显示模式">
+          <button class="tb-sw" id="modeToggleBtn" type="button" title="切换开关灯模式">(つω⊂) 开灯</button>
+        </div>
+        <div class="w98-controls">
+          <button class="w98-btn" id="mainMinBtn" type="button" title="最小化到任务栏">
+            <svg viewBox="0 0 9 9" fill="#000"><rect x="1" y="7" width="6" height="2"/></svg>
+          </button>
+          <button class="w98-btn" id="mainMaxBtn" type="button" title="最大化 / 还原">
+            <svg viewBox="0 0 9 9" fill="#000"><path d="M0 0h9v9H0V0zm1 2v6h7V2H1z"/></svg>
+          </button>
+          <button class="w98-btn" id="mainCloseBtn" type="button" title="关闭窗口">
+            <svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classic Win98 Menu Bar (In-Page Section Jump + Search + Light Switch) -->
+    <nav class="w98-menubar" aria-label="窗口菜单">
+      <a href="#postsBlock">文档(<u>A</u>)</a>
+      <a href="#skillsBlock">技能(<u>K</u>)</a>
+      <a href="#devicesBlock">设备(<u>D</u>)</a>
+      <a href="#friendsBlock">友链(<u>L</u>)</a>
+      <a href="javascript:void(0)" id="menuSearchBtn">搜索(<u>F</u>)</a>
+      <a href="javascript:void(0)" id="menuLightSwitch">开关灯(<u>T</u>)</a>
+      <a href="javascript:void(0)" id="menuWinverBtn">关于(<u>H</u>)</a>
+      <a href="javascript:void(0)" id="menuRebootBtn">重启(<u>R</u>)</a>
+    </nav>
+
+    <!-- Scheme A: Win98 Icon Toolbar (Site Pages + Categories + Tags + Search) -->
+    <div class="w98-toolbar" role="toolbar" aria-label="快捷工具栏">
+      <a class="w98-tbtn w98-tbtn-hi" href="/about/">
+        <img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span>
+      </a>
+      <a class="w98-tbtn w98-tbtn-hi" href="/posts/kai-zhang/">
+        <img src="/img/win98/write_wordpad-0.png" alt=""><span>开篇自述 · 碎碎念</span>
+      </a>
+      <span class="w98-tsep" aria-hidden="true"></span>
+      <a class="w98-tbtn" href="/archives/">
+        <img src="/img/win98/directory_open_file_mydocs-4.png" alt=""><span>全部文章 (${posts.length})</span>
+      </a>
+      <a class="w98-tbtn" href="/categories/">
+        <img src="/img/win98/book.png" alt=""><span>分类</span>
+      </a>
+      <a class="w98-tbtn" href="/tags/">
+        <img src="/img/win98/badge.png" alt=""><span>标签</span>
+      </a>
+      <span class="w98-tsep" aria-hidden="true"></span>
+      <button class="w98-tbtn" id="openSearchBtn" type="button" title="站内搜索 (Ctrl+K)">
+        <img src="/img/win98/search.png" alt=""><span>搜索</span>
+      </button>
+    </div>
+
+    <!-- Hero Header: Live Scrolling Typewriter Subtitle + QQ 2005 Card -->
+    <header class="y2k-hero">
+      <div>
+        <h1 class="y2k-h1">LiNSO ARCHIVE</h1>
+        <div class="y2k-typed-row">
+          <span id="typedText">请不要害怕这个让我们相遇的世界</span><span class="y2k-caret" aria-hidden="true"></span>
+        </div>
+        <p class="y2k-tagline">数码评测 / 硬件折腾 / 碎碎念</p>
+      </div>
+
+      <!-- QQ 2005 Classic Profile Card -->
+      <aside class="qq08-card" tabindex="0">
+        <div class="qq08-bar">
+          <span>QQ 2005 · 个人资料</span>
+          <span class="qq08-online" id="qqStatusToggle" title="点击切换 QQ 在线状态"><i id="qqStatusDot"></i><span id="qqStatusTxt">在线</span></span>
+        </div>
+        <div class="qq08-main">
+          <div class="qq08-avatar"><img src="/img/mayadajie.jpg" alt="泠潇"></div>
+          <div style="min-width:0">
+            <div class="qq08-name-row">
+              <span class="qq08-name">泠潇</span>
+              <span class="qq08-lvl-icons" title="QQ等级：1皇冠 2月亮 3星星 (Lv.75)">
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="皇冠"><path fill="#b45309" d="M1 3h1v1h1v1h1V3h1V2h2v1h1v2h1V4h1V3h1v7H1V3z"/><path fill="#facc15" d="M2 5h1v1h2V4h2v2h2V5h1v4H2V5z"/><rect x="5" y="6" width="2" height="2" fill="#dc2626"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="月亮"><path fill="#b45309" d="M5 1h4v1H8v1H7v2h1v2h1v1h1v1H9v1H5V9H4V8H3V4h1V2h1V1z"/><path fill="#fde047" d="M5 2h2v1H6v2H5v2h1v1h2v1H5V8H4V4h1V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="月亮"><path fill="#b45309" d="M5 1h4v1H8v1H7v2h1v2h1v1h1v1H9v1H5V9H4V8H3V4h1V2h1V1z"/><path fill="#fde047" d="M5 2h2v1H6v2H5v2h1v1h2v1H5V8H4V4h1V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+                <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-label="星星"><path fill="#b45309" d="M5 1h2v3h3v2H8v2h1v2H7V9H5v1H3V8h1V6H2V4h3V1z"/><path fill="#fde047" d="M5 2h2v3h2v1H7v2h1v1H6V8H4v1h1V7H3V5h2V2z"/></svg>
+              </span>
+            </div>
+            <p class="qq08-sign">被困在十七岁的夏天永远长不大的某人，<br>爱好是数码、音乐和写作</p>
+            <div class="qq08-hint">◂ 悬停查看详细资料</div>
+          </div>
+        </div>
+        <div class="qq08-drawer">
+          <div class="qq08-drawer-hd">详细资料</div>
+          <div class="qq08-drawer-grid">
+            <div class="qq08-field"><img src="/img/win98/users-2.png" alt=""><b>性别</b>男</div>
+            <div class="qq08-field"><img src="/img/win98/clock.png" alt=""><b>时区</b>UTC+8</div>
+            <div class="qq08-field"><img src="/img/win98/world.png" alt=""><b>所在地</b>海南海口</div>
+            <div class="qq08-field"><img src="/img/win98/badge.png" alt=""><b>MBTI</b>ENFP-T</div>
+            <div class="qq08-field"><img src="/img/win98/book.png" alt=""><b>学校</b>海南大学 · 传播学（在读）</div>
+          </div>
+        </div>
+        <div class="qq08-foot">
+          <a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt=""><span>邮箱</span></a>
+          <a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt=""><span>GitHub</span></a>
+          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/tv.png" alt=""><span>B站 · 程泠潇Lab</span></a>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Main Two-Column MDI Workspace: 4 Authentic Win98 Sub-Windows -->
+    <div class="y2k-body">
+      <div class="y2k-col">
+        <!-- Sub-Window 1: My Documents -->
+        <section class="w98-subwin" id="postsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/directory_open_file_mydocs-4.png" alt="">
+              <span>我的文档</span>
+            </span>
+            <a class="w98-sw-link" href="/archives/">全部归档 (${posts.length}) &gt;&gt;</a>
+          </div>
+          <div class="w98-sw-body">
+${postArticlesHtml}
+          </div>
+        </section>
+
+        <!-- Sub-Window 2: System Properties (Exact Skill Percentages) -->
+        <section class="w98-subwin" id="skillsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/media_player-0.png" alt="">
+              <span>系统属性</span>
+            </span>
+            <span class="w98-sw-meta">悬停查看熟练度</span>
+          </div>
+          <div class="w98-sw-body">
+            <div class="sk-groups">
+              <div class="sk-row">
+                <span class="sk-lbl">视听语言</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="剪映专业版 · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/movie_maker-0.png" alt="剪映"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Canva · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/paint_file-2.png" alt="Canva"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="PowerPoint · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/ppt-1994.svg" alt="PowerPoint"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Photoshop · 60%" data-pct="60"><div class="sk-ico"><img src="/img/win98/ps-7.svg" alt="Photoshop"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="FL Studio · 30%" data-pct="30"><div class="sk-ico"><img src="/img/win98/fl-studio.png" alt="FL Studio"></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">计算机</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="Scratch · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/joystick-4.png" alt="Scratch"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Windows · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/win98-flag.png" alt="Windows"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Ubuntu · 45%" data-pct="45"><div class="sk-ico"><img src="/img/win98/ubuntu-2004.svg" alt="Ubuntu 2004"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Python · 35%" data-pct="35"><div class="sk-ico"><img src="/img/win98/python-old.png" alt="Python"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="C++ · 25%" data-pct="25"><div class="sk-ico"><img src="/img/win98/devcpp.png" alt="C++"></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">阅读与写作</span>
+                <div class="sk-grid">
+                  <div class="sk-item" data-tip="中文 · 90%" data-pct="90"><div class="sk-ico"><span class="sk-font-paper sk-lang-zh"><img src="/img/win98/file_lines-0.png" alt="中文"><b>文</b></span></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="English · 75%" data-pct="75"><div class="sk-ico"><span class="sk-font-paper sk-lang-en"><img src="/img/win98/file_lines-0.png" alt="English"><b>En</b></span></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="한국어 · 35%" data-pct="35"><div class="sk-ico"><span class="sk-font-paper sk-lang-ko"><img src="/img/win98/file_lines-0.png" alt="한국어"><b>한</b></span></div><div class="sk-bar-10"></div></div>
+                </div>
+              </div>
+              <div class="sk-row">
+                <span class="sk-lbl">其余技能</span>
+                <div class="sk-extra">主持与朗诵、声乐、舞蹈、辩论、摄影、装机</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-Window: Date/Time Properties (Live Analog + Digital Clock) -->
+        <section class="w98-subwin" id="clockBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/clock.png" alt="">
+              <span>日期/时间 属性</span>
+            </span>
+            <span class="w98-sw-meta">TIMEDATE.cpl</span>
+          </div>
+          <div class="w98-sw-body dt-body">
+            <div class="dt-clock-face" aria-hidden="true">
+              <canvas id="clkCanvas" width="42" height="42"></canvas>
+            </div>
+            <div class="dt-info">
+              <div class="dt-time" id="dtDigital">00:00:00</div>
+              <div class="dt-date" id="dtDateStr">加载日期中...</div>
+              <div class="dt-tz">当前时区：(GMT+08:00) 中国标准时间 · 海口</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="y2k-col">
+        <!-- Sub-Window 3: Device Manager -->
+        <section class="w98-subwin" id="devicesBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/dm-title.png" alt="">
+              <span>设备管理器</span>
+            </span>
+            <span class="w98-sw-meta">6 项已安装</span>
+          </div>
+          <div class="w98-sw-body dm-body">
+            <div class="dm-root">
+              <button class="dm-box" id="dmRootToggle" type="button" title="展开/折叠全部">-</button>
+              <img src="/img/win98/monitor-win98.png" alt="">
+              <span class="dm-root-name">LiNSO-Workstation</span>
+            </div>
+            <ul class="dm-tree" id="dmTree">
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/itx.png" alt="计算机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">BEVERLY ITX 主机</span><span class="y2k-dev-role">计算机</span></div>
+                    <div class="y2k-dev-spec">Ryzen 7 5700X + Radeon RX 6600 XT</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/laptop.png" alt="笔记本">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">HUAWEI MateBook E Go</span><span class="y2k-dev-role">笔记本</span></div>
+                    <div class="y2k-dev-spec">Snapdragon 8cx Gen 3</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/w98-pda.png" alt="平板电脑">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">REDMI K Pad</span><span class="y2k-dev-role">平板电脑</span></div>
+                    <div class="y2k-dev-spec">MediaTek Dimensity 9400 Plus</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/w98-phone.png" alt="手机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">vivo S50 Pro mini</span><span class="y2k-dev-role">手机</span></div>
+                    <div class="y2k-dev-spec">Snapdragon 8 Gen 5</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/camera-0.png" alt="相机">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">SONY A5000</span><span class="y2k-dev-role">相机</span></div>
+                    <div class="y2k-dev-spec">SONY E PZ 16-50mm F3.5-5.6 OSS</div>
+                  </div>
+                </div>
+              </li>
+              <li class="dm-node">
+                <button class="dm-box" type="button">-</button>
+                <div class="dm-item">
+                  <img src="/img/win98/dv.png" alt="采编设备">
+                  <div class="dm-info">
+                    <div class="y2k-dev-top"><span class="y2k-dev-model">DJI Pocket 3</span><span class="y2k-dev-role">采编设备</span></div>
+                    <div class="y2k-dev-spec">with DJI Mic mini</div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sub-Window 4: Network Neighborhood -->
+        <section class="w98-subwin" id="friendsBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/network-neighborhood.png" alt="">
+              <span>网上邻居</span>
+            </span>
+            <span class="w98-sw-meta">互换友链请发邮件</span>
+          </div>
+          <div class="w98-sw-body">
+            <div class="y2k-friends-grid">
+              <a class="y2k-friend" href="https://siao.dev" target="_blank" rel="noopener">
+                <img src="https://aloe-assets.23451234.xyz/2026/01/avatar.png" alt="Aloe">
+                <div style="min-width:0"><div class="y2k-friend-n">Aloe</div><div class="y2k-friend-d">網際網路、虛擬機、C++、Arch Linux</div></div>
+              </a>
+              <a class="y2k-friend y2k-friend-add" href="javascript:void(0)" id="openAddLinkBtn">
+                <span class="y2k-friend-ico"><img src="/img/win98/net-wizard.png" alt="网上邻居向导"></span>
+                <div style="min-width:0">
+                  <div class="y2k-friend-n">网上邻居向导</div>
+                  <div class="y2k-friend-d">添加新站点 · 申请互换友链</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dock Slot for Windows Media Player 6.4 on Homepage -->
+        <div id="wmpHomeDock"></div>
+
+        <!-- Classic Web 1.0 88x31 Pixel Badges Strip -->
+        <section class="w98-subwin" id="badgesBlock">
+          <div class="w98-sw-bar">
+            <span class="w98-sw-title">
+              <img src="/img/win98/badge.png" alt="">
+              <span>千禧徽章墙</span>
+            </span>
+            <span class="w98-sw-meta">88×31 Web 1.0</span>
+          </div>
+          <div class="w98-sw-body badges-bar">
+            <img class="w98-badge-img" data-badge="win98" src="/img/badges/badge-win98.png" alt="WIN98 SE" title="点击打开 winver.exe">
+            <img class="w98-badge-img" data-badge="y2k" src="/img/badges/badge-y2k.png" alt="Y2K LAB" title="Y2K Chrome Lab">
+            <img class="w98-badge-img" data-badge="crt" id="crtBadgeBtn" src="/img/badges/badge-crt.png" alt="HEXO 8.1" title="点击开关 CRT 显像管扫描线滤镜">
+            <img class="w98-badge-img" data-badge="audio" src="/img/badges/badge-audio.png" alt="R2 AUDIO" title="Cloudflare R2 Audio">
+            <img class="w98-badge-img" data-badge="haikou" src="/img/badges/badge-haikou.png" alt="HAIKOU" title="Made in Haikou">
+            <img class="w98-badge-img" data-badge="oppo" src="/img/badges/badge-oppo.png" alt="OPPO SANS" title="OPPO Sans 4.0">
+            <img class="w98-badge-img" data-badge="2005" src="/img/badges/badge-2005.png" alt="EST. 2005" title="Est. 2005">
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2000s Retro Status Bar & Real Counters (Hexo + Busuanzi + Uptime) -->
+    <footer class="y2k-statusbar">
+      <div class="y2k-sb-group">
+        <span class="y2k-sb-cell"><span class="y2k-dot"></span><span>Ready · Haikou, China</span></span>
+        <span class="y2k-sb-cell">文章 <span class="y2k-counter">${totalPosts}</span></span>
+        <span class="y2k-sb-cell">运行 <span class="y2k-counter" id="siteRunDays">0001</span> 天</span>
+        <span class="y2k-sb-cell">访客 <span class="y2k-counter" id="busuanzi_value_site_uv">--</span></span>
+        <span class="y2k-sb-cell">浏览 <span class="y2k-counter" id="busuanzi_value_site_pv">--</span></span>
+      </div>
+      <div class="y2k-sb-group">
+        <span class="y2k-sb-cell" id="sbWinverTrigger" style="cursor:pointer" title="彩蛋：点击查看 winver">cout &lt;&lt; "Hello World!" &lt;&lt; endl; Commit?(Y/N) y_</span>
+        <span class="y2k-sb-cell">© 2026 泠潇</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Retro Win98 Article Preview Modal -->
+  <div class="modal-bg" id="pModal">
+    <div class="modal-box">
+      <div class="y2k-titlebar">
+        <span class="y2k-tb-title">ARTICLE_PREVIEW.txt</span>
+        <button class="w98-btn" id="mCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta"><span id="mCat"></span><span id="mDate"></span></div>
+        <h3 class="modal-title" id="mTitle"></h3>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-foot">
+          <button class="y2k-btn" id="mClose" type="button">关闭</button>
+          <a class="y2k-btn" id="mLink" href="#">阅读全文 &gt;&gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Win98 Local Search Modal -->
+  <div class="modal-bg" id="sModal">
+    <div class="modal-box s-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/search.png" alt="">
+          <span class="y2k-tb-title">查找：所有文件 — FIND.exe</span>
+        </div>
+        <button class="w98-btn" id="sCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body s-modal-body">
+        <div class="s-tip">……很不高兴为您服务^^</div>
+        <div class="s-input-row">
+          <input class="s-input" id="sInput" type="search" placeholder="输入关键词查找文章……很不高兴为您服务^^" autocomplete="off">
+          <button class="y2k-btn" id="sClear" type="button">清空</button>
+        </div>
+        <div class="s-results" id="sResults">
+          <div class="s-empty">输入任意关键词即可检索全站文章与正文内容。</div>
+        </div>
+        <div class="s-foot">
+          <span id="sCount">就绪 · 共索引 ${posts.length} 篇文章</span>
+          <button class="y2k-btn" id="sClose" type="button">关闭 (ESC)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Win98 Add Friend Link Wizard Modal -->
+  <div class="modal-bg" id="lModal">
+    <div class="modal-box l-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/network-neighborhood.png" alt="">
+          <span class="y2k-tb-title">网上邻居向导 — 申请交换友链</span>
+        </div>
+        <button class="w98-btn" id="lCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body l-modal-body">
+        <div class="l-sec-hd">第一步：本站友链信息（点击即可复制）</div>
+        <div class="l-my-info">
+          <div class="l-row"><b>站名</b><span>LiNSO ARCHIVE</span><button class="y2k-btn l-cp" type="button" data-copy="LiNSO ARCHIVE">复制</button></div>
+          <div class="l-row"><b>网址</b><span>https://linsovo.github.io</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io">复制</button></div>
+          <div class="l-row"><b>头像</b><span>https://linsovo.github.io/img/mayadajie.jpg</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.github.io/img/mayadajie.jpg">复制</button></div>
+          <div class="l-row"><b>简介</b><span>请不要害怕让我们相遇的这个世界</span><button class="y2k-btn l-cp" type="button" data-copy="请不要害怕让我们相遇的这个世界">复制</button></div>
+        </div>
+        <div class="l-sec-hd" style="margin-top:12px">第二步：填写你的站点信息</div>
+        <div class="l-form">
+          <label><span>站点名称</span><input class="s-input" id="flName" type="text" placeholder="例如：泠潇的小屋"></label>
+          <label><span>站点网址</span><input class="s-input" id="flUrl" type="url" placeholder="https://example.com"></label>
+          <label><span>头像链接</span><input class="s-input" id="flAvatar" type="url" placeholder="https://example.com/avatar.png"></label>
+          <label><span>一句话简介</span><input class="s-input" id="flDesc" type="text" placeholder="简单介绍一下你的站点吧"></label>
+        </div>
+        <div class="l-foot">
+          <span id="lStatus">欢迎同频的个人博客互换友链</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="y2k-btn" id="lCopyTpl" type="button">复制申请文本</button>
+            <button class="y2k-btn l-btn-pri" id="lSendMail" type="button">发送邮件申请 &gt;&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Windows 98 winver.exe Easter Egg Modal (All 4 Retro Easter Eggs!) -->
+  <div class="modal-bg" id="wvModal">
+    <div class="modal-box wv-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">关于 LiNSO ARCHIVE — winver.exe</span>
+        </div>
+        <button class="w98-btn" id="wvCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body wv-body">
+        <div class="wv-banner">
+          <img src="/img/win98/win98-flag.png" alt="Win98">
+          <div>
+            <div class="wv-brand">LiNSO ARCHIVE <span>98</span></div>
+            <div class="wv-ver">Second Edition · Version 4.10.2222 A</div>
+          </div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-text">
+          <p><strong>LiNSO ARCHIVE</strong> 个人归档系统（Win98 复古外壳）</p>
+          <div class="wv-lic">
+            <div><b>产品 ID：</b>20051-OEM-2051205-ENFPT</div>
+            <div><b>安装目录：</b>C:\\HAINAN\\HAIKOU\\LiNSO_ARCHIVE\\</div>
+            <div><b>授权给：</b>正在屏幕前浏览这里的你</div>
+          </div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-specs">
+          <div class="wv-hint">▸ 鼠标悬停在下方硬件配置上查看彩蛋：</div>
+          <div class="wv-hw"><span>处理器：</span>Intel Pentium III 800MHz (Coppermine)<em class="wv-secret"> / 虚拟超频至 Ryzen 7 5700X</em></div>
+          <div class="wv-hw"><span>显卡：</span>3dfx Voodoo3 3000 (16MB SDRAM)<em class="wv-secret"> / 其实是 RX 6600 XT</em></div>
+          <div class="wv-hw"><span>声卡：</span>Sound Blaster Live! 5.1<em class="wv-secret" id="wvNowPlaying">（正在循环播放千禧金曲中）</em></div>
+          <div class="wv-hw"><span>网络：</span>56K 拨号 Modem<em class="wv-secret">（拨号音滋滋作响中…）</em></div>
+        </div>
+        <div class="wv-hr"></div>
+        <div class="wv-res">
+          <div><span>可用物理内存：</span>64,000 KB（其中 63,999 KB 用于怀念十七岁的夏天）</div>
+          <div><span>系统资源：</span>88% 可用（摸鱼中，请勿强制结束任务）</div>
+        </div>
+        <div class="wv-msg" id="wvMemMsg" style="display:none"></div>
+        <div class="wv-foot">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="y2k-btn" id="wvCleanMem" type="button">清理内存</button>
+            <button class="y2k-btn" id="wvBsodBtn" type="button">蓝屏测试</button>
+          </div>
+          <button class="y2k-btn l-btn-pri wv-ok" id="wvOk" type="button">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win98 Close Window Confirm Modal (Synced Line-by-Line Grayscale Veil) -->
+  <div class="w98-gray-fade" id="qModal" role="dialog" aria-label="关闭 Windows">
+    <div class="w98-gray-veil" id="qVeil"></div>
+    <div class="w98-gray-dialog">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">关闭 Windows</span>
+        </div>
+        <button class="w98-btn" id="qCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/img/win98/win98-flag.png" alt="" style="width:36px;height:36px;image-rendering:pixelated;flex:none">
+          <div style="font-family:var(--font-win98);font-size:13px;line-height:1.65">无法关闭 LiNSO ARCHIVE：<br>你确定要离开 2005 年吗？</div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button class="y2k-btn" id="qRebootFromClose" type="button">重新启动</button>
+          <button class="y2k-btn" id="qFakeShutdown" type="button">假装关机</button>
+          <button class="y2k-btn l-btn-pri" id="qStay" type="button">再逛一会</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Windows 98 Line-by-Line Grayscale Reboot Dialog -->
+  <div class="w98-gray-fade" id="rbModal" role="dialog" aria-label="重新启动计算机">
+    <div class="w98-gray-veil" id="rbVeil"></div>
+    <div class="w98-gray-dialog">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">重新启动 Windows 98</span>
+        </div>
+        <button class="w98-btn" id="rbCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:18px 20px">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <img src="/img/win98/win98-flag.png" alt="" style="width:36px;height:36px;image-rendering:pixelated;flex:none;margin-top:2px">
+          <div style="font-family:var(--font-win98);font-size:12.5px;line-height:1.7">
+            确定要重新启动 <b>LiNSO ARCHIVE 98</b> 吗？<br>
+            <span style="opacity:.82">将清空本次本地状态缓存（开机记录、音量与开关灯偏好、播放进度），并从开机动画重新开始。</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+          <button class="y2k-btn" id="rbCancel" type="button">取消</button>
+          <button class="y2k-btn l-btn-pri" id="rbConfirm" type="button">确定重启</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Win98 Safe-to-Turn-Off Shutdown Screen -->
+  <div class="w98-shutdown" id="w98Shutdown" role="dialog" aria-label="Windows 98 关机画面">
+    <div class="w98-shutdown-main">现在您可以安全地关闭计算机了。</div>
+    <div class="w98-shutdown-sub">（点击屏幕或按任意键重新开机回到 LiNSO ARCHIVE）</div>
+  </div>
+
+  <!-- Authentic Windows 98 BSOD Easter Egg Overlay -->
+  <div class="w98-bsod" id="w98Bsod" role="dialog" aria-label="Windows 98 蓝屏彩蛋">
+    <div class="w98-bsod-inner">
+      <div class="w98-bsod-tag-wrap"><span class="w98-bsod-tag">LiNSO ARCHIVE 98</span></div>
+      <p>发生了致命异常 0E，位于 0028:C0051205，模块 LINSO.VXD。当前应用程序将被终止。</p>
+      <p>* 按任意键或点击屏幕任意位置返回正常的 LiNSO ARCHIVE。</p>
+      <p>* 按 CTRL+ALT+DEL……算了，还是别重启了，刚写好的博客还没保存呢。</p>
+      <p class="w98-bsod-cta">按任意键继续 <span class="w98-bsod-cur">_</span></p>
+    </div>
+  </div>
+
+  <!-- Authentic Win98 Bottom Taskbar (Shown when Main Window is Minimized) -->
+  <div class="w98-taskbar" id="w98Taskbar" aria-label="Windows 98 任务栏">
+    <div class="w98-tb-l">
+      <button class="w98-start-btn" id="tbStartBtn" type="button" title="开始菜单 / 还原窗口">
+        <img src="/img/win98/win98-flag-0.png" alt=""><span>开始</span>
+      </button>
+      <button class="w98-task-item" id="tbRestoreBtn" type="button" title="点击还原 LiNSO_ARCHIVE.exe">
+        <img src="/img/win98/win98-flag-0.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+      </button>
+    </div>
+    <div class="w98-tray" id="tbClock">00:00</div>
+  </div>
+
+  <!-- Optional CRT Scanline Overlay & Win98 Toast & Desktop Context Menu -->
+  <div class="w98-crt-overlay" aria-hidden="true"></div>
+  <div class="w98-toast" id="w98Toast" role="status" aria-live="polite"></div>
+  <div class="w98-ctxmenu" id="w98CtxMenu" role="menu">
+    <button class="w98-ctx-item" type="button" data-act="refresh"><span>刷新桌面 (E)</span><span>F5</span></button>
+    <button class="w98-ctx-item" type="button" data-act="light"><span>切换开关灯 (T)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="crt"><span>CRT 显像管滤镜 (C)</span></button>
+    <div class="w98-ctx-sep"></div>
+    <button class="w98-ctx-item" type="button" data-act="winver"><span>关于本机 winver (A)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="bsod"><span>触发蓝屏测试 (B)</span></button>
+    <button class="w98-ctx-item" type="button" data-act="reboot"><span>重新启动 (R)...</span></button>
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script src="/js/win98-sfx.js"></script>
+  <script src="/js/wmp64.js"></script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const modeBtn = document.getElementById('modeToggleBtn');
+      root.setAttribute('data-skin', 'colorful');
+      function setMode(m) {
+        root.setAttribute('data-mode', m);
+        modeBtn.textContent = m === 'dark' ? '(つω⊂) 开灯' : '(-ω-) 关灯';
+        try {
+          localStorage.setItem('win98-mode', m);
+          localStorage.setItem('theme', JSON.stringify({ value: m, expiry: Date.now() + 86400000 * 365 }));
+        } catch (_) {}
+      }
+      const toggleMode = () => setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark');
+      modeBtn.addEventListener('click', toggleMode);
+      const menuSwitch = document.getElementById('menuLightSwitch');
+      if (menuSwitch) menuSwitch.addEventListener('click', toggleMode);
+      try {
+        let initMode = localStorage.getItem('win98-mode');
+        if (!initMode) {
+          const btfTheme = JSON.parse(localStorage.getItem('theme') || 'null');
+          if (btfTheme && (btfTheme.value === 'dark' || btfTheme.value === 'light')) initMode = btfTheme.value;
+        }
+        setMode(initMode || 'dark');
+      } catch (_) {}
+
+      // Fast Win98 Login Splash (Once per session, ~1.1s, skippable)
+      const bootEl = document.getElementById('w98Boot');
+      const bootFill = document.getElementById('bootBarFill');
+      const bootStatus = document.getElementById('bootStatus');
+      if (bootEl && bootFill) {
+        let alreadyBooted = false;
+        try { alreadyBooted = sessionStorage.getItem('w98-booted') === '1'; } catch (_) {}
+        if (alreadyBooted) {
+          bootEl.style.display = 'none';
+        } else {
+          bootEl.classList.add('show');
+          let done = false;
+          const finishBoot = () => {
+            if (done) return;
+            done = true;
+            document.removeEventListener('keydown', finishBoot);
+            try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
+            if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
+            bootEl.classList.add('fade-out');
+            setTimeout(() => { bootEl.style.display = 'none'; }, 240);
+          };
+          bootEl.addEventListener('click', finishBoot);
+          document.addEventListener('keydown', finishBoot);
+          setTimeout(() => { bootFill.style.width = '30%'; }, 100);
+          setTimeout(() => { bootFill.style.width = '62%'; if (bootStatus) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...'; }, 900);
+          setTimeout(() => { bootFill.style.width = '88%'; if (bootStatus) bootStatus.textContent = '欢迎回来，正在打开桌面...'; }, 1850);
+          setTimeout(() => { bootFill.style.width = '100%'; }, 2550);
+          setTimeout(finishBoot, 3000);
+        }
+      }
+
+      // Site uptime counter (since 2026-11-22)
+      const daysEl = document.getElementById('siteRunDays');
+      if (daysEl) {
+        const diff = Math.max(1, Math.floor((Date.now() - Date.parse('2026-11-22T00:00:00+08:00')) / 86400000));
+        daysEl.textContent = String(diff).padStart(4, '0');
+      }
+
+      // Solid continuous Win98 progress bars (exact percentages)
+      document.querySelectorAll('.sk-item[data-pct]').forEach((el) => {
+        const pct = Math.max(0, Math.min(100, Number(el.dataset.pct)));
+        const bar = el.querySelector('.sk-bar-10');
+        const fill = document.createElement('i');
+        fill.className = 'on';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+      });
+
+      // Interactive Win98 Device Manager Tree
+      const dmRoot = document.getElementById('dmRootToggle');
+      const dmTree = document.getElementById('dmTree');
+      if (dmRoot && dmTree) {
+        dmRoot.addEventListener('click', () => {
+          const collapsed = dmTree.classList.toggle('collapsed');
+          dmRoot.textContent = collapsed ? '+' : '-';
+        });
+        dmTree.querySelectorAll('.dm-node').forEach((node) => {
+          const btn = node.querySelector('.dm-box');
+          if (btn) btn.addEventListener('click', () => {
+            const c = node.classList.toggle('spec-hidden');
+            btn.textContent = c ? '+' : '-';
+          });
+        });
+      }
+
+      // Live Typewriter Scrolling Subtitle
+      const SUBS = [
+        '请不要害怕这个让我们相遇的世界',
+        '因为怀着喜欢复古科技的心情，所以这样做了……！(｡•̀ᴗ-)✧',
+        '会更新数码测评 / 硬件折腾记录 / 碎碎念',
+        '不知道……先空着吧'
+      ];
+      const typedEl = document.getElementById('typedText');
+      let s = 0, c = SUBS[0].length, del = false;
+      function tick() {
+        const cur = SUBS[s];
+        if (!del) {
+          if (c < cur.length) { typedEl.textContent = cur.slice(0, ++c); setTimeout(tick, 85); }
+          else { del = true; setTimeout(tick, 2500); }
+        } else {
+          if (c > 0) { typedEl.textContent = cur.slice(0, --c); setTimeout(tick, 42); }
+          else { del = false; s = (s + 1) % SUBS.length; setTimeout(tick, 350); }
+        }
+      }
+      setTimeout(() => { del = true; tick(); }, 2600);
+
+      // Article Quick Preview Modal (Dynamic Hexo Posts)
+      const POSTS = ${postsJson};
+      const modal = document.getElementById('pModal');
+      const close = () => modal.classList.remove('open');
+      document.querySelectorAll('[data-pid]').forEach((el) => el.addEventListener('click', () => {
+        const p = POSTS[Number(el.dataset.pid)];
+        if (!p) return;
+        document.getElementById('mCat').textContent = p.cat;
+        document.getElementById('mDate').textContent = p.date;
+        document.getElementById('mTitle').textContent = p.title;
+        document.getElementById('mDesc').textContent = p.desc;
+        document.getElementById('mLink').href = p.url;
+        modal.classList.add('open');
+      }));
+      document.getElementById('mClose').addEventListener('click', close);
+      document.getElementById('mCloseTop').addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+      // Win98 Local Search Modal (reads Hexo /search.xml)
+      const sModal = document.getElementById('sModal');
+      const sInput = document.getElementById('sInput');
+      const sResults = document.getElementById('sResults');
+      const sCount = document.getElementById('sCount');
+      let searchIndex = null;
+      const escHtml = (t) => String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      async function ensureIndex() {
+        if (searchIndex) return searchIndex;
+        sCount.textContent = '正在读取索引 /search.xml ...';
+        try {
+          const res = await fetch('/search.xml');
+          const txt = await res.text();
+          const doc = new DOMParser().parseFromString(txt, 'text/xml');
+          searchIndex = Array.from(doc.querySelectorAll('entry')).map((el) => ({
+            title: (el.querySelector('title') && el.querySelector('title').textContent || '').trim(),
+            url: (el.querySelector('url') && el.querySelector('url').textContent || '').trim(),
+            content: (el.querySelector('content') && el.querySelector('content').textContent || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+          }));
+          sCount.textContent = '就绪 · 共索引 ' + searchIndex.length + ' 篇文章';
+        } catch (_) {
+          searchIndex = POSTS.map((p) => ({ title: p.title, url: p.url, content: p.desc }));
+          sCount.textContent = '就绪 · 已回退首页索引';
+        }
+        return searchIndex;
+      }
+      function runSearch() {
+        if (!searchIndex) return;
+        const q = sInput.value.trim().toLowerCase();
+        if (q === 'winver' || q === 'winver.exe') {
+          closeSearch();
+          openWinver(true);
+          return;
+        }
+        if (q === 'bsod') {
+          closeSearch();
+          document.getElementById('wvBsodBtn').click();
+          return;
+        }
+        if (q === 'tada') {
+          if (window.Win98SFX && window.Win98SFX.tada) window.Win98SFX.tada();
+          sCount.textContent = '彩蛋已触发！';
+          sResults.innerHTML = '<div class="s-empty">Tada! 恭喜发现隐藏音效指令 ~ 试试输入 cmd / bsod / winver</div>';
+          return;
+        }
+        if (q === 'cmd' || q === 'cmd.exe') {
+          sCount.textContent = 'MS-DOS Prompt';
+          sResults.innerHTML = '<div class="s-empty" style="text-align:left;line-height:1.7">Microsoft(R) Windows 98<br>&nbsp;&nbsp;&nbsp;(C)Copyright Microsoft Corp 1981-1998.<br><br>C:\\LiNSO_ARCHIVE&gt; dir<br>01/01/2005  00:00  &lt;DIR&gt;  DOCS (' + searchIndex.length + ' posts)<br>12/18/2026  03:20  &lt;DIR&gt;  WMP64 (13 tracks)<br>提示：欢迎回到 2005 年的终端！</div>';
+          return;
+        }
+        if (!q) {
+          sResults.innerHTML = '<div class="s-empty">输入任意关键词即可检索全站文章与正文内容。</div>';
+          sCount.textContent = '就绪 · 共索引 ' + searchIndex.length + ' 篇文章';
+          return;
+        }
+        const hits = searchIndex.filter((it) => it.title.toLowerCase().includes(q) || it.content.toLowerCase().includes(q));
+        sCount.textContent = '找到 ' + hits.length + ' 条匹配结果';
+        if (!hits.length) {
+          sResults.innerHTML = '<div class="s-empty">没找到包含「' + escHtml(sInput.value.trim()) + '」的文件……换个词试试？</div>';
+          return;
+        }
+        sResults.innerHTML = hits.map((it) => {
+          const idx = it.content.toLowerCase().indexOf(q);
+          const start = Math.max(0, idx - 26);
+          const snip = (start > 0 ? '…' : '') + it.content.slice(start, start + 100) + (start + 100 < it.content.length ? '…' : '');
+          return '<a class="s-hit" href="' + escHtml(it.url) + '"><div class="s-hit-t">' + escHtml(it.title) + '</div><div class="s-hit-d">' + escHtml(snip) + '</div></a>';
+        }).join('');
+      }
+      const openSearch = async () => {
+        sModal.classList.add('open');
+        setTimeout(() => sInput.focus(), 40);
+        await ensureIndex();
+        runSearch();
+      };
+      const closeSearch = () => sModal.classList.remove('open');
+      document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+      document.getElementById('menuSearchBtn').addEventListener('click', openSearch);
+      document.getElementById('sClose').addEventListener('click', closeSearch);
+      document.getElementById('sCloseTop').addEventListener('click', closeSearch);
+      document.getElementById('sClear').addEventListener('click', () => { sInput.value = ''; runSearch(); sInput.focus(); });
+      sInput.addEventListener('input', runSearch);
+      sModal.addEventListener('click', (e) => { if (e.target === sModal) closeSearch(); });
+      // Add Friend Link Wizard Modal
+      const lModal = document.getElementById('lModal');
+      const lStatus = document.getElementById('lStatus');
+      const openAddLink = () => lModal.classList.add('open');
+      const closeAddLink = () => lModal.classList.remove('open');
+      document.getElementById('openAddLinkBtn').addEventListener('click', openAddLink);
+      document.getElementById('lCloseTop').addEventListener('click', closeAddLink);
+      lModal.addEventListener('click', (e) => { if (e.target === lModal) closeAddLink(); });
+      lModal.querySelectorAll('.l-cp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy || '';
+          if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+          const old = btn.textContent;
+          btn.textContent = '已复制';
+          lStatus.textContent = '已复制：' + val;
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+      });
+      function buildLinkBody() {
+        const n = (document.getElementById('flName').value || '').trim() || '（请填写站名）';
+        const u = (document.getElementById('flUrl').value || '').trim() || '（请填写网址）';
+        const a = (document.getElementById('flAvatar').value || '').trim() || '（请填写头像链接）';
+        const d = (document.getElementById('flDesc').value || '').trim() || '（请填写简介）';
+        return '你好泠潇，想和你交换友链！\\n\\n站名：' + n + '\\n网址：' + u + '\\n头像：' + a + '\\n简介：' + d + '\\n\\n我已将 LiNSO ARCHIVE 添加到我的友链页面。';
+      }
+      document.getElementById('lCopyTpl').addEventListener('click', () => {
+        const txt = buildLinkBody();
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        lStatus.textContent = '已复制友链申请文本，直接粘贴发到 linsovo@qq.com 即可！';
+      });
+      document.getElementById('lSendMail').addEventListener('click', () => {
+        const subj = encodeURIComponent('申请交换友链 - ' + ((document.getElementById('flName').value || '').trim() || '来自访客'));
+        const body = encodeURIComponent(buildLinkBody());
+        location.href = 'mailto:linsovo@qq.com?subject=' + subj + '&body=' + body;
+        lStatus.textContent = '正在呼出邮件客户端……若未弹出可点击左侧「复制申请文本」。';
+      });
+
+      // Sync Sound Blaster easter egg with WMP 6.4 live track
+      const wvNowPlaying = document.getElementById('wvNowPlaying');
+      function syncSoundcardTrack(detail) {
+        if (!wvNowPlaying) return;
+        const info = detail || (window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null);
+        if (info && info.label) {
+          wvNowPlaying.textContent = (info.playing ? '（正在播放：' : '（当前待播：') + info.label + '）';
+        }
+      }
+      window.addEventListener('wmp64:trackChange', (e) => syncSoundcardTrack(e.detail));
+
+      // Win98 winver.exe Easter Egg Modal + Clean Memory + BSOD Test
+      const wvModal = document.getElementById('wvModal');
+      const wvMemMsg = document.getElementById('wvMemMsg');
+      const bsodEl = document.getElementById('w98Bsod');
+      const openWinver = () => {
+        if (wvMemMsg) wvMemMsg.style.display = 'none';
+        syncSoundcardTrack();
+        if (window.Win98SFX && window.Win98SFX.tada) window.Win98SFX.tada();
+        wvModal.classList.add('open');
+      };
+      const closeWinver = () => wvModal.classList.remove('open');
+      const closeBsod = () => bsodEl.classList.remove('open');
+      document.getElementById('menuWinverBtn').addEventListener('click', openWinver);
+      document.getElementById('sbWinverTrigger').addEventListener('click', openWinver);
+      document.getElementById('mainTitlebar').addEventListener('dblclick', (e) => {
+        if (e.target && e.target.closest && e.target.closest('button')) return;
+        openWinver();
+      });
+      document.getElementById('wvCloseTop').addEventListener('click', closeWinver);
+      document.getElementById('wvOk').addEventListener('click', closeWinver);
+      wvModal.addEventListener('click', (e) => { if (e.target === wvModal) closeWinver(); });
+      document.getElementById('wvCleanMem').addEventListener('click', () => {
+        wvMemMsg.style.display = 'block';
+        wvMemMsg.textContent = '[提示] 已成功释放 128 KB 烦恼与焦虑，当前心情良好！';
+      });
+      function playBsodSound() {
+        if (window.Win98SFX && window.Win98SFX.error) {
+          window.Win98SFX.error();
+        }
+      }
+      document.getElementById('wvBsodBtn').addEventListener('click', (e) => {
+        if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        closeWinver();
+        bsodEl.classList.remove('open');
+        void bsodEl.offsetWidth;
+        bsodEl.classList.add('open');
+        playBsodSound();
+      });
+      bsodEl.addEventListener('click', closeBsod);
+
+      // 1) Live Pixelated Win98 Analog & Digital Clock (42x42 Bresenham pixel canvas)
+      const dtDigital = document.getElementById('dtDigital');
+      const dtDateStr = document.getElementById('dtDateStr');
+      const clkCv = document.getElementById('clkCanvas');
+      const clkCtx = clkCv ? clkCv.getContext('2d') : null;
+      const WEEKS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      function drawPxLine(ctx, x0, y0, x1, y1, color) {
+        x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+        ctx.fillStyle = color;
+        let dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+        let sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx - dy;
+        while (true) {
+          ctx.fillRect(x0, y0, 1, 1);
+          if (x0 === x1 && y0 === y1) break;
+          let e2 = 2 * err;
+          if (e2 > -dy) { err -= dy; x0 += sx; }
+          if (e2 < dx) { err += dx; y0 += sy; }
+        }
+      }
+      function updateClock() {
+        const now = new Date();
+        const pad = (n) => (n < 10 ? '0' : '') + n;
+        const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+        if (dtDigital) dtDigital.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+        const tbClk = document.getElementById('tbClock');
+        if (tbClk) tbClk.textContent = pad(h) + ':' + pad(m);
+        if (dtDateStr) dtDateStr.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + WEEKS[now.getDay()];
+        if (!clkCtx) return;
+        const cx = 21, cy = 21, r = 18;
+        clkCtx.clearRect(0, 0, 42, 42);
+        // Pixel circle face (Win98 TIMEDATE.cpl style)
+        for (let y = 0; y < 42; y++) {
+          for (let x = 0; x < 42; x++) {
+            const dist = Math.hypot(x - cx, y - cy);
+            if (dist <= r - 1) { clkCtx.fillStyle = '#c0c0c0'; clkCtx.fillRect(x, y, 1, 1); }
+            else if (dist <= r + 0.4) { clkCtx.fillStyle = '#000000'; clkCtx.fillRect(x, y, 1, 1); }
+          }
+        }
+        // 12 hour pixel dots
+        for (let i = 0; i < 12; i++) {
+          const ang = (i * Math.PI) / 6;
+          const px = Math.round(cx + Math.sin(ang) * 14);
+          const py = Math.round(cy - Math.cos(ang) * 14);
+          clkCtx.fillStyle = i % 3 === 0 ? '#008080' : '#404040';
+          clkCtx.fillRect(px, py, i % 3 === 0 ? 2 : 1, i % 3 === 0 ? 2 : 1);
+        }
+        const hAng = (((h % 12) + m / 60) * Math.PI) / 6;
+        const mAng = ((m + s / 60) * Math.PI) / 30;
+        const sAng = (s * Math.PI) / 30;
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(hAng) * 9, cy - Math.cos(hAng) * 9, '#000080');
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(mAng) * 13, cy - Math.cos(mAng) * 13, '#000000');
+        drawPxLine(clkCtx, cx, cy, cx + Math.sin(sAng) * 14, cy - Math.cos(sAng) * 14, '#cc0000');
+        clkCtx.fillStyle = '#000000';
+        clkCtx.fillRect(cx, cy, 2, 2);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // 2) QQ 2005 Online Status Clickable Cycle
+      const qqToggle = document.getElementById('qqStatusToggle');
+      const qqDot = document.getElementById('qqStatusDot');
+      const qqTxt = document.getElementById('qqStatusTxt');
+      if (qqToggle && qqDot && qqTxt) {
+        const STATES = [
+          { t: '在线', c: '#4ade80' },
+          { t: '忙碌', c: '#ef4444' },
+          { t: '离开', c: '#facc15' },
+          { t: '隐身', c: '#9ca3af' }
+        ];
+        let stIdx = 0;
+        qqToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stIdx = (stIdx + 1) % STATES.length;
+          qqTxt.textContent = STATES[stIdx].t;
+          qqDot.style.background = STATES[stIdx].c;
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        });
+      }
+
+      // 3) Main Window Close Button -> Leave 2005 Confirm (Synced Grayscale Scan) -> Safe Shutdown Screen
+      const qModal = document.getElementById('qModal');
+      const qVeil = document.getElementById('qVeil');
+      const sdEl = document.getElementById('w98Shutdown');
+      const closeQ = () => qModal.classList.remove('open');
+      const closeSd = () => sdEl.classList.remove('open');
+      document.getElementById('mainCloseBtn').addEventListener('click', () => {
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+        qModal.classList.remove('open');
+        if (qVeil) { qVeil.style.animation = 'none'; void qVeil.offsetWidth; qVeil.style.animation = ''; }
+        qModal.classList.add('open');
+      });
+      document.getElementById('qCloseTop').addEventListener('click', closeQ);
+      document.getElementById('qStay').addEventListener('click', closeQ);
+      qModal.addEventListener('click', (e) => { if (e.target === qModal) closeQ(); });
+      document.getElementById('qFakeShutdown').addEventListener('click', () => {
+        closeQ();
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
+        sdEl.classList.add('open');
+      });
+      sdEl.addEventListener('click', closeSd);
+
+      // 4) Win98 Line-by-Line Grayscale Reboot (Clears local site cache & restarts from boot)
+      const rbModal = document.getElementById('rbModal');
+      const rbVeil = document.getElementById('rbVeil');
+      const openReboot = () => {
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+        rbModal.classList.remove('open');
+        if (rbVeil) { rbVeil.style.animation = 'none'; void rbVeil.offsetWidth; rbVeil.style.animation = ''; }
+        rbModal.classList.add('open');
+      };
+      const closeReboot = () => rbModal.classList.remove('open');
+      document.getElementById('menuRebootBtn').addEventListener('click', openReboot);
+      document.getElementById('qRebootFromClose').addEventListener('click', () => { closeQ(); openReboot(); });
+      document.getElementById('rbCloseTop').addEventListener('click', closeReboot);
+      document.getElementById('rbCancel').addEventListener('click', closeReboot);
+      document.getElementById('rbConfirm').addEventListener('click', () => {
+        if (window.WMP64 && window.WMP64.pause) window.WMP64.pause();
+        if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
+        try {
+          sessionStorage.clear();
+          ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'theme'].forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
+        setTimeout(() => { location.reload(); }, 950);
+      });
+
+      // 5) Toast Helper + Badge Wall Interactive Easter Eggs (Including CRT Scanline Toggle)
+      const toastEl = document.getElementById('w98Toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2600);
+      }
+      const crtBadge = document.getElementById('crtBadgeBtn');
+      function setCrt(on, silent) {
+        document.body.classList.toggle('crt-on', !!on);
+        if (crtBadge) crtBadge.classList.toggle('active', !!on);
+        try { localStorage.setItem('w98-crt', on ? '1' : '0'); } catch (_) {}
+        if (!silent) {
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          showToast(on ? '[CRT 显像管滤镜] 已开启扫描线模式（再次点击徽章可关闭）' : '[CRT 显像管滤镜] 已关闭，恢复清晰显示');
+        }
+      }
+      try { if (localStorage.getItem('w98-crt') === '1') setCrt(true, true); } catch (_) {}
+
+      const BADGE_TIPS = {
+        y2k: '✦ Y2K Chrome Lab — 致敬 1998–2005 千禧数码黄金年代',
+        audio: '♫ Cloudflare R2 Audio — 13 首 1999–2011 复古金曲随时待命',
+        haikou: '🌴 Made in Haikou — 海南大学传播学在读，海风与代码同频',
+        oppo: 'Aa OPPO Sans 4.0 — 现代阅读体验 × 点阵像素外壳的混搭美学',
+        '2005': '★ Est. 2005 — 请不要害怕让我们相遇的这个世界'
+      };
+      document.querySelectorAll('.w98-badge-img[data-badge]').forEach((img) => {
+        img.addEventListener('click', () => {
+          const k = img.dataset.badge;
+          if (k === 'win98') { openWinver(); return; }
+          if (k === 'crt') { setCrt(!document.body.classList.contains('crt-on')); return; }
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          if (BADGE_TIPS[k]) showToast(BADGE_TIPS[k]);
+        });
+      });
+
+      // 6) Functional Minimize (_) -> Win98 Bottom Taskbar & Maximize (□) Toggle
+      const mainFrame = document.querySelector('.y2k-frame');
+      const taskbarEl = document.getElementById('w98Taskbar');
+      const restoreWin = () => {
+        if (!mainFrame) return;
+        mainFrame.classList.remove('minimized');
+        if (taskbarEl) taskbarEl.classList.remove('show');
+        if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+      };
+      const minBtnMain = document.getElementById('mainMinBtn');
+      const maxBtnMain = document.getElementById('mainMaxBtn');
+      if (minBtnMain && mainFrame && taskbarEl) {
+        minBtnMain.addEventListener('click', () => {
+          mainFrame.classList.add('minimized');
+          taskbarEl.classList.add('show');
+          if (window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
+          showToast('窗口已最小化至底部任务栏，点击任务栏即可还原');
+        });
+        document.getElementById('tbRestoreBtn').addEventListener('click', restoreWin);
+        document.getElementById('tbStartBtn').addEventListener('click', restoreWin);
+      }
+      if (maxBtnMain && mainFrame) {
+        maxBtnMain.addEventListener('click', () => {
+          const isMax = mainFrame.classList.toggle('maximized');
+          if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+          maxBtnMain.title = isMax ? '还原窗口大小' : '最大化 / 还原';
+        });
+      }
+
+      // 7) Authentic Win98 Desktop Context Menu (Only on Empty Teal Desktop Background)
+      const ctxMenu = document.getElementById('w98CtxMenu');
+      const hideCtx = () => { if (ctxMenu) ctxMenu.classList.remove('open'); };
+      document.addEventListener('contextmenu', (e) => {
+        if (!ctxMenu) return;
+        if (e.target !== document.body && e.target !== document.documentElement) return;
+        e.preventDefault();
+        ctxMenu.classList.add('open');
+        const mw = ctxMenu.offsetWidth || 180;
+        const mh = ctxMenu.offsetHeight || 190;
+        const x = Math.min(e.clientX, window.innerWidth - mw - 8);
+        const y = Math.min(e.clientY, window.innerHeight - mh - 8);
+        ctxMenu.style.left = Math.max(8, x) + 'px';
+        ctxMenu.style.top = Math.max(8, y) + 'px';
+        if (window.Win98SFX && window.Win98SFX.popup) window.Win98SFX.popup();
+      });
+      document.addEventListener('click', (e) => {
+        if (ctxMenu && ctxMenu.classList.contains('open') && !ctxMenu.contains(e.target)) hideCtx();
+      });
+      if (ctxMenu) {
+        ctxMenu.querySelectorAll('.w98-ctx-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            const act = item.dataset.act;
+            hideCtx();
+            if (act === 'refresh') location.reload();
+            else if (act === 'light') toggleMode();
+            else if (act === 'crt') setCrt(!document.body.classList.contains('crt-on'));
+            else if (act === 'winver') openWinver();
+            else if (act === 'bsod') document.getElementById('wvBsodBtn').click();
+            else if (act === 'reboot') openReboot();
+          });
+        });
+      }
+
+      // 8) Page Visibility Tab Title Easter Egg
+      const origTitle = document.title;
+      let titleTimer = null;
+      document.addEventListener('visibilitychange', () => {
+        if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+        if (document.hidden) {
+          document.title = '(-ω-) 泠潇在 2005 年等你回来...';
+        } else {
+          document.title = '(｡•̀ᴗ-)✧ 欢迎回到 2005！';
+          titleTimer = setTimeout(() => { document.title = origTitle; }, 2000);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (sdEl.classList.contains('open')) { e.preventDefault(); closeSd(); return; }
+        if (bsodEl.classList.contains('open')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeBsod();
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        if (e.key === 'Escape') { hideCtx(); close(); closeSearch(); closeAddLink(); closeWinver(); closeQ(); closeReboot(); }
+      });
+    })();
+  </script>
+</body>
+</html>`;
+
+  hexo.route.set('index.html', html);
+
+  // Authentic Windows 98 Error Dialog 404 Page
+  const html404 = `<!DOCTYPE html>
+<html lang="zh-CN" data-skin="colorful" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 找不到文件 — LiNSO ARCHIVE 98</title>
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
+  <link rel="stylesheet" href="/css/win98-home.css">
+  <style>
+    body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-win98);-webkit-font-smoothing:none}
+    .e404-win{width:min(94vw,520px);border:2px outset var(--line-hi);background:var(--panel);box-shadow:6px 6px 0 rgba(0,0,0,.48)}
+    [data-mode="light"] .e404-win{background:#c0c0c0;border-color:#fff}
+    .e404-body{padding:20px 22px 18px}
+    .e404-top{display:flex;align-items:flex-start;gap:16px}
+    .e404-top img{width:40px;height:40px;image-rendering:pixelated;flex:none;margin-top:2px}
+    .e404-code{font-size:22px;font-weight:700;line-height:1.2;color:var(--accent-hi)}
+    [data-mode="light"] .e404-code{color:#000080}
+    .e404-msg{margin-top:8px;font-size:13px;line-height:1.7;color:var(--text)}
+    .e404-path{margin-top:10px;padding:6px 10px;border:2px inset var(--line-hi);background:#141414;font-size:12px;color:#58b4ff;word-break:break-all}
+    [data-mode="light"] .e404-path{background:#fff;border-color:#808080;color:#0044cc}
+    .e404-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <main class="e404-win">
+    <div class="y2k-titlebar">
+      <div class="y2k-tb-left">
+        <img src="/img/win98/win98-flag-0.png" alt="">
+        <span class="y2k-tb-title">C:\\LiNSO_ARCHIVE\\404.exe — 找不到文件</span>
+      </div>
+      <div class="w98-controls" aria-hidden="true">
+        <a class="w98-btn" href="/" title="返回主页"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></a>
+      </div>
+    </div>
+    <div class="e404-body">
+      <div class="e404-top">
+        <img src="/img/win98/msg-error.png" alt="错误">
+        <div style="min-width:0;flex:1">
+          <div class="e404-code">404 NOT FOUND</div>
+          <p class="e404-msg">Windows 找不到你请求的页面。<br>请确认路径拼写正确，或该文件已遗失在十七岁的夏天。</p>
+          <div class="e404-path" id="errPath">C:\\LiNSO_ARCHIVE\\...</div>
+        </div>
+      </div>
+      <div class="e404-foot">
+        <button class="y2k-btn" type="button" onclick="history.back()">返回上一页 (B)</button>
+        <a class="y2k-btn" href="/archives/">查看归档 (A)</a>
+        <a class="y2k-btn l-btn-pri" href="/">返回主页 (H)</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function(){
+      try{
+        var m=localStorage.getItem('win98-mode')||'dark';
+        document.documentElement.setAttribute('data-mode',m);
+      }catch(_){}
+      var el=document.getElementById('errPath');
+      if(el) el.textContent='路径：'+location.pathname;
+    })();
+  </script>
+</body>
+</html>`;
+
+  hexo.route.set('404.html', html404);
+});

@@ -1,0 +1,356 @@
+/* ============================================================
+   LiNSO ARCHIVE — Site-Wide Win98 Retro Theme for Butterfly Subpages
+   Applies to: /posts/*, /archives/, /categories/, /tags/, /about/
+   ============================================================ */
+
+:root {
+  --w98-font: 'ChillBitmap16', 'SimSun', '宋体', monospace;
+  --w98-sans: 'OPPO Sans 4.0', 'OPPO Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --w98-cur-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' viewBox='0 0 18 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-5v4h2v2h-3v-2H8v-4H6v2H4v2H2v-2H0V0z'/%3E%3Cpath fill='%23fff' d='M1 2h1v2h2v2h2v2h2v2h2v2h2v1H8v4h1v2H8v-2H7v-4H5v2H3v1H2v-2H1V2z'/%3E%3C/svg%3E") 0 0, auto;
+  --w98-cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h3v7h2V6h2v1h2V7h2v2h1v6h-1v3h-2v2H6v-2H4v-3H2v-3H0v-3h2V8h2v2h2V0z'/%3E%3Cpath fill='%23fff' d='M7 1h1v9h2V7h1v3h2V8h1v3h2V9h1v6h-1v2h-2v2H7v-2H5v-3H3v-2H2v-1h2v2h2v1h1V1z'/%3E%3C/svg%3E") 6 0, pointer;
+}
+
+html, body {
+  cursor: var(--w98-cur-arrow);
+  font-family: var(--w98-sans) !important;
+}
+a, button, .menus_item, #rightside button, .search-dialog .search-close-button {
+  cursor: var(--w98-cur-hand) !important;
+}
+
+/* Desktop Background: Dark #003838 / Light #008080 */
+[data-theme="dark"] body {
+  background: #003838 !important;
+  color: #eaeaea !important;
+}
+[data-theme="light"] body {
+  background: #008080 !important;
+  color: #111111 !important;
+}
+
+/* Zero Border-Radius Across All Subpage Panels */
+#post, #page, #archive, #category, #tag,
+#aside-content .card-widget,
+.card-widget.card-info,
+.card-widget.card-info .avatar-img,
+.card-widget.card-info .avatar-img img,
+.search-dialog,
+.local-search-box--input,
+#rightside > div > button,
+#rightside > div > a,
+.tag-cloud-list a,
+.article-sort-item-img,
+figure.highlight,
+blockquote,
+.note {
+  border-radius: 0 !important;
+}
+
+/* Top Navigation Bar: Classic Win98 Titlebar Gradient */
+#page-header {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  background-image: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  border-bottom: 2px solid #ffffff !important;
+  box-shadow: 0 2px 0 #0a0a0a !important;
+}
+[data-theme="dark"] #page-header {
+  border-bottom-color: #666666 !important;
+}
+#page-header::before { display: none !important; }
+#page-header.post-bg,
+#page-header.not-home-page {
+  height: auto !important;
+  min-height: 170px !important;
+  padding-top: 76px !important;
+  padding-bottom: 26px !important;
+  position: relative !important;
+}
+#nav {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+  font-family: var(--w98-font) !important;
+  -webkit-font-smoothing: none;
+  padding: 0 24px !important;
+}
+#nav a, #nav .site-name, #nav .site-page {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  font-family: var(--w98-font) !important;
+}
+#nav .site-page:hover {
+  background: #c0c0c0 !important;
+  color: #000080 !important;
+  padding: 3px 8px !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff !important;
+}
+#page-header #page-site-info,
+#page-header.not-home-page #page-site-info {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  padding: 6px 24px 0 !important;
+  text-align: center !important;
+}
+#page-header #post-info {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: min(94vw, 1360px) !important;
+  margin: 0 auto !important;
+  padding: 6px 24px 0 !important;
+  text-align: left !important;
+}
+#page-header #post-info .post-title,
+#page-header #page-site-info #site-title {
+  color: #ffffff !important;
+  margin: 0 0 8px !important;
+  line-height: 1.35 !important;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+#page-header #post-meta,
+#page-header #post-meta a {
+  color: #dcecff !important;
+  font-family: var(--w98-font) !important;
+  font-size: 12.5px !important;
+}
+
+/* Main Content Windows (#post, #page, #archive, #category, #tag) */
+[data-theme="dark"] #post,
+[data-theme="dark"] #page,
+[data-theme="dark"] #archive,
+[data-theme="dark"] #category,
+[data-theme="dark"] #tag {
+  background: #141414 !important;
+  border: 6px solid #2b2b2b !important;
+  outline: 2px outset #666666 !important;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55) !important;
+  color: #eaeaea !important;
+}
+[data-theme="light"] #post,
+[data-theme="light"] #page,
+[data-theme="light"] #archive,
+[data-theme="light"] #category,
+[data-theme="light"] #tag {
+  background: #ffffff !important;
+  border: 6px solid #c0c0c0 !important;
+  outline: 2px outset #ffffff !important;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35) !important;
+  color: #111111 !important;
+}
+
+/* Sidebar Cards -> Authentic Win98 Sub-Windows */
+[data-theme="dark"] #aside-content .card-widget {
+  background: #2b2b2b !important;
+  border: 2px outset #666666 !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5) !important;
+  padding: 0 0 12px !important;
+  color: #eaeaea !important;
+}
+[data-theme="light"] #aside-content .card-widget {
+  background: #c0c0c0 !important;
+  border: 2px outset #ffffff !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.32) !important;
+  padding: 0 0 12px !important;
+  color: #111111 !important;
+}
+#aside-content .card-widget .item-headline {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  color: #ffffff !important;
+  padding: 5px 10px !important;
+  margin: 0 0 10px !important;
+  font-family: var(--w98-font) !important;
+  font-size: 13px !important;
+  -webkit-font-smoothing: none;
+}
+#aside-content .card-widget .item-headline i { color: #fde047 !important; }
+#aside-content .card-widget:not(.card-info) > :not(.item-headline) {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+#aside-content .card-widget.card-info {
+  padding: 0 !important;
+  display: block !important;
+  text-align: left !important;
+  border: 2px outset #666666 !important;
+  overflow: visible !important;
+}
+#aside-content .card-widget.card-info * {
+  box-sizing: border-box;
+}
+[data-theme="light"] #aside-content .card-widget.card-info {
+  background: #ece9d8 !important;
+  border-color: #ffffff !important;
+  color: #111111 !important;
+}
+[data-theme="dark"] #aside-content .card-widget.card-info {
+  background: #242424 !important;
+  border-color: #666666 !important;
+  color: #eaeaea !important;
+}
+
+/* Subpage Sidebar QQ 2005 Profile Card */
+.qq05-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 8px;
+  background: linear-gradient(90deg, #003c8f 0%, #1d6fc2 100%);
+  border-bottom: 1px solid #0a246a;
+  font-family: var(--w98-font); font-size: 11.5px; font-weight: 700; color: #ffffff;
+  -webkit-font-smoothing: none;
+}
+.qq05-online { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; font-size: 11px; }
+.qq05-online i { width: 7px; height: 7px; background: #4ade80; border: 1px solid #0b2918; display: inline-block; }
+.qq05-main {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px;
+  padding: 10px 10px 8px; align-items: center;
+}
+.qq05-ava { width: 52px; height: 52px; padding: 2px; border: 2px inset #808080; background: #0b121c; }
+[data-theme="light"] .qq05-ava { background: #ffffff; }
+.qq05-ava img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important; }
+.qq05-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.qq05-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+[data-theme="light"] .qq05-name { color: #000080; }
+[data-theme="dark"] .qq05-name { color: #ffffff; }
+.qq05-lvl { display: inline-flex; align-items: center; gap: 1px; }
+.qq05-lvl svg { width: 12px; height: 12px; display: block; shape-rendering: crispEdges; }
+.qq05-sign { font-size: 11.5px; line-height: 1.45; margin-top: 4px; opacity: 0.85; }
+.qq05-meta {
+  padding: 7px 10px; font-size: 11.5px; border-top: 1px solid #3d3d3d; background: #1c1c1c;
+  display: flex; flex-direction: column; gap: 4px;
+}
+[data-theme="light"] .qq05-meta { background: #f5f4ea; border-top-color: #aca899; color: #1a1a1a; }
+.qq05-field { display: flex; align-items: center; gap: 5px; line-height: 1.35; }
+.qq05-field img { width: 13px; height: 13px; image-rendering: pixelated; flex: none; }
+.qq05-field b { font-weight: 600; color: #80c4ff; margin-right: 2px; flex: none; }
+[data-theme="light"] .qq05-field b { color: #000080; }
+.qq05-foot {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  padding: 6px 8px; border-top: 1px solid #3d3d3d; background: #2c2c2c;
+}
+[data-theme="light"] .qq05-foot { background: #e2dfd0; border-top-color: #aca899; }
+.qq05-foot a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 4px 2px; font-size: 11px; font-weight: 600;
+  background: #3a3a3a; color: #eaeaea !important; border: 1px solid #555555;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.16), inset -1px -1px 0 rgba(0,0,0,.75);
+}
+[data-theme="light"] .qq05-foot a {
+  background: #ece9d8; color: #000000 !important; border-color: #808080;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+}
+.qq05-foot a img { width: 12px; height: 12px; image-rendering: pixelated; flex: none; }
+.qq05-foot a:hover { background: #000080 !important; color: #ffffff !important; border-color: #6699ff !important; }
+
+/* Post Links, TOC, Archives, Tags -> Win98 Blue Selection */
+#article-container a:hover,
+.article-sort-item-title:hover,
+.toc-link:hover,
+.toc-link.active {
+  background: #000080 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+.tag-cloud-list a {
+  font-family: var(--w98-font) !important;
+  padding: 3px 10px !important;
+  margin: 4px !important;
+  border: 2px outset #808080 !important;
+}
+[data-theme="dark"] .tag-cloud-list a { background: #333333 !important; color: #eaeaea !important; }
+[data-theme="light"] .tag-cloud-list a { background: #d4d0c8 !important; color: #000000 !important; }
+.tag-cloud-list a:hover {
+  background: #000080 !important;
+  color: #ffffff !important;
+  outline: 1px dotted #ffff00 !important;
+}
+
+/* Butterfly Local Search Dialog -> Authentic Win98 Find Dialog */
+.search-dialog {
+  padding: 0 !important;
+  border: 2px outset #ffffff !important;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55) !important;
+}
+[data-theme="dark"] .search-dialog {
+  background: #2b2b2b !important;
+  border-color: #666666 !important;
+  color: #eaeaea !important;
+}
+[data-theme="light"] .search-dialog {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+}
+.search-dialog .search-nav {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  color: #ffffff !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  font-family: var(--w98-font) !important;
+  font-size: 13px !important;
+}
+.search-dialog .search-nav .search-dialog-title,
+.search-dialog .search-nav .search-close-button {
+  color: #ffffff !important;
+}
+.search-dialog #local-search {
+  padding: 14px 16px !important;
+}
+.search-dialog .local-search-box--input {
+  border: 2px inset #808080 !important;
+  padding: 6px 10px !important;
+  font-family: var(--w98-sans) !important;
+}
+[data-theme="dark"] .search-dialog .local-search-box--input {
+  background: #141414 !important;
+  color: #eaeaea !important;
+}
+[data-theme="light"] .search-dialog .local-search-box--input {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.search-dialog .search-result-list a:hover {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+/* Footer -> Win98 Status Bar */
+#footer {
+  background: #2b2b2b !important;
+  border-top: 2px outset #666666 !important;
+  font-family: var(--w98-font) !important;
+  font-size: 12px !important;
+  -webkit-font-smoothing: none;
+}
+[data-theme="light"] #footer {
+  background: #c0c0c0 !important;
+  border-top: 2px outset #ffffff !important;
+}
+[data-theme="light"] #footer #footer-wrap,
+[data-theme="light"] #footer #footer-wrap a {
+  color: #111111 !important;
+}
+
+/* Rightside Floating Buttons -> Win98 3D Raised Square Buttons (Offset above WMP 6.4) */
+#rightside {
+  bottom: 168px !important;
+}
+#rightside > div > button,
+#rightside > div > a {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+}
+[data-theme="dark"] #rightside > div > button,
+[data-theme="dark"] #rightside > div > a {
+  background: #3a3a3a !important;
+  color: #eaeaea !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d !important;
+}
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
