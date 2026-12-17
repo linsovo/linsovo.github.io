@@ -1,7 +1,7 @@
 # LiNSO ARCHIVE 98 — 站点维护手册
 
 > Hexo 8.1 + Butterfly 5.7.2，外覆 **Windows 98 SE × QQ 2005** 千禧复古全站主题。  
-> 线上地址：[https://linsovo.github.io](https://linsovo.github.io) · 作者：程泠潇（泠潇 / Linso / `linsovo`）· 建站：2026-11-22
+> 线上地址：[https://linsovo.com](https://linsovo.com) · 作者：程泠潇（泠潇 / Linso / `linsovo`）· 建站：2026-11-22
 
 ---
 
@@ -15,6 +15,7 @@ C:\Blog_v1\
 ├── scripts/
 │   └── win98-home.js          # ★ Win98 × QQ 2005 动态首页与 404 生成器
 ├── source/
+│   ├── CNAME                  # 自定义域名（linsovo.com，供 GitHub Pages 部署保留）
 │   ├── _posts/                # 博文（英文/拼音文件名，permalink: posts/:title/）
 │   ├── _data/widget.yml       # 子页侧栏友情链接卡片
 │   ├── about/ categories/ tags/ # 独立页（勿删，否则导航 404）
@@ -68,4 +69,4 @@ git add -A; git commit -m "update"; git push origin source
 | 2026-12-16 | v1.2 | 调整深色页脚与公告卡配色；关闭侧栏「最新文章」卡片 |
 | 2026-12-17 | v1.5 | 过渡版「轻头图独立数码杂志（方案 3）」：220px 横幅、1360px 宽屏、双面关于卡 |
 | 2026-12-18 | v2.0 SE | 全站重构为 Windows 98 SE × QQ 2005 主题：动态 MDI 首页与 404、`ChillBitmap16` 混搭 `OPPO Sans`、R2 版 WMP 6.4、全套 Win98 音效与彩蛋、自动跟随系统日夜模式、站名升级 `LiNSO ARCHIVE 98` 并发布 `v2-se-changelog.md` |
-| 2026-12-18 | **v2.1** | **视听与细节精修**：新增像素 Q 版自画像 `favicon.png`、CRT 内嵌同款小人程序图标 `linso-app-icon.png`、QQ 2005 抖动像素头像（悬停还原 2026 高清图）；开机进度条改为 15px 逐格跳动，并新增同款关机/重启进度界面（卡点切橙字黑屏）；全套换装原版 `DING`/`TADA`/`CHORD`/关机/回收站音效（`winver` 清理内存联动回收站音效）；修复桌面图标重复监听与反斜杠转义、清理 v1.5 历史配置与隐藏卡片、同步友链向导站名并新增友链「Clover Yan 的小屋」 |
+| 2026-12-18 | **v2.1** | **视听与细节精修 + 独立域名上线**：正式启用 `linsovo.com` 自定义域名并配置 `CNAME`；新增像素 Q 版自画像 `favicon.png`、CRT 内嵌同款小人程序图标 `linso-app-icon.png`、QQ 2005 抖动像素头像（悬停还原 2026 高清图）；开机进度条改为 15px 逐格跳动，并新增同款关机/重启进度界面（卡点切橙字黑屏）；全套换装原版 `DING`/`TADA`/`CHORD`/关机/回收站音效（`winver` 清理内存联动回收站音效）；修复桌面图标重复监听与反斜杠转义、清理 v1.5 历史配置与隐藏卡片、同步友链向导站名并新增友链「Clover Yan 的小屋」 |
