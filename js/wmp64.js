@@ -236,6 +236,38 @@
     }));
   }
 
+  var gestureArmed = false;
+  function armGestureResume(isRandom) {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    noteEl.textContent = isRandom ? '轻点页面任意处开始随机播放' : '轻点页面任意处自动续播';
+    function onUnlock(e) {
+      var t = e && e.target;
+      if (t && t.closest && t.closest('#wmpPlay, #wmpStop, #wmpMute')) {
+        cleanup();
+        return;
+      }
+      cleanup();
+      if (audio.paused && audio.src) {
+        audio.volume = 0;
+        audio.play().then(function () {
+          fadeInAudio(DEFAULT_VOL, 1000);
+          box.classList.add('playing');
+          playBtn.textContent = '❚❚';
+          noteEl.textContent = '正在播放 · 切页自动续播';
+          saveState();
+        }).catch(function () {});
+      }
+    }
+    function cleanup() {
+      gestureArmed = false;
+      document.removeEventListener('pointerdown', onUnlock, true);
+      document.removeEventListener('keydown', onUnlock, true);
+    }
+    document.addEventListener('pointerdown', onUnlock, true);
+    document.addEventListener('keydown', onUnlock, true);
+  }
+
   function loadTrack(idx, autoPlay, resumeSec) {
     state.idx = (idx + PLAYLIST.length) % PLAYLIST.length;
     var item = PLAYLIST[state.idx];
@@ -282,7 +314,7 @@
           playBtn.textContent = '❚❚';
           noteEl.textContent = '正在播放 · 切页自动续播';
         }).catch(function () {
-          noteEl.textContent = '浏览器拦截了自动续播，点 ▶ 继续';
+          armGestureResume(false);
         });
       } else {
         noteEl.textContent = '就绪 · 点击 ▶ 播放';
@@ -381,7 +413,7 @@
         noteEl.textContent = '正在随机播放 · 切页自动续播';
         saveState();
       }).catch(function () {
-        noteEl.textContent = '就绪 · 点击 ▶ 播放随机曲目';
+        armGestureResume(true);
       });
     }
   }
@@ -414,9 +446,15 @@
   if (hasSaved) {
     loadTrack(state.idx, !!state.playing, state.time || 0);
   } else {
-    loadTrack(state.idx, false, 0);
-    if (window.__W98_STARTUP_PLAYING__) {
-      noteEl.textContent = '等待 Win98 开机音乐播完...';
+    var alreadyBooted = false;
+    try { alreadyBooted = sessionStorage.getItem('w98-booted') === '1'; } catch (_) {}
+    if (alreadyBooted && !window.__W98_STARTUP_PLAYING__) {
+      loadTrack(state.idx, true, 0);
+    } else {
+      loadTrack(state.idx, false, 0);
+      if (window.__W98_STARTUP_PLAYING__) {
+        noteEl.textContent = '等待 Win98 开机音乐播完...';
+      }
     }
   }
 })();
