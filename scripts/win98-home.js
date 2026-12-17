@@ -717,7 +717,7 @@ ${postArticlesHtml}
             document.body.classList.remove('w98-boot-pending');
             document.body.classList.add('w98-desktop-reveal');
             setTimeout(() => { bootEl.style.display = 'none'; }, 240);
-            setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 1150);
+            setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 2650);
           };
           bootEl.addEventListener('click', finishBoot);
           document.addEventListener('keydown', finishBoot);
