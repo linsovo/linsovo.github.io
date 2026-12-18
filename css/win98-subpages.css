@@ -6,15 +6,17 @@
 :root {
   --w98-font: 'ChillBitmap16', 'SimSun', '宋体', monospace;
   --w98-sans: 'OPPO Sans 4.0', 'OPPO Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --w98-cur-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' viewBox='0 0 18 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-5v4h2v2h-3v-2H8v-4H6v2H4v2H2v-2H0V0z'/%3E%3Cpath fill='%23fff' d='M1 2h1v2h2v2h2v2h2v2h2v2h2v1H8v4h1v2H8v-2H7v-4H5v2H3v1H2v-2H1V2z'/%3E%3C/svg%3E") 0 0, auto;
-  --w98-cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h3v7h2V6h2v1h2V7h2v2h1v6h-1v3h-2v2H6v-2H4v-3H2v-3H0v-3h2V8h2v2h2V0z'/%3E%3Cpath fill='%23fff' d='M7 1h1v9h2V7h1v3h2V8h1v3h2V9h1v6h-1v2h-2v2H7v-2H5v-3H3v-2H2v-1h2v2h2v1h1V1z'/%3E%3C/svg%3E") 6 0, pointer;
+  --w98-cur-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='19'%20viewBox='0%200%2012%2019'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23000'%20d='M0%200h1v1h-1zM0%201h2v1h-2zM0%202h1v1h-1zM2%202h1v1h-1zM0%203h1v1h-1zM3%203h1v1h-1zM0%204h1v1h-1zM4%204h1v1h-1zM0%205h1v1h-1zM5%205h1v1h-1zM0%206h1v1h-1zM6%206h1v1h-1zM0%207h1v1h-1zM7%207h1v1h-1zM0%208h1v1h-1zM8%208h1v1h-1zM0%209h1v1h-1zM9%209h1v1h-1zM0%2010h1v1h-1zM10%2010h1v1h-1zM0%2011h1v1h-1zM7%2011h5v1h-5zM0%2012h1v1h-1zM4%2012h1v1h-1zM7%2012h1v1h-1zM0%2013h1v1h-1zM3%2013h2v1h-2zM7%2013h1v1h-1zM0%2014h1v1h-1zM2%2014h1v1h-1zM5%2014h1v1h-1zM8%2014h1v1h-1zM0%2015h2v1h-2zM5%2015h1v1h-1zM8%2015h1v1h-1zM0%2016h1v1h-1zM6%2016h1v1h-1zM9%2016h1v1h-1zM6%2017h1v1h-1zM9%2017h1v1h-1zM7%2018h2v1h-2z'/%3E%3Cpath%20fill='%23fff'%20d='M1%202h1v1h-1zM1%203h2v1h-2zM1%204h3v1h-3zM1%205h4v1h-4zM1%206h5v1h-5zM1%207h6v1h-6zM1%208h7v1h-7zM1%209h8v1h-8zM1%2010h9v1h-9zM1%2011h6v1h-6zM1%2012h3v1h-3zM5%2012h2v1h-2zM1%2013h2v1h-2zM5%2013h2v1h-2zM1%2014h1v1h-1zM6%2014h2v1h-2zM6%2015h2v1h-2zM7%2016h2v1h-2zM7%2017h2v1h-2z'/%3E%3C/svg%3E") 0 0, auto;
+  --w98-cur-hand: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='17'%20height='22'%20viewBox='0%200%2017%2022'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23000'%20d='M5%200h2v1h-2zM4%201h1v1h-1zM7%201h1v1h-1zM4%202h1v1h-1zM7%202h1v1h-1zM4%203h1v1h-1zM7%203h1v1h-1zM4%204h1v1h-1zM7%204h1v1h-1zM4%205h1v1h-1zM7%205h1v1h-1zM4%206h1v1h-1zM7%206h3v1h-3zM4%207h1v1h-1zM7%207h1v1h-1zM10%207h3v1h-3zM4%208h1v1h-1zM7%208h1v1h-1zM10%208h1v1h-1zM13%208h2v1h-2zM1%209h2v1h-2zM4%209h1v1h-1zM7%209h1v1h-1zM10%209h1v1h-1zM13%209h1v1h-1zM15%209h1v1h-1zM0%2010h1v1h-1zM3%2010h2v1h-2zM16%2010h1v1h-1zM0%2011h1v1h-1zM4%2011h1v1h-1zM16%2011h1v1h-1zM1%2012h1v1h-1zM16%2012h1v1h-1zM1%2013h1v1h-1zM16%2013h1v1h-1zM2%2014h1v1h-1zM16%2014h1v1h-1zM2%2015h1v1h-1zM16%2015h1v1h-1zM3%2016h1v1h-1zM15%2016h1v1h-1zM3%2017h1v1h-1zM15%2017h1v1h-1zM4%2018h1v1h-1zM14%2018h1v1h-1zM4%2019h1v1h-1zM14%2019h1v1h-1zM5%2020h1v1h-1zM13%2020h1v1h-1zM5%2021h9v1h-9z'/%3E%3Cpath%20fill='%23fff'%20d='M5%201h2v1h-2zM5%202h2v1h-2zM5%203h2v1h-2zM5%204h2v1h-2zM5%205h2v1h-2zM5%206h2v1h-2zM5%207h2v1h-2zM8%207h2v1h-2zM5%208h2v1h-2zM8%208h2v1h-2zM11%208h2v1h-2zM5%209h2v1h-2zM8%209h2v1h-2zM11%209h2v1h-2zM14%209h1v1h-1zM1%2010h2v1h-2zM5%2010h11v1h-11zM1%2011h3v1h-3zM5%2011h11v1h-11zM2%2012h14v1h-14zM2%2013h14v1h-14zM3%2014h13v1h-13zM3%2015h13v1h-13zM4%2016h11v1h-11zM4%2017h11v1h-11zM5%2018h9v1h-9zM5%2019h9v1h-9zM6%2020h7v1h-7z'/%3E%3C/svg%3E") 5 0, pointer;
+  --cur-arrow: var(--w98-cur-arrow);
+  --cur-hand: var(--w98-cur-hand);
 }
 
 html, body {
   cursor: var(--w98-cur-arrow);
   font-family: var(--w98-sans) !important;
 }
-a, button, .menus_item, #rightside button, .search-dialog .search-close-button {
+a, button, .menus_item, #rightside button, #rightside a, .search-dialog .search-close-button, .site-page, .toc-link, .copy-button, .expand, label {
   cursor: var(--w98-cur-hand) !important;
 }
 
@@ -283,13 +285,24 @@ blockquote,
   padding: 4px 2px; font-size: 11px; font-weight: 600;
   background: #3a3a3a; color: #eaeaea !important; border: 1px solid #555555;
   box-shadow: inset 1px 1px 0 rgba(255,255,255,.16), inset -1px -1px 0 rgba(0,0,0,.75);
+  transition: transform 0.12s steps(2, end), background-color 0.08s, color 0.08s, border-color 0.08s;
 }
 [data-theme="light"] .qq05-foot a {
   background: #ece9d8; color: #000000 !important; border-color: #808080;
   box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
 }
-.qq05-foot a img { width: 12px; height: 12px; image-rendering: pixelated; flex: none; }
-.qq05-foot a:hover { background: #000080 !important; color: #ffffff !important; border-color: #6699ff !important; }
+.qq05-foot a img { width: 12px; height: 12px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
+.qq05-foot a:hover {
+  background: #000080 !important; color: #ffffff !important; border-color: #6699ff !important;
+  outline: 1px dotted #ffff00; outline-offset: -3px;
+  transform: translateY(-1px);
+  box-shadow: inset 1px 1px 0 #6699ff, inset -1px -1px 0 #000040, 2px 2px 0 rgba(0,0,0,.35);
+}
+.qq05-foot a:hover img { transform: translateY(-1px); }
+.qq05-foot a:active {
+  transform: translateY(0);
+  box-shadow: inset 1px 1px 0 #0a0a0a, inset -1px -1px 0 #ffffff;
+}
 
 /* Post Links, TOC, Archives, Tags -> Win98 Blue Selection */
 #article-container a:hover,

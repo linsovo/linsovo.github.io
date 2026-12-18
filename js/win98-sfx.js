@@ -9,7 +9,9 @@
   var BASE = '/audio/win98/';
   var FILES = {
     startup:  BASE + 'startup.mp3',
+    hdd:      BASE + 'hdd_boot.mp3',
     chime:    BASE + 'ir_begin.mp3',
+    chimeEnd: BASE + 'ir_end.mp3',
     ding:     BASE + 'ding.mp3',
     error:    BASE + 'error.mp3',
     minimize: BASE + 'minimize.mp3',
@@ -28,7 +30,29 @@
     cache[key] = a;
     return a;
   }
-  ['chime', 'ding', 'minimize', 'restore', 'tada', 'error', 'shutdown', 'click'].forEach(preload);
+  ['chime', 'chimeEnd', 'ding', 'minimize', 'restore', 'tada', 'error', 'shutdown', 'hdd', 'click'].forEach(preload);
+
+  var hddAudio = null;
+  function stopHddBoot() {
+    if (!hddAudio) return;
+    try {
+      hddAudio.pause();
+      hddAudio.currentTime = 0;
+    } catch (_) {}
+    hddAudio = null;
+  }
+  function startHddBoot() {
+    stopHddBoot();
+    try {
+      var a = new Audio(FILES.hdd);
+      a.volume = 0.55;
+      hddAudio = a;
+      a.addEventListener('ended', function () {
+        if (hddAudio === a) hddAudio = null;
+      });
+      a.play().catch(function () {});
+    } catch (_) {}
+  }
 
   function play(key, vol) {
     if (!FILES[key]) return;
@@ -95,11 +119,10 @@
     play('click', 0.90);
   }
 
-  // Classic PC Speaker BIOS POST Beep ("滴!") at 0.2s after page open
+  // Classic PC Speaker BIOS POST Beep ("滴!") at 0.2s after page open or on BIOS screen
   var beepPlayed = false;
-  function emitPostBeepOsc() {
-    if (beepPlayed || !ac || ac.state !== 'running') return;
-    beepPlayed = true;
+  function firePostBeepTone() {
+    if (!ac || ac.state !== 'running') return;
     try {
       var now = ac.currentTime;
       var osc = ac.createOscillator();
@@ -113,6 +136,30 @@
       g.connect(ac.destination);
       osc.start(now);
       osc.stop(now + 0.14);
+    } catch (_) {}
+  }
+
+  function emitPostBeepOsc() {
+    if (beepPlayed || !ac || ac.state !== 'running') return;
+    beepPlayed = true;
+    firePostBeepTone();
+  }
+
+  function triggerBiosBeep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === 'running') {
+        firePostBeepTone();
+      } else if (ac.state === 'suspended') {
+        var rp = ac.resume();
+        if (rp && rp.then) {
+          rp.then(function () {
+            if (ac && ac.state === 'running') firePostBeepTone();
+          }).catch(function () {});
+        }
+      }
     } catch (_) {}
   }
 
@@ -232,7 +279,7 @@
     if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
     if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
-    if (id === 'modeToggleBtn' || id === 'menuLightSwitch' || id === 'darkmode') { play('restore', 0.58); return; }
+    if (id === 'modeToggleBtn' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {
       play('minimize', 0.56);
       return;
@@ -251,7 +298,11 @@
   window.Win98SFX = {
     play: play,
     click: playSoftTick,
+    beep: triggerBiosBeep,
+    hddStart: startHddBoot,
+    hddStop: stopHddBoot,
     chime: function () { play('chime', 0.62); },
+    chimeEnd: function () { play('chimeEnd', 0.62); },
     popup: function () { play('chime', 0.62); },
     ding: function () { play('ding', 0.85); },
     error: function () { play('error', 0.95); },

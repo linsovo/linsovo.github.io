@@ -16,8 +16,8 @@
   --text-3: #647378;
   --font: 'OPPO Sans 4.0', 'OPPO Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-win98: 'ChillBitmap16', 'SimSun', '宋体', monospace;
-  --cur-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' viewBox='0 0 18 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-5v4h2v2h-3v-2H8v-4H6v2H4v2H2v-2H0V0z'/%3E%3Cpath fill='%23fff' d='M1 2h1v2h2v2h2v2h2v2h2v2h2v1H8v4h1v2H8v-2H7v-4H5v2H3v1H2v-2H1V2z'/%3E%3C/svg%3E") 0 0, auto;
-  --cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h3v7h2V6h2v1h2V7h2v2h1v6h-1v3h-2v2H6v-2H4v-3H2v-3H0v-3h2V8h2v2h2V0z'/%3E%3Cpath fill='%23fff' d='M7 1h1v9h2V7h1v3h2V8h1v3h2V9h1v6h-1v2h-2v2H7v-2H5v-3H3v-2H2v-1h2v2h2v1h1V1z'/%3E%3C/svg%3E") 6 0, pointer;
+  --cur-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='19'%20viewBox='0%200%2012%2019'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23000'%20d='M0%200h1v1h-1zM0%201h2v1h-2zM0%202h1v1h-1zM2%202h1v1h-1zM0%203h1v1h-1zM3%203h1v1h-1zM0%204h1v1h-1zM4%204h1v1h-1zM0%205h1v1h-1zM5%205h1v1h-1zM0%206h1v1h-1zM6%206h1v1h-1zM0%207h1v1h-1zM7%207h1v1h-1zM0%208h1v1h-1zM8%208h1v1h-1zM0%209h1v1h-1zM9%209h1v1h-1zM0%2010h1v1h-1zM10%2010h1v1h-1zM0%2011h1v1h-1zM7%2011h5v1h-5zM0%2012h1v1h-1zM4%2012h1v1h-1zM7%2012h1v1h-1zM0%2013h1v1h-1zM3%2013h2v1h-2zM7%2013h1v1h-1zM0%2014h1v1h-1zM2%2014h1v1h-1zM5%2014h1v1h-1zM8%2014h1v1h-1zM0%2015h2v1h-2zM5%2015h1v1h-1zM8%2015h1v1h-1zM0%2016h1v1h-1zM6%2016h1v1h-1zM9%2016h1v1h-1zM6%2017h1v1h-1zM9%2017h1v1h-1zM7%2018h2v1h-2z'/%3E%3Cpath%20fill='%23fff'%20d='M1%202h1v1h-1zM1%203h2v1h-2zM1%204h3v1h-3zM1%205h4v1h-4zM1%206h5v1h-5zM1%207h6v1h-6zM1%208h7v1h-7zM1%209h8v1h-8zM1%2010h9v1h-9zM1%2011h6v1h-6zM1%2012h3v1h-3zM5%2012h2v1h-2zM1%2013h2v1h-2zM5%2013h2v1h-2zM1%2014h1v1h-1zM6%2014h2v1h-2zM6%2015h2v1h-2zM7%2016h2v1h-2zM7%2017h2v1h-2z'/%3E%3C/svg%3E") 0 0, auto;
+  --cur-hand: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='17'%20height='22'%20viewBox='0%200%2017%2022'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23000'%20d='M5%200h2v1h-2zM4%201h1v1h-1zM7%201h1v1h-1zM4%202h1v1h-1zM7%202h1v1h-1zM4%203h1v1h-1zM7%203h1v1h-1zM4%204h1v1h-1zM7%204h1v1h-1zM4%205h1v1h-1zM7%205h1v1h-1zM4%206h1v1h-1zM7%206h3v1h-3zM4%207h1v1h-1zM7%207h1v1h-1zM10%207h3v1h-3zM4%208h1v1h-1zM7%208h1v1h-1zM10%208h1v1h-1zM13%208h2v1h-2zM1%209h2v1h-2zM4%209h1v1h-1zM7%209h1v1h-1zM10%209h1v1h-1zM13%209h1v1h-1zM15%209h1v1h-1zM0%2010h1v1h-1zM3%2010h2v1h-2zM16%2010h1v1h-1zM0%2011h1v1h-1zM4%2011h1v1h-1zM16%2011h1v1h-1zM1%2012h1v1h-1zM16%2012h1v1h-1zM1%2013h1v1h-1zM16%2013h1v1h-1zM2%2014h1v1h-1zM16%2014h1v1h-1zM2%2015h1v1h-1zM16%2015h1v1h-1zM3%2016h1v1h-1zM15%2016h1v1h-1zM3%2017h1v1h-1zM15%2017h1v1h-1zM4%2018h1v1h-1zM14%2018h1v1h-1zM4%2019h1v1h-1zM14%2019h1v1h-1zM5%2020h1v1h-1zM13%2020h1v1h-1zM5%2021h9v1h-9z'/%3E%3Cpath%20fill='%23fff'%20d='M5%201h2v1h-2zM5%202h2v1h-2zM5%203h2v1h-2zM5%204h2v1h-2zM5%205h2v1h-2zM5%206h2v1h-2zM5%207h2v1h-2zM8%207h2v1h-2zM5%208h2v1h-2zM8%208h2v1h-2zM11%208h2v1h-2zM5%209h2v1h-2zM8%209h2v1h-2zM11%209h2v1h-2zM14%209h1v1h-1zM1%2010h2v1h-2zM5%2010h11v1h-11zM1%2011h3v1h-3zM5%2011h11v1h-11zM2%2012h14v1h-14zM2%2013h14v1h-14zM3%2014h13v1h-13zM3%2015h13v1h-13zM4%2016h11v1h-11zM4%2017h11v1h-11zM5%2018h9v1h-9zM5%2019h9v1h-9zM6%2020h7v1h-7z'/%3E%3C/svg%3E") 5 0, pointer;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -129,6 +129,11 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
+  font-family: var(--font-win98);
+  font-size: 12px;
+  line-height: 1.2;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
   color: var(--text);
   background: var(--panel);
   border: 1px solid transparent;
@@ -296,10 +301,21 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   background: var(--panel);
   border: 1px solid var(--line-hi);
   box-shadow: inset 1px 1px 0 rgba(255,255,255,.16), inset -1px -1px 0 rgba(0,0,0,.75);
+  transition: transform 0.12s steps(2, end), background-color 0.08s, color 0.08s, border-color 0.08s;
 }
-.qq08-foot a img { width: 13px; height: 13px; image-rendering: pixelated; flex: none; }
-.qq08-foot a:hover { background: #000080; border-color: #6699ff; color: #ffffff; }
-.qq08-foot a:active { box-shadow: inset -1px -1px 0 rgba(255,255,255,.16), inset 1px 1px 0 rgba(0,0,0,.75); }
+.qq08-foot a img { width: 13px; height: 13px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
+.qq08-foot a:hover {
+  background: #000080; border-color: #6699ff; color: #ffffff;
+  outline: 1px dotted #ffff00; outline-offset: -3px;
+  transform: translateY(-1px);
+  box-shadow: inset 1px 1px 0 #6699ff, inset -1px -1px 0 #000040, 2px 2px 0 rgba(0,0,0,.35);
+}
+.qq08-foot a:hover img { transform: translateY(-1px); }
+.qq08-foot a:active {
+  transform: translateY(0);
+  box-shadow: inset -1px -1px 0 rgba(255,255,255,.16), inset 1px 1px 0 rgba(0,0,0,.75);
+}
+.qq08-foot a:active img { transform: translateY(0); }
 
 /* Main Two-Column MDI Workspace with 4 Classic Win98 Sub-Windows */
 .y2k-body {
@@ -914,7 +930,7 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   background: #000080;
   border: 2px outset #6699ff;
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
-  cursor: pointer;
+  cursor: var(--cur-hand);
 }
 .w98-boot-skip:hover { background: #1084d0; outline: 1px dotted #ffff00; outline-offset: -3px; }
 
@@ -967,7 +983,7 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
   );
   color: #ffffff;
   font-family: var(--font-win98); font-size: 15px; line-height: 1.85;
-  -webkit-font-smoothing: none; cursor: pointer;
+  -webkit-font-smoothing: none; cursor: var(--cur-hand);
 }
 .w98-bsod.open { display: flex; }
 .w98-bsod-inner {
@@ -1044,6 +1060,16 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
 .y2k-frame.minimized {
   display: none;
 }
+/* Authentic Win98 Stepped Black Caption-Bar Zoom Animation (Minimize / Maximize) */
+.w98-anim-bar {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: #000000;
+  border: 1px solid #808080;
+  box-shadow: none;
+  display: none;
+}
 .w98-taskbar {
   position: fixed; left: 0; right: 0; bottom: 0; height: 32px; z-index: 9500;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -1069,7 +1095,7 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
 }
 .w98-start-btn img,
-.w98-task-item img { width: 15px; height: 15px; image-rendering: pixelated; flex: none; }
+.w98-task-item img { width: 16px; height: 16px; image-rendering: pixelated; flex: none; }
 .w98-start-btn:hover,
 .w98-task-item:hover { background: #000080; color: #ffffff; }
 .w98-start-btn.active,
@@ -1101,7 +1127,9 @@ body.w98-minimized .w98-desktop-icons { display: flex; }
   font-family: var(--font-win98); font-size: 11.5px; line-height: 1.3;
   -webkit-font-smoothing: none;
   cursor: var(--cur-hand);
+  visibility: hidden;
 }
+.w98-dicon.shown { visibility: visible; }
 .w98-dicon img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
 .w98-dicon span {
   padding: 1px 4px; word-break: break-word;
@@ -1126,7 +1154,23 @@ body.w98-minimized .w98-desktop-icons { display: flex; }
 [data-mode="light"] .w98-startmenu {
   background: #c0c0c0; color: #000000; border-color: #ffffff;
 }
-.w98-startmenu.open { display: flex; }
+@keyframes w98StartSlideUp {
+  0%   { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes w98StartSlideDown {
+  0%   { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(100% 0 0 0); }
+}
+.w98-startmenu.open {
+  display: flex;
+  animation: w98StartSlideUp 0.18s steps(8, end) both;
+}
+.w98-startmenu.closing {
+  display: flex;
+  pointer-events: none;
+  animation: w98StartSlideDown 0.16s steps(8, end) both;
+}
 .w98-sm-side {
   width: 26px; flex: none;
   background: linear-gradient(0deg, #000080 0%, #1084d0 100%);
@@ -1189,7 +1233,102 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
   -webkit-font-smoothing: none; opacity: 0; pointer-events: none; transition: opacity 0.16s ease;
   max-width: min(92vw, 460px); text-align: center;
 }
+/* Authentic 1998 Award Modular BIOS v4.51PG Pixel-Art POST Screen */
+.w98-bios {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: #000000;
+  color: #b8b8b8;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--font-win98);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  user-select: none;
+  cursor: var(--cur-arrow);
+}
+.w98-bios.show { display: flex; }
+.w98-bios-screen {
+  width: min(760px, 100%);
+  min-height: min(500px, calc(100vh - 40px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.w98-bios-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.w98-bios-award {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.w98-bios-award-ico {
+  width: 60px;
+  height: 33px;
+  flex: none;
+  display: block;
+  image-rendering: pixelated;
+  margin-top: 2px;
+}
+.w98-bios-hi { color: #ffffff; }
+.w98-bios-epa {
+  flex: none;
+  width: 136px;
+  height: 84px;
+  display: block;
+  image-rendering: pixelated;
+}
+.w98-bios-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.w98-bios-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  opacity: 0;
+}
+.w98-bios-line.vis { opacity: 1; }
+.w98-bios-gap { height: 10px; }
+.w98-bios-foot {
+  border-top: 1px solid #333333;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #a8a8a8;
+}
+.w98-bios-cur {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #cccccc;
+  vertical-align: -2px;
+  animation: biosBlink 0.55s steps(1, end) infinite;
+}
+@keyframes biosBlink { 50% { opacity: 0; } }
+@media (max-width: 640px) {
+  .w98-bios { padding: 14px; font-size: 12px; }
+  .w98-bios-epa { width: 108px; height: 56px; }
+  .w98-bios-foot { font-size: 11px; }
+}
+
 .w98-toast.show { opacity: 1; }
+.w98-toast-inner { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.w98-toast-ico { width: 16px; height: 16px; object-fit: contain; flex: none; display: block; }
+.w98-toast-svg { width: 10px; height: 10px; fill: currentColor; flex: none; display: block; }
 
 /* Authentic Win98 Desktop Context Menu (Only on Teal Desktop Background) */
 .w98-ctxmenu {
@@ -1221,7 +1360,7 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
   align-items: center; justify-content: center; flex-direction: column; gap: 18px;
   padding: 24px; background: #000000; color: #ff8c00;
   font-family: var(--font-win98); text-align: center; -webkit-font-smoothing: none;
-  cursor: pointer;
+  cursor: var(--cur-hand);
 }
 .w98-shutdown.open { display: flex; }
 .w98-shutdown-main { font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: 0.08em; }
@@ -1380,7 +1519,12 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
 [data-skin="colorful"][data-mode="dark"] .qq08-drawer { background: #242424; border-color: #666666; color: #dcdcdc; }
 [data-skin="colorful"][data-mode="dark"] .qq08-foot { background: #2c2c2c; border-top-color: #3d3d3d; }
 [data-skin="colorful"][data-mode="dark"] .qq08-foot a { background: #3a3a3a; border-color: #555555; color: #eaeaea; }
-[data-skin="colorful"][data-mode="dark"] .qq08-foot a:hover { background: #000080; color: #ffffff; border-color: #6699ff; }
+[data-skin="colorful"][data-mode="dark"] .qq08-foot a:hover {
+  background: #000080; color: #ffffff; border-color: #6699ff;
+  outline: 1px dotted #ffff00; outline-offset: -3px;
+  transform: translateY(-1px);
+  box-shadow: inset 1px 1px 0 #6699ff, inset -1px -1px 0 #000040, 2px 2px 0 rgba(0,0,0,.45);
+}
 [data-skin="colorful"][data-mode="dark"] .y2k-friend { background: #242424; border-color: #555555; }
 [data-skin="colorful"][data-mode="dark"] .y2k-friend-ico { background: #181818; border-color: #4a4a4a; }
 [data-skin="colorful"][data-mode="dark"] .y2k-friend:hover { background: #000080; border-color: #6699ff; color: #ffffff; }
@@ -1417,6 +1561,16 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
 [data-skin="colorful"][data-mode="light"] .qq08-drawer b { color: #000080; }
 [data-skin="colorful"][data-mode="light"] .qq08-foot { background: #e2dfd0; border-top-color: #aca899; }
 [data-skin="colorful"][data-mode="light"] .qq08-foot a { color: #000000; background: #ece9d8; border: 1px solid #808080; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080; font-weight: 600; }
+[data-skin="colorful"][data-mode="light"] .qq08-foot a:hover {
+  background: #000080; color: #ffffff; border-color: #000040;
+  outline: 1px dotted #ffff00; outline-offset: -3px;
+  transform: translateY(-1px);
+  box-shadow: inset 1px 1px 0 #6699ff, inset -1px -1px 0 #000040, 2px 2px 0 rgba(0,0,0,.35);
+}
+[data-skin="colorful"][data-mode="light"] .qq08-foot a:active {
+  transform: translateY(0);
+  box-shadow: inset 1px 1px 0 #0a0a0a, inset -1px -1px 0 #ffffff;
+}
 [data-skin="colorful"][data-mode="light"] .y2k-statusbar { background: #c0c0c0; border-top-color: #ffffff; }
 [data-skin="colorful"][data-mode="light"] .y2k-sb-cell { background: #c0c0c0; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; color: #000; }
 [data-skin="colorful"][data-mode="light"] .sk-bar-10 { background: #fff; border-color: #dfdfdf; }

@@ -88,18 +88,18 @@
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  var ICON_PREV = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="2" height="6"/><polygon points="9,2 4,5 9,8"/></svg>';
-  var ICON_PLAY = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,1 9,5 2,9"/></svg>';
-  var ICON_PAUSE = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="2" height="8"/><rect x="6" y="1" width="2" height="8"/></svg>';
-  var ICON_STOP = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="6" height="6"/></svg>';
-  var ICON_NEXT = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,2 6,5 1,8"/><rect x="7" y="2" width="2" height="6"/></svg>';
+  var ICON_PREV = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="2" height="6"/><polygon points="9,2 4,5 9,8"/></svg>';
+  var ICON_PLAY = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,2 8,5 2,8"/></svg>';
+  var ICON_PAUSE = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="2" height="6"/><rect x="6" y="2" width="2" height="6"/></svg>';
+  var ICON_STOP = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="6" height="6"/></svg>';
+  var ICON_NEXT = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,2 6,5 1,8"/><rect x="7" y="2" width="2" height="6"/></svg>';
 
   var box = document.createElement('aside');
   box.className = 'wmp-box';
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.0.1" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -111,7 +111,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.0.1" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -176,7 +176,7 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.0.1" alt="CD">';
       return;
     }
     var img = new Image();
@@ -184,11 +184,12 @@
     img.onload = function () {
       try {
         var cv = document.createElement('canvas');
-        cv.width = 20;
-        cv.height = 20;
+        cv.width = 48;
+        cv.height = 48;
         var cx = cv.getContext('2d');
-        cx.imageSmoothingEnabled = false;
-        cx.drawImage(img, 0, 0, 20, 20);
+        cx.imageSmoothingEnabled = true;
+        if (cx.imageSmoothingQuality) cx.imageSmoothingQuality = 'high';
+        cx.drawImage(img, 0, 0, 48, 48);
         coverEl.innerHTML = '';
         coverEl.appendChild(cv);
       } catch (_) {
