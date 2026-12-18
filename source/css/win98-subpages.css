@@ -41,10 +41,33 @@ a, button, .menus_item, #rightside button, .search-dialog .search-close-button {
 #rightside > div > a,
 .tag-cloud-list a,
 .article-sort-item-img,
+.post-copyright,
+.post-meta__tags,
+#pagination.pagination-post,
+#pagination.pagination-post .pagination-related,
+.table-wrap,
+.table-wrap table,
+.table-wrap th,
+.table-wrap td,
+.post-reward .reward-button,
+.relatedPosts-list > div,
 figure.highlight,
 blockquote,
 .note {
   border-radius: 0 !important;
+}
+
+/* Post Headings: Flush Left Alignment (Zero Hidden Anchor Offset) */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  padding-left: 0 !important;
+}
+#article-container .headerlink {
+  display: none !important;
 }
 
 /* Top Navigation Bar: Classic Win98 Titlebar Gradient */
@@ -175,6 +198,15 @@ blockquote,
   -webkit-font-smoothing: none;
 }
 #aside-content .card-widget .item-headline i { color: #fde047 !important; }
+#aside-content #card-toc .toc-percentage {
+  float: right;
+  margin-top: 0 !important;
+  color: #fde047 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: inherit !important;
+}
 #aside-content .card-widget:not(.card-info) > :not(.item-headline) {
   padding-left: 12px !important;
   padding-right: 12px !important;
@@ -282,11 +314,59 @@ blockquote,
   outline: 1px dotted #ffff00 !important;
 }
 
-/* Butterfly Local Search Dialog -> Authentic Win98 Find Dialog */
+/* Post Bottom Native Cards -> Authentic Win98 3D Sharp Borders */
+#post .post-copyright {
+  border: 2px inset #808080 !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] #post .post-copyright {
+  background: #1c1c1c !important;
+  border-color: #555555 !important;
+}
+[data-theme="light"] #post .post-copyright {
+  background: #f5f4ea !important;
+  border-color: #808080 !important;
+}
+#post .tag_share .post-meta__tags {
+  border: 2px outset #808080 !important;
+  font-family: var(--w98-font) !important;
+  font-size: 12px !important;
+  padding: 2px 10px !important;
+  -webkit-font-smoothing: none;
+}
+[data-theme="dark"] #post .tag_share .post-meta__tags {
+  background: #333333 !important;
+  color: #eaeaea !important;
+  border-color: #666666 !important;
+}
+[data-theme="light"] #post .tag_share .post-meta__tags {
+  background: #d4d0c8 !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+#post .tag_share .post-meta__tags:hover {
+  background: #000080 !important;
+  color: #ffffff !important;
+  border-color: #6699ff !important;
+}
+#pagination.pagination-post {
+  border: 2px outset #666666 !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+[data-theme="light"] #pagination.pagination-post {
+  border-color: #ffffff !important;
+}
+#pagination.pagination-post .pagination-related {
+  border-radius: 0 !important;
+}
+
+/* Butterfly Local Search Dialog -> Authentic Win98 Find Dialog (Hard Cut) */
 .search-dialog {
   padding: 0 !important;
   border: 2px outset #ffffff !important;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55) !important;
+  animation: none !important;
+  transition: none !important;
 }
 [data-theme="dark"] .search-dialog {
   background: #2b2b2b !important;
@@ -335,26 +415,46 @@ blockquote,
   color: #ffffff !important;
 }
 
-/* Footer -> Win98 Status Bar */
+/* Footer -> Win98 Status Bar (High-Contrast Text for Butterfly 5.7.2 .footer-other) */
 #footer {
   background: #2b2b2b !important;
   border-top: 2px outset #666666 !important;
   font-family: var(--w98-font) !important;
   font-size: 12px !important;
+  color: #dcdcdc !important;
   -webkit-font-smoothing: none;
+}
+#footer .footer-other,
+#footer .footer-copyright,
+#footer .framework-info,
+#footer #footer-wrap {
+  color: #dcdcdc !important;
+}
+#footer a {
+  color: #80c4ff !important;
 }
 [data-theme="light"] #footer {
   background: #c0c0c0 !important;
   border-top: 2px outset #ffffff !important;
-}
-[data-theme="light"] #footer #footer-wrap,
-[data-theme="light"] #footer #footer-wrap a {
   color: #111111 !important;
 }
+[data-theme="light"] #footer .footer-other,
+[data-theme="light"] #footer .footer-copyright,
+[data-theme="light"] #footer .framework-info,
+[data-theme="light"] #footer #footer-wrap {
+  color: #111111 !important;
+}
+[data-theme="light"] #footer a {
+  color: #000080 !important;
+  font-weight: 700;
+}
 
-/* Rightside Floating Buttons -> Win98 3D Raised Square Buttons (Offset above WMP 6.4) */
+/* Rightside Floating Buttons -> Win98 3D Raised Square Buttons (Dynamic Offset above WMP 6.4) */
 #rightside {
-  bottom: 168px !important;
+  bottom: 52px !important;
+}
+body.wmp-floating-open #rightside {
+  bottom: 188px !important;
 }
 #rightside > div > button,
 #rightside > div > a {

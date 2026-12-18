@@ -42,12 +42,28 @@
       '</div>';
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderQQ2005Aside);
-  } else {
+  function guardBusuanziSpinners() {
+    setTimeout(function () {
+      ['busuanzi_value_page_pv', 'busuanzi_value_site_pv', 'busuanzi_value_site_uv'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.querySelector('.fa-spinner')) {
+          el.textContent = '--';
+        }
+      });
+    }, 4000);
+  }
+
+  function initSubpageEnhancements() {
     renderQQ2005Aside();
+    guardBusuanziSpinners();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSubpageEnhancements);
+  } else {
+    initSubpageEnhancements();
   }
   if (window.btf && btf.addGlobalFn) {
-    btf.addGlobalFn('pjaxComplete', renderQQ2005Aside, 'qq05Aside');
+    btf.addGlobalFn('pjaxComplete', initSubpageEnhancements, 'qq05Aside');
   }
 })();
