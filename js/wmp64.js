@@ -32,7 +32,7 @@
     if (isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) DEFAULT_VOL = savedVol;
   } catch (_) {}
   var hasSaved = false;
-  var state = { idx: Math.floor(Math.random() * PLAYLIST.length), time: 0, playing: false, muted: false, collapsed: false, volume: DEFAULT_VOL };
+  var state = { idx: Math.floor(Math.random() * PLAYLIST.length), time: 0, playing: false, muted: false, collapsed: null, volume: DEFAULT_VOL };
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     if (saved && typeof saved.idx === 'number') {
@@ -75,7 +75,7 @@
         playing: !audio.paused && !audio.ended,
         muted: audio.muted,
         volume: DEFAULT_VOL,
-        collapsed: box.classList.contains('collapsed')
+        collapsed: box.classList.contains('wmp-docked') ? state.collapsed : box.classList.contains('collapsed')
       }));
       localStorage.setItem(VOL_KEY, String(DEFAULT_VOL));
     } catch (_) {}
@@ -145,6 +145,16 @@
     playBtn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
   }
 
+  function syncFloatingBodyClass() {
+    if (box.classList.contains('wmp-docked')) {
+      document.body.classList.remove('wmp-floating-open', 'wmp-floating-collapsed');
+      return;
+    }
+    var isCollapsed = box.classList.contains('collapsed');
+    document.body.classList.toggle('wmp-floating-collapsed', isCollapsed);
+    document.body.classList.toggle('wmp-floating-open', !isCollapsed);
+  }
+
   function mount() {
     var dock = document.getElementById('wmpHomeDock');
     if (dock) {
@@ -154,12 +164,12 @@
       if (!dock.contains(box)) dock.appendChild(box);
     } else {
       box.classList.remove('wmp-docked');
-      if (state.collapsed) {
-        box.classList.add('collapsed');
-        minBtn.textContent = '+';
-      }
+      var shouldCollapse = state.collapsed !== false;
+      box.classList.toggle('collapsed', shouldCollapse);
+      minBtn.textContent = shouldCollapse ? '+' : '_';
       if (!document.body.contains(box)) document.body.appendChild(box);
     }
+    syncFloatingBodyClass();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
@@ -406,6 +416,8 @@
   minBtn.addEventListener('click', function () {
     var c = box.classList.toggle('collapsed');
     minBtn.textContent = c ? '+' : '_';
+    if (!box.classList.contains('wmp-docked')) state.collapsed = c;
+    syncFloatingBodyClass();
     if (window.Win98SFX) {
       if (c) window.Win98SFX.minimize();
       else window.Win98SFX.restore();

@@ -182,13 +182,13 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   letter-spacing: 0.05em;
   -webkit-font-smoothing: none;
   font-smooth: never;
-  color: #58b4ff;
+  color: #80d4ff;
   min-height: 30px;
 }
 .y2k-caret {
   display: inline-block;
   width: 11px; height: 19px;
-  background: #58b4ff;
+  background: #80d4ff;
   vertical-align: -3px;
   margin-left: 5px;
   animation: y2kBlink 0.75s steps(1) infinite;
@@ -521,9 +521,9 @@ button { font-family: var(--font); color: inherit; background: none; border: non
 .y2k-counter { padding: 1px 6px; background: #000; border: 1px solid var(--accent); color: var(--accent-hi); font-weight: 700; letter-spacing: 0.12em; }
 .y2k-dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
 
-/* Retro Preview Modal */
-.modal-bg { position: fixed; inset: 0; z-index: 9700; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.16s; }
-.modal-bg.open { opacity: 1; pointer-events: auto; }
+/* Retro Preview Modal (Hard Win98 Cut, No Translucent Fade) */
+.modal-bg { position: fixed; inset: 0; z-index: 9700; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg.open { display: flex; }
 .modal-box { width: 100%; max-width: 560px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-hi); background: var(--panel); box-shadow: 6px 6px 0 rgba(121,189,196,.18); }
 .modal-body { padding: 20px 24px; overflow-y: auto; min-height: 0; }
 .modal-meta { font-size: 12px; color: var(--accent); display: flex; gap: 12px; }
@@ -635,6 +635,7 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   opacity: 1; transition: opacity 0.22s ease;
 }
 .w98-boot.show { display: flex; }
+.w98-boot.boot-hiding { opacity: 0; transition: none; pointer-events: auto; }
 .w98-boot.fade-out { opacity: 0; pointer-events: none; }
 .w98-boot-win {
   width: min(94vw, 540px); border: 2px outset var(--line-hi); background: var(--panel);
