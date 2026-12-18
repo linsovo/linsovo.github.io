@@ -43,13 +43,49 @@ hexo.extend.filter.register('after_generate', function () {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LiNSO ARCHIVE 98 — 数码评测/技术分享/碎碎念</title>
   <meta name="description" content="请不要害怕让我们相遇的这个世界">
-  <link rel="icon" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png?v=2.0.1">
   <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
-  <link rel="stylesheet" href="/css/win98-home.css?v=2.5">
-  <link rel="stylesheet" href="/css/wmp64.css?v=2.4">
+  <link rel="stylesheet" href="/css/win98-home.css?v=2.0.1">
+  <link rel="stylesheet" href="/css/wmp64.css?v=2.0.1">
 </head>
 <body>
+  <!-- Authentic 1998 AMIBIOS Pixel-Art POST Screen (Reboot & Wake-from-Shutdown) -->
+  <div class="w98-bios" id="w98Bios" aria-hidden="true">
+    <div class="w98-bios-screen">
+      <div class="w98-bios-top">
+        <div class="w98-bios-award">
+          <img class="w98-bios-award-ico" src="/img/win98/bios-ami.png?v=2.0.1" alt="AMIBIOS" width="60" height="33">
+          <div>
+            <div class="w98-bios-hi">AMIBIOS (C)1998 American Megatrends, Inc.</div>
+            <div>LiNSO-440BX AGPSet BIOS Revision 2.0.1</div>
+          </div>
+        </div>
+        <img class="w98-bios-epa" src="/img/win98/bios-epa.png?v=2.0.1" alt="EPA POLLUTION PREVENTER" width="136" height="84">
+      </div>
+      <div class="w98-bios-body" id="w98BiosBody">
+        <div class="w98-bios-line w98-bios-hi" data-bios-step="0">AMIBIOS Release 12/05/1998 S — Energy Star Ally</div>
+        <div class="w98-bios-gap"></div>
+        <div class="w98-bios-line" data-bios-step="1">Intel Pentium(R) III Processor 800MHz (Coppermine)</div>
+        <div class="w98-bios-line" data-bios-step="2">Checking NVRAM.. <span class="w98-bios-hi" id="biosMemCount">16384K</span></div>
+        <div class="w98-bios-gap"></div>
+        <div class="w98-bios-line" data-bios-step="3">American Megatrends Plug and Play BIOS Extension v1.0A</div>
+        <div class="w98-bios-line" data-bios-step="3">Copyright (C) 1998, American Megatrends, Inc.</div>
+        <div class="w98-bios-gap"></div>
+        <div class="w98-bios-line" data-bios-step="4">  Auto-Detecting Pri Master ... IDE Hard Disk : LiNSO_ARCHIVE.exe [2005MB]</div>
+        <div class="w98-bios-line" data-bios-step="5">  Auto-Detecting Pri Slave  ... ATAPI CD-ROM  : WMP 6.4 Audio (13 Tracks)</div>
+        <div class="w98-bios-line" data-bios-step="6">  Auto-Detecting Sec Master ... PCI Audio/VGA : Voodoo3 3000 / SB Live! 5.1</div>
+        <div class="w98-bios-line" data-bios-step="6">  Auto-Detecting Sec Slave  ... Not Detected</div>
+        <div class="w98-bios-gap"></div>
+        <div class="w98-bios-line w98-bios-hi" data-bios-step="7">Starting Windows 98 ............ <span class="w98-bios-cur"></span></div>
+      </div>
+      <div class="w98-bios-foot">
+        <div>Hit <span class="w98-bios-hi">&lt;DEL&gt;</span> if you want to run SETUP, click or press any key to skip POST</div>
+        <div>61-1205-001169-00101111-071595-440BX-LiNSO201-H</div>
+      </div>
+    </div>
+  </div>
+
   <!-- Fast Win98 Welcome Login Splash (Plays once per browser session, ~1.1s, click/key to skip) -->
   <div class="w98-boot" id="w98Boot" aria-hidden="true">
     <div class="w98-boot-win">
@@ -75,7 +111,7 @@ hexo.extend.filter.register('after_generate', function () {
     <!-- Authentic Win98 Titlebar -->
     <div class="y2k-titlebar" id="mainTitlebar" title="双击打开 winver.exe 彩蛋">
       <div class="y2k-tb-left">
-        <img src="/img/win98/linso-app-icon.png" alt="">
+        <img src="/img/favicon-16.png?v=2.0.1" alt="">
         <span class="y2k-tb-title">LiNSO_ARCHIVE.exe</span>
         <span class="y2k-tb-status">— 泠潇更(mō)新(yú)中…… 梦想是睡到自然醒(。-ω-)zzz</span>
       </div>
@@ -97,14 +133,12 @@ hexo.extend.filter.register('after_generate', function () {
       </div>
     </div>
 
-    <!-- Classic Win98 Menu Bar (In-Page Section Jump + Search + Light Switch) -->
+    <!-- Classic Win98 Menu Bar (In-Page Section Jump + About + Reboot) -->
     <nav class="w98-menubar" aria-label="窗口菜单">
       <a href="#postsBlock">文档(<u>A</u>)</a>
       <a href="#skillsBlock">技能(<u>K</u>)</a>
       <a href="#devicesBlock">设备(<u>D</u>)</a>
       <a href="#friendsBlock">友链(<u>L</u>)</a>
-      <a href="javascript:void(0)" id="menuSearchBtn">搜索(<u>F</u>)</a>
-      <a href="javascript:void(0)" id="menuLightSwitch">开关灯(<u>T</u>)</a>
       <a href="javascript:void(0)" id="menuWinverBtn">关于(<u>H</u>)</a>
       <a href="javascript:void(0)" id="menuRebootBtn">重启(<u>R</u>)</a>
     </nav>
@@ -112,14 +146,14 @@ hexo.extend.filter.register('after_generate', function () {
     <!-- Scheme A: Win98 Icon Toolbar (Site Pages + Categories + Tags + Search) -->
     <div class="w98-toolbar" role="toolbar" aria-label="快捷工具栏">
       <a class="w98-tbtn w98-tbtn-hi" href="/about/">
-        <img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span>
+        <img src="/img/win98/users-2.png?v=2.0.1" alt=""><span>关于我 · 正经简介</span>
       </a>
       <a class="w98-tbtn w98-tbtn-hi" href="/posts/kai-zhang/">
-        <img src="/img/win98/write_wordpad-0.png" alt=""><span>开篇自述 · 碎碎念</span>
+        <img src="/img/win98/write_wordpad-0.png?v=2.0.1" alt=""><span>开篇自述 · 碎碎念</span>
       </a>
       <span class="w98-tsep" aria-hidden="true"></span>
       <a class="w98-tbtn" href="/archives/">
-        <img src="/img/win98/directory_open_file_mydocs-4.png" alt=""><span>全部文章 (${posts.length})</span>
+        <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.0.1" alt=""><span>全部文章 (${posts.length})</span>
       </a>
       <a class="w98-tbtn" href="/categories/">
         <img src="/img/win98/book.png" alt=""><span>分类</span>
@@ -129,7 +163,7 @@ hexo.extend.filter.register('after_generate', function () {
       </a>
       <span class="w98-tsep" aria-hidden="true"></span>
       <button class="w98-tbtn" id="openSearchBtn" type="button" title="站内搜索 (Ctrl+K)">
-        <img src="/img/win98/search.png" alt=""><span>搜索</span>
+        <img src="/img/win98/search.png?v=2.0.1" alt=""><span>搜索</span>
       </button>
     </div>
 
@@ -173,7 +207,7 @@ hexo.extend.filter.register('after_generate', function () {
         <div class="qq08-drawer">
           <div class="qq08-drawer-hd">详细资料</div>
           <div class="qq08-drawer-grid">
-            <div class="qq08-field"><img src="/img/win98/users-2.png" alt=""><b>性别</b>男</div>
+            <div class="qq08-field"><img src="/img/win98/users-2.png?v=2.0.1" alt=""><b>性别</b>男</div>
             <div class="qq08-field"><img src="/img/win98/clock.png" alt=""><b>时区</b>UTC+8</div>
             <div class="qq08-field"><img src="/img/win98/world.png" alt=""><b>所在地</b>海南海口</div>
             <div class="qq08-field"><img src="/img/win98/badge.png" alt=""><b>MBTI</b>ENFP-T</div>
@@ -183,7 +217,7 @@ hexo.extend.filter.register('after_generate', function () {
         <div class="qq08-foot">
           <a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt=""><span>邮箱</span></a>
           <a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt=""><span>GitHub</span></a>
-          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/tv.png" alt=""><span>B站 · 程泠潇Lab</span></a>
+          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/network_televisons-0.png" alt=""><span>B站 · 程泠潇Lab</span></a>
         </div>
       </aside>
     </header>
@@ -195,7 +229,7 @@ hexo.extend.filter.register('after_generate', function () {
         <section class="w98-subwin" id="postsBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/directory_open_file_mydocs-4.png" alt="">
+              <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.0.1" alt="">
               <span>我的文档</span>
             </span>
             <a class="w98-sw-link" href="/archives/">全部归档 (${posts.length}) &gt;&gt;</a>
@@ -229,9 +263,9 @@ ${postArticlesHtml}
               <div class="sk-row">
                 <span class="sk-lbl">计算机</span>
                 <div class="sk-grid">
-                  <div class="sk-item" data-tip="Scratch · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/joystick-4.png" alt="Scratch"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Scratch · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/scratch-cat.png" alt="Scratch"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Windows · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/win98-flag.png" alt="Windows"></div><div class="sk-bar-10"></div></div>
-                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png?v=2.0.1" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Ubuntu · 45%" data-pct="45"><div class="sk-ico"><img src="/img/win98/ubuntu-2004.svg" alt="Ubuntu 2004"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Python · 35%" data-pct="35"><div class="sk-ico"><img src="/img/win98/python-old.png" alt="Python"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="C++ · 25%" data-pct="25"><div class="sk-ico"><img src="/img/win98/devcpp.png" alt="C++"></div><div class="sk-bar-10"></div></div>
@@ -257,7 +291,7 @@ ${postArticlesHtml}
         <section class="w98-subwin" id="clockBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/clock.png" alt="">
+              <img src="/img/win98/time_and_date-0.png?v=2.0.1" alt="">
               <span>日期/时间 属性</span>
             </span>
             <span class="w98-sw-meta">TIMEDATE.cpl</span>
@@ -288,14 +322,14 @@ ${postArticlesHtml}
           <div class="w98-sw-body dm-body">
             <div class="dm-root">
               <button class="dm-box" id="dmRootToggle" type="button" title="展开/折叠全部">-</button>
-              <img src="/img/win98/monitor-win98.png" alt="">
+              <img src="/img/win98/computer_explorer_cool-0.png?v=2.0.1" alt="">
               <span class="dm-root-name">LiNSO-Workstation</span>
             </div>
             <ul class="dm-tree" id="dmTree">
               <li class="dm-node">
                 <button class="dm-box" type="button">-</button>
                 <div class="dm-item">
-                  <img src="/img/win98/itx.png" alt="计算机">
+                  <img src="/img/win98/computer_2_cool-0.png?v=2.0.1" alt="计算机">
                   <div class="dm-info">
                     <div class="y2k-dev-top"><span class="y2k-dev-model">BEVERLY ITX 主机</span><span class="y2k-dev-role">计算机</span></div>
                     <div class="y2k-dev-spec">Ryzen 7 5700X + Radeon RX 6600 XT</div>
@@ -315,7 +349,7 @@ ${postArticlesHtml}
               <li class="dm-node">
                 <button class="dm-box" type="button">-</button>
                 <div class="dm-item">
-                  <img src="/img/win98/w98-pda.png" alt="平板电脑">
+                  <img src="/img/win98/tablet-pad.png" alt="平板电脑">
                   <div class="dm-info">
                     <div class="y2k-dev-top"><span class="y2k-dev-model">REDMI K Pad</span><span class="y2k-dev-role">平板电脑</span></div>
                     <div class="y2k-dev-spec">MediaTek Dimensity 9400 Plus</div>
@@ -360,7 +394,7 @@ ${postArticlesHtml}
         <section class="w98-subwin" id="friendsBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/network-neighborhood.png" alt="">
+              <img src="/img/win98/network-neighborhood.png?v=2.0.1" alt="">
               <span>网上邻居</span>
             </span>
             <span class="w98-sw-meta">互换友链请发邮件</span>
@@ -451,7 +485,7 @@ ${postArticlesHtml}
     <div class="modal-box s-modal-box">
       <div class="y2k-titlebar">
         <div class="y2k-tb-left">
-          <img src="/img/win98/search.png" alt="">
+          <img src="/img/win98/search.png?v=2.0.1" alt="">
           <span class="y2k-tb-title">查找：所有文件 — FIND.exe</span>
         </div>
         <button class="w98-btn" id="sCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
@@ -478,7 +512,7 @@ ${postArticlesHtml}
     <div class="modal-box l-modal-box">
       <div class="y2k-titlebar">
         <div class="y2k-tb-left">
-          <img src="/img/win98/network-neighborhood.png" alt="">
+          <img src="/img/win98/network-neighborhood.png?v=2.0.1" alt="">
           <span class="y2k-tb-title">网上邻居向导 — 申请交换友链</span>
         </div>
         <button class="w98-btn" id="lCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
@@ -488,7 +522,7 @@ ${postArticlesHtml}
         <div class="l-my-info">
           <div class="l-row"><b>站名</b><span>LiNSO ARCHIVE 98</span><button class="y2k-btn l-cp" type="button" data-copy="LiNSO ARCHIVE 98">复制</button></div>
           <div class="l-row"><b>网址</b><span>https://linsovo.com</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.com">复制</button></div>
-          <div class="l-row"><b>头像</b><span>https://linsovo.com/img/mayadajie.jpg</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.com/img/mayadajie.jpg">复制</button></div>
+          <div class="l-row"><b>头像</b><span>https://linsovo.com/img/favicon.png</span><button class="y2k-btn l-cp" type="button" data-copy="https://linsovo.com/img/favicon.png">复制</button></div>
           <div class="l-row"><b>简介</b><span>请不要害怕让我们相遇的这个世界</span><button class="y2k-btn l-cp" type="button" data-copy="请不要害怕让我们相遇的这个世界">复制</button></div>
         </div>
         <div class="l-sec-hd" style="margin-top:12px">第二步：填写你的站点信息</div>
@@ -532,23 +566,23 @@ ${postArticlesHtml}
         <aside class="wel-nav" aria-label="欢迎目录">
           <div class="wel-nav-hd">目录</div>
           <button class="wel-item" type="button" data-wel="about">
-            <img src="/img/win98/users-2.png" alt=""><span>认识本站与作者</span>
+            <img src="/img/win98/users-2.png?v=2.0.1" alt=""><span>认识本站与作者</span>
           </button>
           <button class="wel-item" type="button" data-wel="friends">
-            <img src="/img/win98/network-neighborhood.png" alt=""><span>连接到网上邻居</span>
+            <img src="/img/win98/network-neighborhood.png?v=2.0.1" alt=""><span>连接到网上邻居</span>
           </button>
           <button class="wel-item" type="button" data-wel="discover">
             <img src="/img/win98/win98-flag-0.png" alt=""><span>探索 98 主题彩蛋</span>
           </button>
           <button class="wel-item" type="button" data-wel="music">
-            <img src="/img/win98/wmp64-icon.png" alt=""><span>开启千禧音乐电台</span>
+            <img src="/img/win98/wmp64-icon.png?v=2.0.1" alt=""><span>开启千禧音乐电台</span>
           </button>
         </aside>
         <div class="wel-stage">
           <h3 class="wel-stage-title" id="welStageTitle">欢迎使用 LiNSO ARCHIVE 98</h3>
           <p class="wel-stage-desc" id="welStageDesc">欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。</p>
           <div class="wel-stage-hint" id="welStageHint">提示：请不要害怕让我们相遇的这个世界 ^^</div>
-          <img class="wel-watermark" id="welStageWatermark" src="/img/win98/linso-app-icon.png" alt="" aria-hidden="true">
+          <img class="wel-watermark" id="welStageWatermark" src="/img/favicon.png?v=2.0.1" alt="" aria-hidden="true">
         </div>
       </div>
       <div class="wel-foot">
@@ -583,7 +617,7 @@ ${postArticlesHtml}
         <div class="wv-text">
           <p><strong>LiNSO ARCHIVE</strong> 个人归档系统（Win98 复古外壳）</p>
           <div class="wv-lic">
-            <div><b>产品 ID：</b>20051-OEM-2051205-ENFPT</div>
+            <div><b>产品 ID：</b>QY7TT-VJ7VG-7QPHY-QXHD3-B838Q</div>
             <div><b>安装目录：</b>C:\\WINDOWS\\LiNSO_ARCHIVE</div>
             <div><b>授权给：</b>正在屏幕前浏览这里的你</div>
           </div>
@@ -705,19 +739,19 @@ ${postArticlesHtml}
   <!-- Authentic Win98 Desktop Icons (Visible when Main Window is Minimized) -->
   <div class="w98-desktop-icons" id="w98DesktopIcons" aria-label="Windows 98 桌面图标">
     <button class="w98-dicon" type="button" data-dicon="restore" title="双击还原 LiNSO_ARCHIVE.exe">
-      <img src="/img/win98/linso-app-icon.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+      <img src="/img/favicon.png?v=2.0.1" alt=""><span>LiNSO_ARCHIVE.exe</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="computer" title="双击查看系统属性">
-      <img src="/img/win98/monitor-win98.png" alt=""><span>我的电脑</span>
+      <img src="/img/win98/computer_explorer_cool-0.png?v=2.0.1" alt=""><span>我的电脑</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="network" title="双击打开网上邻居向导">
-      <img src="/img/win98/network-neighborhood.png" alt=""><span>网上邻居</span>
+      <img src="/img/win98/network-neighborhood.png?v=2.0.1" alt=""><span>网上邻居</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="wmp" title="双击播放 / 暂停音乐">
-      <img src="/img/win98/wmp64-icon.png" alt=""><span>WMP 6.4</span>
+      <img src="/img/win98/wmp64-icon.png?v=2.0.1" alt=""><span>WMP 6.4</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="readme" title="双击打开记事本">
-      <img src="/img/win98/write_wordpad-0.png" alt=""><span>README_2005.txt</span>
+      <img src="/img/win98/notepad_file-0.png?v=2.0.1" alt=""><span>README_2005.txt</span>
     </button>
   </div>
 
@@ -725,19 +759,19 @@ ${postArticlesHtml}
   <div class="w98-startmenu" id="w98StartMenu" role="menu" aria-label="Windows 98 开始菜单">
     <div class="w98-sm-side"><span>LiNSO<b>98</b></span></div>
     <div class="w98-sm-list">
-      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/win98/linso-app-icon.png" alt=""><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
+      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/favicon.png?v=2.0.1" alt=""><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
       <div class="w98-sm-sep"></div>
-      <a class="w98-sm-item" href="/archives/"><img src="/img/win98/directory_open_file_mydocs-4.png" alt=""><span>文档(<u>D</u>) · 全部归档</span></a>
-      <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span></a>
-      <a class="w98-sm-item" href="/posts/kai-zhang/"><img src="/img/win98/write_wordpad-0.png" alt=""><span>开篇自述 · 碎碎念</span></a>
-      <button class="w98-sm-item" type="button" data-sm="search"><img src="/img/win98/search.png" alt=""><span>查找(<u>F</u>) · 站内搜索</span></button>
-      <button class="w98-sm-item" type="button" data-sm="welcome"><img src="/img/win98/win98-flag-0.png" alt=""><span>欢迎使用(<u>W</u>) · welcome</span></button>
-      <button class="w98-sm-item" type="button" data-sm="winver"><img src="/img/win98/win98-flag.png" alt=""><span>关于本机(<u>H</u>) · winver</span></button>
-      <a class="w98-sm-item" href="/404.html"><img src="/img/win98/console_prompt-0.png" alt=""><span>未知扇区(<u>4</u>) · 404.exe</span></a>
+      <a class="w98-sm-item" href="/archives/"><img src="/img/win98/directory_open_file_mydocs-4.png?v=2.0.1" alt=""><span>文档(<u>D</u>) · 全部归档</span></a>
+      <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png?v=2.0.1" alt=""><span>关于我 · 正经简介</span></a>
+      <a class="w98-sm-item" href="/posts/kai-zhang/"><img src="/img/win98/write_wordpad-0.png?v=2.0.1" alt=""><span>开篇自述 · 碎碎念</span></a>
+      <button class="w98-sm-item" type="button" data-sm="search"><img src="/img/win98/search.png?v=2.0.1" alt=""><span>查找(<u>F</u>) · 站内搜索</span></button>
+      <button class="w98-sm-item" type="button" data-sm="welcome"><img src="/img/win98/tip.png?v=2.0.1" alt=""><span>欢迎使用(<u>W</u>) · welcome</span></button>
+      <button class="w98-sm-item" type="button" data-sm="winver"><img src="/img/win98/msinfo32-0.png?v=2.0.1" alt=""><span>关于本机(<u>H</u>) · winver</span></button>
+      <a class="w98-sm-item" href="/404.html"><img src="/img/win98/console_prompt-0.png?v=2.0.1" alt=""><span>未知扇区(<u>4</u>) · 404.exe</span></a>
       <div class="w98-sm-sep"></div>
-      <button class="w98-sm-item" type="button" data-sm="light"><img src="/img/win98/clock.png" alt=""><span>切换开关灯(<u>T</u>)</span></button>
-      <button class="w98-sm-item" type="button" data-sm="reboot"><img src="/img/win98/net-wizard.png" alt=""><span>重新启动(<u>R</u>)...</span></button>
-      <button class="w98-sm-item" type="button" data-sm="shutdown"><img src="/img/win98/msg-error.png" alt=""><span>关闭系统(<u>U</u>)...</span></button>
+      <button class="w98-sm-item" type="button" data-sm="light"><img src="/img/win98/standby_monitor_moon_cool-0.png?v=2.0.1" alt=""><span>切换开关灯(<u>T</u>)</span></button>
+      <button class="w98-sm-item" type="button" data-sm="reboot"><img src="/img/win98/restart_monitor_cool-0.png?v=2.0.1" alt=""><span>重新启动(<u>R</u>)...</span></button>
+      <button class="w98-sm-item" type="button" data-sm="shutdown"><img src="/img/win98/shut_down_cool-0.png?v=2.0.1" alt=""><span>关闭系统(<u>U</u>)...</span></button>
     </div>
   </div>
 
@@ -748,11 +782,14 @@ ${postArticlesHtml}
         <img src="/img/win98/win98-flag-0.png" alt=""><span>开始</span>
       </button>
       <button class="w98-task-item active" id="tbRestoreBtn" type="button" title="点击最小化 / 还原 LiNSO_ARCHIVE.exe">
-        <img src="/img/win98/linso-app-icon.png" alt=""><span>LiNSO_ARCHIVE.exe</span>
+        <img src="/img/favicon-16.png?v=2.0.1" alt=""><span>LiNSO_ARCHIVE.exe</span>
       </button>
     </div>
     <div class="w98-tray" id="tbClock">00:00</div>
   </div>
+
+  <!-- Authentic Win98 Minimize/Maximize Stepped Black Bar -->
+  <div class="w98-anim-bar" id="w98AnimBar" aria-hidden="true"></div>
 
   <!-- Optional CRT Scanline Overlay & Win98 Toast & Desktop Context Menu -->
   <div class="w98-crt-overlay" aria-hidden="true"></div>
@@ -768,8 +805,8 @@ ${postArticlesHtml}
   </div>
 
   <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="/js/win98-sfx.js?v=2.5"></script>
-  <script src="/js/wmp64.js?v=2.4"></script>
+  <script src="/js/win98-sfx.js?v=2.0.1"></script>
+  <script src="/js/wmp64.js?v=2.0.1"></script>
   <script>
     (function () {
       const root = document.documentElement;
@@ -791,8 +828,6 @@ ${postArticlesHtml}
       }
       const toggleMode = () => setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark', true);
       modeBtn.addEventListener('click', toggleMode);
-      const menuSwitch = document.getElementById('menuLightSwitch');
-      if (menuSwitch) menuSwitch.addEventListener('click', toggleMode);
       try {
         const manualMode = localStorage.getItem('win98-mode');
         if (manualMode === 'dark' || manualMode === 'light') {
@@ -812,66 +847,141 @@ ${postArticlesHtml}
         else if (mqDark.addListener) mqDark.addListener(onSysTheme);
       }
 
-      // Fast Win98 Login Splash (Once per session, ~1.1s, skippable)
+      // Authentic 1998 Award Modular BIOS POST Screen + Win98 Login Splash
+      const biosEl = document.getElementById('w98Bios');
+      const biosMemEl = document.getElementById('biosMemCount');
       const bootEl = document.getElementById('w98Boot');
       const bootFill = document.getElementById('bootBarFill');
       const bootStatus = document.getElementById('bootStatus');
-      if (bootEl && bootFill) {
-        let alreadyBooted = false;
-        try { alreadyBooted = sessionStorage.getItem('w98-booted') === '1'; } catch (_) {}
-        if (alreadyBooted) {
-          bootEl.style.display = 'none';
-        } else {
-          document.body.classList.add('w98-boot-pending');
-          bootEl.classList.add('show');
-          let bootStepTimer = null;
-          let done = false;
-          const finishBoot = (e) => {
-            if (e) { e.preventDefault(); e.stopPropagation(); }
-            if (done) return;
-            done = true;
-            if (bootStepTimer) { clearTimeout(bootStepTimer); bootStepTimer = null; }
-            document.removeEventListener('keydown', finishBoot);
-            try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
-            if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
-            bootEl.classList.add('boot-hiding');
-            setTimeout(() => {
-              bootEl.style.display = 'none';
-              bootEl.classList.remove('boot-hiding');
-            }, 90);
-            document.body.classList.remove('w98-boot-pending');
-            document.body.classList.add('w98-desktop-reveal');
-            setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 3160);
-            if (typeof maybeAutoOpenWelcome === 'function') setTimeout(maybeAutoOpenWelcome, 920);
-          };
-          bootEl.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); }, true);
-          bootEl.addEventListener('click', finishBoot);
-          document.addEventListener('keydown', finishBoot);
-          // Authentic Win98 discrete block-by-block progress bar (15px per block, zero smooth slide)
-          const bootBarWrap = bootFill.parentElement;
-          const maxW = Math.max(150, (bootBarWrap ? bootBarWrap.clientWidth : 390) - 8);
-          const totalBlocks = Math.max(10, Math.floor((maxW + 3) / 15));
-          let curBlock = 0;
-          const stepBootBar = () => {
-            if (done) return;
-            curBlock = Math.min(totalBlocks, curBlock + 1);
-            bootFill.style.width = (curBlock >= totalBlocks ? maxW : curBlock * 15 - 3) + 'px';
-            const ratio = curBlock / totalBlocks;
-            if (bootStatus) {
-              if (ratio >= 0.72) bootStatus.textContent = '欢迎回来，正在打开桌面...';
-              else if (ratio >= 0.36) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...';
-            }
-            if (curBlock >= totalBlocks) {
-              bootStepTimer = setTimeout(finishBoot, 220);
-              return;
-            }
-            // Slight authentic Win98 disk-read stutter rhythm (fast ticks with occasional brief pause)
-            const baseMs = Math.round(2550 / totalBlocks);
-            const jitter = (curBlock % 7 === 0) ? baseMs * 2.1 : (curBlock % 4 === 0 ? baseMs * 0.55 : baseMs);
-            bootStepTimer = setTimeout(stepBootBar, Math.max(45, Math.round(jitter)));
-          };
-          bootStepTimer = setTimeout(stepBootBar, 90);
+
+      function runBiosPost(onComplete) {
+        if (!biosEl) { if (onComplete) onComplete(); return; }
+        const lines = biosEl.querySelectorAll('.w98-bios-line');
+        lines.forEach((el) => el.classList.remove('vis'));
+        if (biosMemEl) biosMemEl.textContent = '16384K';
+        biosEl.classList.add('show');
+        if (window.Win98SFX && window.Win98SFX.beep) window.Win98SFX.beep();
+
+        const timers = [];
+        let finished = false;
+        const finishBios = (e) => {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (finished) return;
+          finished = true;
+          timers.forEach((t) => clearTimeout(t));
+          biosEl.removeEventListener('click', finishBios);
+          document.removeEventListener('keydown', finishBios, true);
+          biosEl.classList.remove('show');
+          if (onComplete) onComplete();
+        };
+
+        const showStep = (idx) => {
+          biosEl.querySelectorAll('[data-bios-step="' + idx + '"]').forEach((el) => el.classList.add('vis'));
+        };
+        timers.push(setTimeout(() => showStep(0), 60));
+        timers.push(setTimeout(() => showStep(1), 220));
+        timers.push(setTimeout(() => { showStep(2); if (biosMemEl) biosMemEl.textContent = '16384K'; }, 360));
+        timers.push(setTimeout(() => { if (biosMemEl) biosMemEl.textContent = '32768K'; }, 520));
+        timers.push(setTimeout(() => { if (biosMemEl) biosMemEl.textContent = '49152K'; }, 680));
+        timers.push(setTimeout(() => { if (biosMemEl) biosMemEl.textContent = '65536K OK'; }, 840));
+        timers.push(setTimeout(() => showStep(3), 1040));
+        timers.push(setTimeout(() => showStep(4), 1260));
+        timers.push(setTimeout(() => showStep(5), 1480));
+        timers.push(setTimeout(() => showStep(6), 1720));
+        timers.push(setTimeout(() => showStep(7), 1980));
+        timers.push(setTimeout(() => finishBios(), 2550));
+
+        timers.push(setTimeout(() => {
+          if (finished) return;
+          biosEl.addEventListener('click', finishBios);
+          document.addEventListener('keydown', finishBios, true);
+        }, 120));
+      }
+
+      function runBootSplash(forceShow, withHdd) {
+        if (!bootEl || !bootFill) return;
+        if (!forceShow) {
+          let alreadyBooted = false;
+          try { alreadyBooted = sessionStorage.getItem('w98-booted') === '1'; } catch (_) {}
+          if (alreadyBooted) {
+            bootEl.style.display = 'none';
+            return;
+          }
         }
+        document.body.classList.add('w98-boot-pending');
+        bootFill.style.width = '0px';
+        if (bootStatus) bootStatus.textContent = '正在加载个人桌面与 2005 时代组件';
+        bootEl.style.display = '';
+        bootEl.classList.remove('boot-hiding');
+        bootEl.classList.add('show');
+        if (withHdd && window.Win98SFX && window.Win98SFX.hddStart) {
+          window.Win98SFX.hddStart();
+        }
+        let bootStepTimer = null;
+        let done = false;
+        const stopPointer = (e) => { e.preventDefault(); e.stopPropagation(); };
+        const finishBoot = (e) => {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (done) return;
+          done = true;
+          if (bootStepTimer) { clearTimeout(bootStepTimer); bootStepTimer = null; }
+          if (window.Win98SFX && window.Win98SFX.hddStop) window.Win98SFX.hddStop();
+          bootEl.removeEventListener('pointerdown', stopPointer, true);
+          bootEl.removeEventListener('click', finishBoot);
+          document.removeEventListener('keydown', finishBoot);
+          try { sessionStorage.setItem('w98-booted', '1'); } catch (_) {}
+          if (window.Win98SFX) window.Win98SFX.tryPlayLogonOnce();
+          bootEl.classList.add('boot-hiding');
+          setTimeout(() => {
+            bootEl.style.display = 'none';
+            bootEl.classList.remove('boot-hiding');
+            bootEl.classList.remove('show');
+          }, 90);
+          document.body.classList.remove('w98-boot-pending');
+          document.body.classList.add('w98-desktop-reveal');
+          setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 3160);
+          if (typeof maybeAutoOpenWelcome === 'function') setTimeout(maybeAutoOpenWelcome, 920);
+        };
+        bootEl.addEventListener('pointerdown', stopPointer, true);
+        bootEl.addEventListener('click', finishBoot);
+        document.addEventListener('keydown', finishBoot);
+        // Authentic Win98 discrete block-by-block progress bar (15px per block, zero smooth slide)
+        const bootBarWrap = bootFill.parentElement;
+        const maxW = Math.max(150, (bootBarWrap ? bootBarWrap.clientWidth : 390) - 8);
+        const totalBlocks = Math.max(10, Math.floor((maxW + 3) / 15));
+        let curBlock = 0;
+        const stepBootBar = () => {
+          if (done) return;
+          curBlock = Math.min(totalBlocks, curBlock + 1);
+          bootFill.style.width = (curBlock >= totalBlocks ? maxW : curBlock * 15 - 3) + 'px';
+          const ratio = curBlock / totalBlocks;
+          if (bootStatus) {
+            if (ratio >= 0.72) bootStatus.textContent = '欢迎回来，正在打开桌面...';
+            else if (ratio >= 0.36) bootStatus.textContent = '正在初始化设备管理器与 QQ 2005 个人资料...';
+          }
+          if (curBlock >= totalBlocks) {
+            bootStepTimer = setTimeout(finishBoot, 220);
+            return;
+          }
+          // Slight authentic Win98 disk-read stutter rhythm (fast ticks with occasional brief pause)
+          const baseMs = Math.round((withHdd ? 3550 : 2550) / totalBlocks);
+          const jitter = (curBlock % 7 === 0) ? baseMs * 2.1 : (curBlock % 4 === 0 ? baseMs * 0.55 : baseMs);
+          bootStepTimer = setTimeout(stepBootBar, Math.max(45, Math.round(jitter)));
+        };
+        bootStepTimer = setTimeout(stepBootBar, 90);
+      }
+
+      let needBiosBoot = false;
+      try {
+        needBiosBoot = sessionStorage.getItem('w98-bios-boot') === '1';
+        if (needBiosBoot) sessionStorage.removeItem('w98-bios-boot');
+      } catch (_) {}
+      if (needBiosBoot) {
+        document.body.classList.add('w98-boot-pending');
+        if (bootEl) bootEl.style.display = 'none';
+        runBiosPost(() => runBootSplash(true, true));
+      } else {
+        runBootSplash(false, false);
       }
 
       // Site uptime counter (since 2026-11-22)
@@ -1026,7 +1136,6 @@ ${postArticlesHtml}
       };
       const closeSearch = () => sModal.classList.remove('open');
       document.getElementById('openSearchBtn').addEventListener('click', openSearch);
-      document.getElementById('menuSearchBtn').addEventListener('click', openSearch);
       document.getElementById('sClose').addEventListener('click', closeSearch);
       document.getElementById('sCloseTop').addEventListener('click', closeSearch);
       document.getElementById('sClear').addEventListener('click', () => { sInput.value = ''; runSearch(); sInput.focus(); });
@@ -1210,7 +1319,12 @@ ${postArticlesHtml}
       const sdBarFill = document.getElementById('sdBarFill');
       const sdEl = document.getElementById('w98Shutdown');
       const closeQ = () => qModal.classList.remove('open');
-      const closeSd = () => sdEl.classList.remove('open');
+      const closeSd = () => {
+        sdEl.classList.remove('open');
+        try { sessionStorage.removeItem('w98-logon-sfx-played'); } catch (_) {}
+        document.body.classList.add('w98-boot-pending');
+        runBiosPost(() => runBootSplash(true, true));
+      };
 
       function runShutdownSplash(isReboot, onComplete) {
         if (!sdSplashEl || !sdBarFill) { if (onComplete) onComplete(); return; }
@@ -1268,7 +1382,7 @@ ${postArticlesHtml}
       }
 
       document.getElementById('mainCloseBtn').addEventListener('click', () => {
-        if (window.Win98SFX && window.Win98SFX.chime) window.Win98SFX.chime();
+        if (window.Win98SFX && window.Win98SFX.chimeEnd) window.Win98SFX.chimeEnd();
         qModal.classList.remove('open');
         if (qVeil) { qVeil.style.animation = 'none'; void qVeil.offsetWidth; qVeil.style.animation = ''; }
         qModal.classList.add('open');
@@ -1290,7 +1404,7 @@ ${postArticlesHtml}
       const rbModal = document.getElementById('rbModal');
       const rbVeil = document.getElementById('rbVeil');
       const openReboot = () => {
-        if (window.Win98SFX && window.Win98SFX.chime) window.Win98SFX.chime();
+        if (window.Win98SFX && window.Win98SFX.chimeEnd) window.Win98SFX.chimeEnd();
         rbModal.classList.remove('open');
         if (rbVeil) { rbVeil.style.animation = 'none'; void rbVeil.offsetWidth; rbVeil.style.animation = ''; }
         rbModal.classList.add('open');
@@ -1306,6 +1420,7 @@ ${postArticlesHtml}
         if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
         try {
           sessionStorage.clear();
+          sessionStorage.setItem('w98-bios-boot', '1');
           ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'w98-welcome-seen', 'w98-welcome-always', 'theme'].forEach((k) => localStorage.removeItem(k));
         } catch (_) {}
         runShutdownSplash(true, () => {
@@ -1316,9 +1431,20 @@ ${postArticlesHtml}
       // 5) Toast Helper + Badge Wall Interactive Easter Eggs (Including CRT Scanline Toggle)
       const toastEl = document.getElementById('w98Toast');
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, iconHtml) {
         if (!toastEl) return;
-        toastEl.textContent = msg;
+        if (iconHtml) {
+          toastEl.innerHTML = '';
+          const wrap = document.createElement('span');
+          wrap.className = 'w98-toast-inner';
+          wrap.innerHTML = iconHtml;
+          const txt = document.createElement('span');
+          txt.textContent = msg;
+          wrap.appendChild(txt);
+          toastEl.appendChild(wrap);
+        } else {
+          toastEl.textContent = msg;
+        }
         toastEl.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2600);
@@ -1329,7 +1455,11 @@ ${postArticlesHtml}
         if (crtBadge) crtBadge.classList.toggle('active', !!on);
         try { localStorage.setItem('w98-crt', on ? '1' : '0'); } catch (_) {}
         if (!silent) {
-          if (window.Win98SFX && window.Win98SFX.chime) window.Win98SFX.chime();
+          if (on) {
+            if (window.Win98SFX && window.Win98SFX.chime) window.Win98SFX.chime();
+          } else {
+            if (window.Win98SFX && window.Win98SFX.chimeEnd) window.Win98SFX.chimeEnd();
+          }
           showToast(on ? '[CRT 显像管滤镜] 已开启扫描线模式（再次点击徽章可关闭）' : '[CRT 显像管滤镜] 已关闭，恢复清晰显示');
         }
       }
@@ -1342,7 +1472,7 @@ ${postArticlesHtml}
         oppo: 'Aa OPPO Sans 4.0 — 现代阅读体验 × 点阵像素外壳的混搭美学',
         '2005': '★ Est. 2005 — 请不要害怕让我们相遇的这个世界'
       };
-      const CHIME_BADGES = { y2k: true, '2005': true };
+      const CHIME_BADGES = { y2k: true };
       document.querySelectorAll('.w98-badge-img[data-badge]').forEach((img) => {
         img.addEventListener('click', () => {
           const k = img.dataset.badge;
@@ -1357,15 +1487,67 @@ ${postArticlesHtml}
         });
       });
 
-      // 6) Always-On Win98 Bottom Taskbar + Authentic Start Menu + Minimize/Maximize Toggle
+      // 6) Always-On Win98 Bottom Taskbar + Authentic Start Menu + Stepped Black-Bar Min/Max Animation
       const mainFrame = document.querySelector('.y2k-frame');
+      const mainTitlebarEl = document.getElementById('mainTitlebar');
+      const animBarEl = document.getElementById('w98AnimBar');
       const startMenuEl = document.getElementById('w98StartMenu');
       const startBtnEl = document.getElementById('tbStartBtn');
       const tbTaskBtn = document.getElementById('tbRestoreBtn');
       const smToggleLbl = document.getElementById('smToggleLbl');
+      let animBarTimer = null;
+      let animBarDone = null;
+      function animateWin98Bar(fromRect, toRect, onDone) {
+        if (animBarTimer) { clearInterval(animBarTimer); animBarTimer = null; }
+        if (animBarDone) { const prevDone = animBarDone; animBarDone = null; prevDone(); }
+        if (!animBarEl || !fromRect || !toRect) { if (onDone) onDone(); return; }
+        animBarDone = onDone || null;
+        const steps = 11;
+        let step = 0;
+        const paint = (t) => {
+          const l = Math.round(fromRect.left + (toRect.left - fromRect.left) * t);
+          const top = Math.round(fromRect.top + (toRect.top - fromRect.top) * t);
+          const w = Math.max(24, Math.round(fromRect.width + (toRect.width - fromRect.width) * t));
+          const h = Math.max(18, Math.round(fromRect.height + (toRect.height - fromRect.height) * t));
+          animBarEl.style.left = l + 'px';
+          animBarEl.style.top = top + 'px';
+          animBarEl.style.width = w + 'px';
+          animBarEl.style.height = h + 'px';
+        };
+        animBarEl.style.display = 'block';
+        paint(0);
+        animBarTimer = setInterval(() => {
+          step++;
+          if (step >= steps) {
+            clearInterval(animBarTimer);
+            animBarTimer = null;
+            animBarEl.style.display = 'none';
+            const cb = animBarDone;
+            animBarDone = null;
+            if (cb) cb();
+            return;
+          }
+          paint(step / steps);
+        }, 28);
+      }
+      let smCloseTimer = null;
+      const openStartMenu = () => {
+        if (!startMenuEl) return;
+        if (smCloseTimer) { clearTimeout(smCloseTimer); smCloseTimer = null; }
+        startMenuEl.classList.remove('closing');
+        startMenuEl.classList.add('open');
+        if (startBtnEl) startBtnEl.classList.add('active');
+      };
       const closeStartMenu = () => {
-        if (startMenuEl) startMenuEl.classList.remove('open');
         if (startBtnEl) startBtnEl.classList.remove('active');
+        if (!startMenuEl || !startMenuEl.classList.contains('open')) return;
+        if (smCloseTimer) { clearTimeout(smCloseTimer); smCloseTimer = null; }
+        startMenuEl.classList.remove('open');
+        startMenuEl.classList.add('closing');
+        smCloseTimer = setTimeout(() => {
+          startMenuEl.classList.remove('closing');
+          smCloseTimer = null;
+        }, 165);
       };
       const syncTaskbarState = () => {
         const isMin = !!(mainFrame && mainFrame.classList.contains('minimized'));
@@ -1373,19 +1555,54 @@ ${postArticlesHtml}
         if (tbTaskBtn) tbTaskBtn.classList.toggle('active', !isMin);
         if (smToggleLbl) smToggleLbl.textContent = isMin ? '还原 LiNSO_ARCHIVE.exe' : '最小化 LiNSO_ARCHIVE.exe';
       };
+      const dIcons = document.querySelectorAll('.w98-dicon[data-dicon]');
+      let dIconTimers = [];
+      const hideDesktopIcons = () => {
+        dIconTimers.forEach((t) => clearTimeout(t));
+        dIconTimers = [];
+        dIcons.forEach((b) => b.classList.remove('shown', 'selected'));
+      };
+      const revealDesktopIconsSeq = () => {
+        hideDesktopIcons();
+        if (!mainFrame || !mainFrame.classList.contains('minimized')) return;
+        dIcons.forEach((b, i) => {
+          dIconTimers.push(setTimeout(() => {
+            if (mainFrame && mainFrame.classList.contains('minimized')) b.classList.add('shown');
+          }, i * 65));
+        });
+      };
       const minimizeWin = () => {
         closeStartMenu();
         if (!mainFrame || mainFrame.classList.contains('minimized')) return;
+        const fromRect = mainTitlebarEl ? mainTitlebarEl.getBoundingClientRect() : null;
+        const toRect = tbTaskBtn ? tbTaskBtn.getBoundingClientRect() : null;
+        if (window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
+        hideDesktopIcons();
         mainFrame.classList.add('minimized');
         syncTaskbarState();
-        if (window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
+        if (fromRect && toRect && fromRect.width > 0) {
+          animateWin98Bar(fromRect, toRect, revealDesktopIconsSeq);
+        } else {
+          revealDesktopIconsSeq();
+        }
       };
       const restoreWin = () => {
         closeStartMenu();
         if (!mainFrame || !mainFrame.classList.contains('minimized')) return;
-        mainFrame.classList.remove('minimized');
-        syncTaskbarState();
+        const fromRect = tbTaskBtn ? tbTaskBtn.getBoundingClientRect() : null;
         if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+        hideDesktopIcons();
+        mainFrame.style.visibility = 'hidden';
+        mainFrame.classList.remove('minimized');
+        const toRect = mainTitlebarEl ? mainTitlebarEl.getBoundingClientRect() : null;
+        syncTaskbarState();
+        if (fromRect && toRect && toRect.width > 0) {
+          animateWin98Bar(fromRect, toRect, () => {
+            mainFrame.style.visibility = '';
+          });
+        } else {
+          mainFrame.style.visibility = '';
+        }
       };
       const toggleMinWin = () => {
         if (mainFrame && mainFrame.classList.contains('minimized')) restoreWin();
@@ -1402,8 +1619,8 @@ ${postArticlesHtml}
       if (startBtnEl && startMenuEl) {
         startBtnEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          const open = startMenuEl.classList.toggle('open');
-          startBtnEl.classList.toggle('active', open);
+          if (startMenuEl.classList.contains('open')) closeStartMenu();
+          else openStartMenu();
           if (window.Win98SFX && window.Win98SFX.click) window.Win98SFX.click();
         });
         startMenuEl.querySelectorAll('[data-sm]').forEach((btn) => {
@@ -1423,7 +1640,6 @@ ${postArticlesHtml}
       syncTaskbarState();
 
       // 6b) Classic Win98 Desktop Icons (Click to Select, Double-Click or Touch to Open)
-      const dIcons = document.querySelectorAll('.w98-dicon[data-dicon]');
       const clearDIconSel = () => dIcons.forEach((b) => b.classList.remove('selected'));
       function openDesktopIcon(act) {
         clearDIconSel();
@@ -1435,7 +1651,12 @@ ${postArticlesHtml}
           if (wmpPlay) wmpPlay.click();
           setTimeout(() => {
             const info = window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null;
-            if (info) showToast((info.playing ? '▶ 正在播放：' : '❚❚ 已暂停：') + info.label);
+            if (info) {
+              const stateSvg = info.playing
+                ? '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,2 8,5 2,8"/></svg>'
+                : '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="2" height="6"/><rect x="6" y="2" width="2" height="6"/></svg>';
+              showToast((info.playing ? '正在播放：' : '已暂停：') + info.label, '<img class="w98-toast-ico" src="/img/win98/wmp64-icon.png?v=2.0.1" alt="">' + stateSvg);
+            }
           }, 120);
           return;
         }
@@ -1461,11 +1682,26 @@ ${postArticlesHtml}
       document.addEventListener('click', (e) => {
         if (e.target === document.body || e.target === document.documentElement) clearDIconSel();
       });
+      const ICON_WIN_MAX = '<svg viewBox="0 0 9 9" fill="#000"><path d="M0 0h9v9H0V0zm1 2v6h7V2H1z"/></svg>';
+      const ICON_WIN_UNMAX = '<svg viewBox="0 0 9 9" fill="#000"><path d="M2 0h7v6H7v3H0V3h2V0zm1 2v1h4v2h1V2H3zM1 5v3h5V5H1z"/></svg>';
       if (maxBtnMain && mainFrame) {
         maxBtnMain.addEventListener('click', () => {
-          const isMax = mainFrame.classList.toggle('maximized');
+          const fromRect = mainTitlebarEl ? mainTitlebarEl.getBoundingClientRect() : null;
+          const willMax = !mainFrame.classList.contains('maximized');
+          mainFrame.classList.toggle('maximized', willMax);
+          const toRect = mainTitlebarEl ? mainTitlebarEl.getBoundingClientRect() : null;
+          mainFrame.classList.toggle('maximized', !willMax);
           if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
-          maxBtnMain.title = isMax ? '还原窗口大小' : '最大化 / 还原';
+          const applyMax = () => {
+            mainFrame.classList.toggle('maximized', willMax);
+            maxBtnMain.innerHTML = willMax ? ICON_WIN_UNMAX : ICON_WIN_MAX;
+            maxBtnMain.title = willMax ? '还原窗口大小' : '最大化 / 还原';
+          };
+          if (fromRect && toRect && fromRect.width > 0 && toRect.width > 0) {
+            animateWin98Bar(fromRect, toRect, applyMax);
+          } else {
+            applyMax();
+          }
         });
       }
 
@@ -1528,20 +1764,20 @@ ${postArticlesHtml}
         title: '欢迎使用 LiNSO ARCHIVE 98',
         desc: '欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。',
         hint: '提示：请不要害怕让我们相遇的这个世界 ^^',
-        ico: '/img/win98/linso-app-icon.png'
+        ico: '/img/favicon.png?v=2.0.1'
       };
       const WEL_ITEMS = {
         about: {
           title: '认识本站与作者',
           desc: '了解站长泠潇（Linso / linsovo）的自我介绍、正在做的事、技能树与联系方式，或者顺路翻一翻开篇碎碎念《LiNSO Starter Edition》。',
           hint: '点击左侧此项，前往「关于我」页面 >>',
-          ico: '/img/win98/users-2.png'
+          ico: '/img/win98/users-2.png?v=2.0.1'
         },
         friends: {
           title: '连接到网上邻居',
           desc: '想和同样热爱折腾的个人博客交换友链吗？打开「网上邻居向导」，一键复制本站友链信息，或填写你的站点资料直接生成申请邮件。',
           hint: '点击左侧此项，打开「网上邻居向导」>>',
-          ico: '/img/win98/network-neighborhood.png'
+          ico: '/img/win98/network-neighborhood.png?v=2.0.1'
         },
         discover: {
           title: '探索 98 主题彩蛋',
@@ -1553,7 +1789,7 @@ ${postArticlesHtml}
           title: '开启千禧音乐电台',
           desc: '右侧停靠着 Windows Media Player 6.4 播放器，精选 13 首 1999–2011 年代复古金曲（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E 等），支持切页自动续播与马赛克专辑封面。',
           hint: '点击左侧此项，立即播放并定位到 WMP 6.4 >>',
-          ico: '/img/win98/wmp64-icon.png'
+          ico: '/img/win98/wmp64-icon.png?v=2.0.1'
         }
       };
       function renderWelcomeStage(info) {
@@ -1658,7 +1894,7 @@ ${postArticlesHtml}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 找不到文件 — LiNSO ARCHIVE 98</title>
-  <link rel="icon" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png?v=2.0.1">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
   <link rel="stylesheet" href="/css/win98-home.css">
   <style>

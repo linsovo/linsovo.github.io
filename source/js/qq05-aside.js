@@ -38,7 +38,7 @@
       '<div class="qq05-foot">' +
         '<a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt="">邮箱</a>' +
         '<a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt="">GitHub</a>' +
-        '<a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/tv.png" alt="">B站</a>' +
+        '<a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/network_televisons-0.png" alt="">B站</a>' +
       '</div>';
   }
 
