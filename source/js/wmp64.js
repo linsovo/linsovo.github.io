@@ -99,7 +99,7 @@
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.0.1" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.1" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -111,7 +111,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.0.1" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.1" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -176,7 +176,7 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.0.1" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.1" alt="CD">';
       return;
     }
     var img = new Image();
