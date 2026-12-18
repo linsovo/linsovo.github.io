@@ -166,10 +166,14 @@
 }
 .wmp-vol-pct { font-size: 10px; min-width: 26px; text-align: right; opacity: 0.8; }
 .wmp-btn {
-  min-width: 26px; height: 22px; padding: 0 6px; border: none;
+  width: 26px; height: 22px; padding: 0; border: none; line-height: 1;
+  box-sizing: border-box; flex: none;
   background: #d4d0c8; color: #000000; font-family: inherit; font-size: 11px; font-weight: 700;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.wmp-btn svg {
+  width: 10px; height: 10px; fill: currentColor; display: block; pointer-events: none;
 }
 [data-mode="dark"] .wmp-btn,
 [data-theme="dark"] .wmp-btn {
