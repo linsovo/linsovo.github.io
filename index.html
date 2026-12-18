@@ -8,7 +8,7 @@
   <link rel="icon" href="/img/favicon.png">
   <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
-  <link rel="stylesheet" href="/css/win98-home.css?v=2.4">
+  <link rel="stylesheet" href="/css/win98-home.css?v=2.5">
   <link rel="stylesheet" href="/css/wmp64.css?v=2.4">
 </head>
 <body>
@@ -482,6 +482,58 @@
     </div>
   </div>
 
+  <!-- Authentic Windows 98 First-Visit Welcome Screen (WELCOME.EXE Replica) -->
+  <div class="modal-bg" id="welModal" role="dialog" aria-label="欢迎使用 LiNSO ARCHIVE 98">
+    <div class="modal-box wel-modal-box">
+      <div class="y2k-titlebar">
+        <div class="y2k-tb-left">
+          <img src="/img/win98/win98-flag-0.png" alt="">
+          <span class="y2k-tb-title">欢迎使用 LiNSO ARCHIVE 98</span>
+        </div>
+        <button class="w98-btn" id="welCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
+      </div>
+      <div class="wel-banner">
+        <div class="wel-brand-wrap">
+          <div class="wel-sup">LiNSO® Personal Edition</div>
+          <div class="wel-logo">LiNSO ARCHIVE <span>98</span></div>
+          <div class="wel-sub">Second Edition · 1998–2005 千禧复古个人档案室</div>
+        </div>
+        <img class="wel-flag" src="/img/win98/win98-flag.png" alt="Windows 98">
+      </div>
+      <div class="wel-stripe" aria-hidden="true"></div>
+      <div class="wel-split">
+        <aside class="wel-nav" aria-label="欢迎目录">
+          <div class="wel-nav-hd">目录</div>
+          <button class="wel-item" type="button" data-wel="about">
+            <img src="/img/win98/users-2.png" alt=""><span>认识本站与作者</span>
+          </button>
+          <button class="wel-item" type="button" data-wel="friends">
+            <img src="/img/win98/network-neighborhood.png" alt=""><span>连接到网上邻居</span>
+          </button>
+          <button class="wel-item" type="button" data-wel="discover">
+            <img src="/img/win98/win98-flag-0.png" alt=""><span>探索 98 主题彩蛋</span>
+          </button>
+          <button class="wel-item" type="button" data-wel="music">
+            <img src="/img/win98/wmp64-icon.png" alt=""><span>开启千禧音乐电台</span>
+          </button>
+        </aside>
+        <div class="wel-stage">
+          <h3 class="wel-stage-title" id="welStageTitle">欢迎使用 LiNSO ARCHIVE 98</h3>
+          <p class="wel-stage-desc" id="welStageDesc">欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。</p>
+          <div class="wel-stage-hint" id="welStageHint">提示：请不要害怕让我们相遇的这个世界 ^^</div>
+          <img class="wel-watermark" id="welStageWatermark" src="/img/win98/linso-app-icon.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <div class="wel-foot">
+        <label class="wel-chk">
+          <input type="checkbox" id="welShowAlways">
+          <span>每次启动时显示此屏幕</span>
+        </label>
+        <button class="y2k-btn wel-close-btn" id="welCloseBtn" type="button">关闭(<u>C</u>)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Authentic Windows 98 winver.exe Easter Egg Modal (All 4 Retro Easter Eggs!) -->
   <div class="modal-bg" id="wvModal">
     <div class="modal-box wv-modal-box">
@@ -652,6 +704,7 @@
       <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png" alt=""><span>关于我 · 正经简介</span></a>
       <a class="w98-sm-item" href="/posts/kai-zhang/"><img src="/img/win98/write_wordpad-0.png" alt=""><span>开篇自述 · 碎碎念</span></a>
       <button class="w98-sm-item" type="button" data-sm="search"><img src="/img/win98/search.png" alt=""><span>查找(<u>F</u>) · 站内搜索</span></button>
+      <button class="w98-sm-item" type="button" data-sm="welcome"><img src="/img/win98/win98-flag-0.png" alt=""><span>欢迎使用(<u>W</u>) · welcome</span></button>
       <button class="w98-sm-item" type="button" data-sm="winver"><img src="/img/win98/win98-flag.png" alt=""><span>关于本机(<u>H</u>) · winver</span></button>
       <a class="w98-sm-item" href="/404.html"><img src="/img/win98/console_prompt-0.png" alt=""><span>未知扇区(<u>4</u>) · 404.exe</span></a>
       <div class="w98-sm-sep"></div>
@@ -688,7 +741,7 @@
   </div>
 
   <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="/js/win98-sfx.js?v=2.4"></script>
+  <script src="/js/win98-sfx.js?v=2.5"></script>
   <script src="/js/wmp64.js?v=2.4"></script>
   <script>
     (function () {
@@ -762,6 +815,7 @@
             document.body.classList.remove('w98-boot-pending');
             document.body.classList.add('w98-desktop-reveal');
             setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 3160);
+            if (typeof maybeAutoOpenWelcome === 'function') setTimeout(maybeAutoOpenWelcome, 920);
           };
           bootEl.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); }, true);
           bootEl.addEventListener('click', finishBoot);
@@ -1225,7 +1279,7 @@
         if (window.Win98SFX && window.Win98SFX.shutdown) window.Win98SFX.shutdown();
         try {
           sessionStorage.clear();
-          ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'theme'].forEach((k) => localStorage.removeItem(k));
+          ['win98-mode', 'wmp64-vol', 'wmp64-vol-v2', 'w98-notepad', 'w98-crt', 'w98-welcome-seen', 'w98-welcome-always', 'theme'].forEach((k) => localStorage.removeItem(k));
         } catch (_) {}
         runShutdownSplash(true, () => {
           location.reload();
@@ -1331,6 +1385,7 @@
             closeStartMenu();
             if (act === 'toggle') toggleMinWin();
             else if (act === 'search') { restoreWin(); openSearch(); }
+            else if (act === 'welcome') { restoreWin(); openWelcome(true); }
             else if (act === 'winver') { restoreWin(); openWinver(); }
             else if (act === 'light') { if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore(); toggleMode(); }
             else if (act === 'reboot') openReboot();
@@ -1435,6 +1490,122 @@
         }
       });
 
+      // 8b) Authentic Windows 98 First-Visit Welcome Screen (WELCOME.EXE)
+      const welModal = document.getElementById('welModal');
+      const welStageTitle = document.getElementById('welStageTitle');
+      const welStageDesc = document.getElementById('welStageDesc');
+      const welStageHint = document.getElementById('welStageHint');
+      const welStageWatermark = document.getElementById('welStageWatermark');
+      const welShowAlways = document.getElementById('welShowAlways');
+      const WEL_DEFAULT = {
+        title: '欢迎使用 LiNSO ARCHIVE 98',
+        desc: '欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。',
+        hint: '提示：请不要害怕让我们相遇的这个世界 ^^',
+        ico: '/img/win98/linso-app-icon.png'
+      };
+      const WEL_ITEMS = {
+        about: {
+          title: '认识本站与作者',
+          desc: '了解站长泠潇（Linso / linsovo）的自我介绍、正在做的事、技能树与联系方式，或者顺路翻一翻开篇碎碎念《LiNSO Starter Edition》。',
+          hint: '点击左侧此项，前往「关于我」页面 >>',
+          ico: '/img/win98/users-2.png'
+        },
+        friends: {
+          title: '连接到网上邻居',
+          desc: '想和同样热爱折腾的个人博客交换友链吗？打开「网上邻居向导」，一键复制本站友链信息，或填写你的站点资料直接生成申请邮件。',
+          hint: '点击左侧此项，打开「网上邻居向导」>>',
+          ico: '/img/win98/network-neighborhood.png'
+        },
+        discover: {
+          title: '探索 98 主题彩蛋',
+          desc: '整张桌面藏了不少 1998–2005 的小机关：双击标题栏打开 winver.exe 与 LINSO.VXD 蓝屏测试、点击徽章墙开关 CRT 显像管滤镜、把主窗最小化翻桌面图标，或在 Ctrl+K 搜索里输入 cmd / tada / bsod！',
+          hint: '点击左侧此项，立即体验 winver.exe >>',
+          ico: '/img/win98/win98-flag.png'
+        },
+        music: {
+          title: '开启千禧音乐电台',
+          desc: '右侧停靠着 Windows Media Player 6.4 播放器，精选 13 首 1999–2011 年代复古金曲（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E 等），支持切页自动续播与马赛克专辑封面。',
+          hint: '点击左侧此项，立即播放并定位到 WMP 6.4 >>',
+          ico: '/img/win98/wmp64-icon.png'
+        }
+      };
+      function renderWelcomeStage(info) {
+        if (!info) return;
+        if (welStageTitle) welStageTitle.textContent = info.title;
+        if (welStageDesc) welStageDesc.innerHTML = info.desc;
+        if (welStageHint) welStageHint.textContent = info.hint;
+        if (welStageWatermark) welStageWatermark.src = info.ico;
+      }
+      function openWelcome(playChime) {
+        if (!welModal) return;
+        renderWelcomeStage(WEL_DEFAULT);
+        welModal.querySelectorAll('.wel-item').forEach((b) => b.classList.remove('active'));
+        try {
+          if (welShowAlways) welShowAlways.checked = localStorage.getItem('w98-welcome-always') === '1';
+          localStorage.setItem('w98-welcome-seen', '1');
+        } catch (_) {}
+        if (playChime && window.Win98SFX && window.Win98SFX.chime) window.Win98SFX.chime();
+        welModal.classList.add('open');
+      }
+      function closeWelcome() {
+        if (welModal) welModal.classList.remove('open');
+      }
+      function maybeAutoOpenWelcome() {
+        try {
+          const seen = localStorage.getItem('w98-welcome-seen') === '1';
+          const always = localStorage.getItem('w98-welcome-always') === '1';
+          if (!seen || always) openWelcome(false);
+        } catch (_) {}
+      }
+      if (welModal) {
+        document.getElementById('welCloseTop').addEventListener('click', closeWelcome);
+        document.getElementById('welCloseBtn').addEventListener('click', closeWelcome);
+        welModal.addEventListener('click', (e) => { if (e.target === welModal) closeWelcome(); });
+        if (welShowAlways) {
+          welShowAlways.addEventListener('change', () => {
+            try {
+              if (welShowAlways.checked) localStorage.setItem('w98-welcome-always', '1');
+              else localStorage.removeItem('w98-welcome-always');
+            } catch (_) {}
+          });
+        }
+        const welNav = welModal.querySelector('.wel-nav');
+        if (welNav) {
+          welNav.addEventListener('mouseleave', () => {
+            welModal.querySelectorAll('.wel-item').forEach((b) => b.classList.remove('active'));
+            renderWelcomeStage(WEL_DEFAULT);
+          });
+        }
+        welModal.querySelectorAll('.wel-item[data-wel]').forEach((btn) => {
+          const k = btn.dataset.wel;
+          const activate = () => {
+            welModal.querySelectorAll('.wel-item').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderWelcomeStage(WEL_ITEMS[k]);
+          };
+          btn.addEventListener('mouseenter', activate);
+          btn.addEventListener('focus', activate);
+          btn.addEventListener('click', () => {
+            closeWelcome();
+            if (k === 'about') { location.href = '/about/'; return; }
+            if (k === 'friends') { openAddLink(); return; }
+            if (k === 'discover') { openWinver(); return; }
+            if (k === 'music') {
+              const dock = document.getElementById('wmpHomeDock');
+              if (dock && dock.scrollIntoView) dock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              const info = window.WMP64 && window.WMP64.getCurrentTrack ? window.WMP64.getCurrentTrack() : null;
+              const playBtn = document.getElementById('wmpPlay');
+              if (playBtn && (!info || !info.playing)) playBtn.click();
+            }
+          });
+        });
+        try {
+          if (sessionStorage.getItem('w98-booted') === '1') {
+            setTimeout(maybeAutoOpenWelcome, 260);
+          }
+        } catch (_) {}
+      }
+
       document.addEventListener('keydown', (e) => {
         if (sdEl.classList.contains('open')) { e.preventDefault(); closeSd(); return; }
         if (bsodEl.classList.contains('open')) {
@@ -1444,7 +1615,7 @@
           return;
         }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
-        if (e.key === 'Escape') { closeStartMenu(); hideCtx(); close(); closeSearch(); closeAddLink(); closeWinver(); closeQ(); closeReboot(); }
+        if (e.key === 'Escape') { closeStartMenu(); hideCtx(); close(); closeSearch(); closeAddLink(); closeWelcome(); closeWinver(); closeQ(); closeReboot(); }
       });
     })();
   </script>

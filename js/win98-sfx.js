@@ -95,19 +95,12 @@
     play('click', 0.90);
   }
 
-  // Classic PC Speaker BIOS POST Beep ("滴!") at 0.2s after page open (or on first gesture if autoplay blocked)
+  // Classic PC Speaker BIOS POST Beep ("滴!") at 0.2s after page open
   var beepPlayed = false;
-  function playPostBeep() {
-    if (beepPlayed) return;
+  function emitPostBeepOsc() {
+    if (beepPlayed || !ac || ac.state !== 'running') return;
+    beepPlayed = true;
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!ac) ac = new AC();
-      if (ac.state === 'suspended') {
-        ac.resume().catch(function () {});
-        if (ac.state === 'suspended') return;
-      }
-      beepPlayed = true;
       var now = ac.currentTime;
       var osc = ac.createOscillator();
       var g = ac.createGain();
@@ -120,6 +113,25 @@
       g.connect(ac.destination);
       osc.start(now);
       osc.stop(now + 0.14);
+    } catch (_) {}
+  }
+
+  function playPostBeep() {
+    if (beepPlayed) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === 'running') {
+        emitPostBeepOsc();
+      } else if (ac.state === 'suspended') {
+        var rp = ac.resume();
+        if (rp && rp.then) {
+          rp.then(function () {
+            if (ac && ac.state === 'running') emitPostBeepOsc();
+          }).catch(function () {});
+        }
+      }
     } catch (_) {}
   }
 
@@ -217,11 +229,11 @@
     var sm = target.getAttribute && target.getAttribute('data-sm');
     var act = target.getAttribute && target.getAttribute('data-act');
     if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
-    if (sm === 'winver' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
+    if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
     if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'menuLightSwitch' || id === 'darkmode') { play('restore', 0.58); return; }
-    if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel') {
+    if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {
       play('minimize', 0.56);
       return;
     }
