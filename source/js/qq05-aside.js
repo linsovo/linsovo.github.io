@@ -12,7 +12,7 @@
     card.innerHTML =
       '<div class="qq05-bar"><span>QQ 2005 · 个人资料</span><span class="qq05-online"><i></i>在线</span></div>' +
       '<div class="qq05-main">' +
-        '<div class="qq05-ava" title="2005 像素版 · 悬停穿越回 2026 高清原图"><img class="qq-ava-retro" src="/img/mayadajie-2005.png" alt="泠潇"><img class="qq-ava-hd" src="/img/mayadajie.jpg" alt="泠潇"></div>' +
+        '<div class="qq05-ava" title="2005 像素版 · 悬停穿越回 2026 高清原图"><img class="qq-ava-retro" src="/img/mayadajie-2005.png" alt="泠潇"><img class="qq-ava-hd" data-src="/img/mayadajie.jpg" alt="" style="visibility:hidden"></div>' +
         '<div style="min-width:0">' +
           '<div class="qq05-name-row">' +
             '<span class="qq05-name">泠潇</span>' +
@@ -40,6 +40,20 @@
         '<a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt="">GitHub</a>' +
         '<a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/network_televisons-0.png" alt="">B站</a>' +
       '</div>';
+
+    var avaWrap = card.querySelector('.qq05-ava');
+    var hdImg = card.querySelector('.qq-ava-hd');
+    if (avaWrap && hdImg) {
+      var loadHd = function () {
+        if (hdImg.getAttribute('src') || !hdImg.dataset.src) return;
+        hdImg.onload = function () { hdImg.style.visibility = ''; };
+        hdImg.src = hdImg.dataset.src;
+        if (hdImg.complete && hdImg.naturalWidth > 0) hdImg.style.visibility = '';
+      };
+      avaWrap.addEventListener('pointerenter', loadHd, { once: true });
+      avaWrap.addEventListener('focusin', loadHd, { once: true });
+      avaWrap.addEventListener('touchstart', loadHd, { once: true, passive: true });
+    }
   }
 
   function guardBusuanziSpinners() {
