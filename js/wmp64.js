@@ -6,22 +6,23 @@
   if (window.__WMP64_INIT__) return;
   window.__WMP64_INIT__ = true;
 
-  // ★ 已接入自定义域 Cloudflare R2 公开桶（13 首 1999–2011 复古精选 + 自动读取内嵌马赛克封面）
+  // ★ 已接入自定义域 Cloudflare R2 公开桶（13 首 1999–2011 复古精选 + 本地静态 48×48 像素封面）
   var R2 = 'https://r2.linsovo.com/music/';
+  var COV = '/img/covers/';
   var PLAYLIST = [
-    { title: 'First Love (1999)', artist: '宇多田光', url: R2 + '01-first-love.mp3', cover: '' },
-    { title: '勇气 (2000)', artist: '梁静茹', url: R2 + '02-yongqi.mp3', cover: '' },
-    { title: '绿光 (2001)', artist: '孙燕姿', url: R2 + '03-lvguang.mp3', cover: '' },
-    { title: 'No.1 (2002)', artist: 'BoA', url: R2 + '04-no1.mp3', cover: '' },
-    { title: 'Toxic (2003)', artist: 'Britney Spears', url: R2 + '05-toxic.mp3', cover: '' },
-    { title: 'Ring Ring Ring (2006)', artist: 'S.H.E', url: R2 + '06-ring-ring-ring.mp3', cover: '' },
-    { title: '거짓말（谎言） (2007)', artist: '빅뱅（BIGBANG）', url: R2 + '07-lies.mp3', cover: '' },
-    { title: '주문（咒文） (2008)', artist: '동방신기（东方神起）', url: R2 + '08-mirotic.mp3', cover: '' },
-    { title: 'Fearless (2008)', artist: 'Taylor Swift', url: R2 + '13-fearless.mp3', cover: '' },
-    { title: '소원을 말해봐（说出愿望吧） (2009)', artist: '소녀시대（少女时代）', url: R2 + '09-genie.mp3', cover: '' },
-    { title: 'Teenage Dream (2010)', artist: 'Katy Perry', url: R2 + '10-teenage-dream.mp3', cover: '' },
-    { title: 'STEP (2011)', artist: 'KARA', url: R2 + '11-step.mp3', cover: '' },
-    { title: 'We Found Love (2011)', artist: 'Rihanna', url: R2 + '12-we-found-love.mp3', cover: '' }
+    { title: 'First Love (1999)', artist: '宇多田光', url: R2 + '01-first-love.mp3', cover: COV + '01-first-love.png' },
+    { title: '勇气 (2000)', artist: '梁静茹', url: R2 + '02-yongqi.mp3', cover: COV + '02-yongqi.png' },
+    { title: '绿光 (2001)', artist: '孙燕姿', url: R2 + '03-lvguang.mp3', cover: COV + '03-lvguang.png' },
+    { title: 'No.1 (2002)', artist: 'BoA', url: R2 + '04-no1.mp3', cover: COV + '04-no1.png' },
+    { title: 'Toxic (2003)', artist: 'Britney Spears', url: R2 + '05-toxic.mp3', cover: COV + '05-toxic.png' },
+    { title: 'Ring Ring Ring (2006)', artist: 'S.H.E', url: R2 + '06-ring-ring-ring.mp3', cover: COV + '06-ring-ring-ring.png' },
+    { title: '거짓말（谎言） (2007)', artist: '빅뱅（BIGBANG）', url: R2 + '07-lies.mp3', cover: COV + '07-lies.png' },
+    { title: '주문（咒文） (2008)', artist: '동방신기（东方神起）', url: R2 + '08-mirotic.mp3', cover: COV + '08-mirotic.png' },
+    { title: 'Fearless (2008)', artist: 'Taylor Swift', url: R2 + '13-fearless.mp3', cover: COV + '13-fearless.png' },
+    { title: '소원을 말해봐（说出愿望吧） (2009)', artist: '소녀시대（少女时代）', url: R2 + '09-genie.mp3', cover: COV + '09-genie.png' },
+    { title: 'Teenage Dream (2010)', artist: 'Katy Perry', url: R2 + '10-teenage-dream.mp3', cover: COV + '10-teenage-dream.png' },
+    { title: 'STEP (2011)', artist: 'KARA', url: R2 + '11-step.mp3', cover: COV + '11-step.png' },
+    { title: 'We Found Love (2011)', artist: 'Rihanna', url: R2 + '12-we-found-love.mp3', cover: COV + '12-we-found-love.png' }
   ];
 
   var KEY = 'wmp64-state';
@@ -99,7 +100,7 @@
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.1" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.2" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -111,7 +112,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.1" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.2" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -176,7 +177,21 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.1" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.2" alt="CD">';
+      return;
+    }
+    // Pre-rendered local 48x48 covers: render directly to reuse browser disk cache across pages
+    if (coverUrl.indexOf('/img/covers/') === 0) {
+      var directImg = document.createElement('img');
+      directImg.src = coverUrl;
+      directImg.alt = 'Cover';
+      directImg.width = 48;
+      directImg.height = 48;
+      directImg.onerror = function () {
+        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.2" alt="CD">';
+      };
+      coverEl.innerHTML = '';
+      coverEl.appendChild(directImg);
       return;
     }
     var img = new Image();

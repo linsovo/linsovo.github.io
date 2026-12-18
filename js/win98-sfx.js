@@ -24,13 +24,30 @@
 
   var cache = {};
   function preload(key) {
-    if (cache[key]) return cache[key];
+    if (!FILES[key] || cache[key]) return cache[key];
     var a = new Audio(FILES[key]);
     a.preload = 'auto';
     cache[key] = a;
     return a;
   }
-  ['chime', 'chimeEnd', 'ding', 'minimize', 'restore', 'tada', 'error', 'shutdown', 'hdd', 'click'].forEach(preload);
+
+  var isHomePage = (location.pathname === '/' || location.pathname === '/index.html');
+
+  // Homepage only: preload lightweight UI SFX after load & during browser idle; subpages load on demand
+  if (isHomePage) {
+    var warmLightSfx = function () {
+      var run = function () {
+        ['chime', 'chimeEnd', 'ding', 'minimize', 'restore', 'tada'].forEach(preload);
+      };
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(run, { timeout: 3500 });
+      } else {
+        setTimeout(run, 1800);
+      }
+    };
+    if (document.readyState === 'complete') warmLightSfx();
+    else window.addEventListener('load', warmLightSfx, { once: true });
+  }
 
   var hddAudio = null;
   function stopHddBoot() {
@@ -184,7 +201,6 @@
 
   // Try BIOS POST beep 200ms after homepage opens (once per session)
   var logonKey = 'w98-logon-sfx-played';
-  var isHomePage = (location.pathname === '/' || location.pathname === '/index.html');
   if (isHomePage) {
     var alreadyBootedSfx = false;
     try { alreadyBootedSfx = sessionStorage.getItem(logonKey) === '1'; } catch (_) {}
@@ -275,9 +291,11 @@
     var id = target.id || '';
     var sm = target.getAttribute && target.getAttribute('data-sm');
     var act = target.getAttribute && target.getAttribute('data-act');
-    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
+    var wp = target.getAttribute && target.getAttribute('data-wp');
+    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'npMinBtn' || id === 'npMaxBtn' || id === 'npCloseBtn' || id === 'tbNotepadBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
     if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
     if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
+    if (wp) return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {
