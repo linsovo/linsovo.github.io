@@ -36,6 +36,7 @@ a, button, .menus_item, #rightside button, .search-dialog .search-close-button {
 .card-widget.card-info .avatar-img img,
 .search-dialog,
 .local-search-box--input,
+.local-search-input input,
 #rightside > div > button,
 #rightside > div > a,
 .tag-cloud-list a,
@@ -77,10 +78,16 @@ blockquote,
   text-shadow: none !important;
   font-family: var(--w98-font) !important;
 }
+#nav .site-page {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px !important;
+  border-radius: 0 !important;
+}
 #nav .site-page:hover {
   background: #c0c0c0 !important;
   color: #000080 !important;
-  padding: 3px 8px !important;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff !important;
 }
 #page-header #page-site-info,
@@ -305,16 +312,21 @@ blockquote,
 .search-dialog #local-search {
   padding: 14px 16px !important;
 }
-.search-dialog .local-search-box--input {
+.search-dialog .local-search-box--input,
+.search-dialog .local-search-input input {
+  width: 100% !important;
+  box-sizing: border-box !important;
   border: 2px inset #808080 !important;
   padding: 6px 10px !important;
   font-family: var(--w98-sans) !important;
 }
-[data-theme="dark"] .search-dialog .local-search-box--input {
+[data-theme="dark"] .search-dialog .local-search-box--input,
+[data-theme="dark"] .search-dialog .local-search-input input {
   background: #141414 !important;
   color: #eaeaea !important;
 }
-[data-theme="light"] .search-dialog .local-search-box--input {
+[data-theme="light"] .search-dialog .local-search-box--input,
+[data-theme="light"] .search-dialog .local-search-input input {
   background: #ffffff !important;
   color: #000000 !important;
 }

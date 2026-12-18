@@ -46,8 +46,8 @@ hexo.extend.filter.register('after_generate', function () {
   <link rel="icon" href="/img/favicon.png">
   <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
-  <link rel="stylesheet" href="/css/win98-home.css">
-  <link rel="stylesheet" href="/css/wmp64.css?v=2.2">
+  <link rel="stylesheet" href="/css/win98-home.css?v=2.3">
+  <link rel="stylesheet" href="/css/wmp64.css?v=2.3">
 </head>
 <body>
   <!-- Fast Win98 Welcome Login Splash (Plays once per browser session, ~1.1s, click/key to skip) -->
@@ -209,7 +209,7 @@ ${postArticlesHtml}
         <section class="w98-subwin" id="skillsBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/media_player-0.png" alt="">
+              <img src="/img/win98/monitor-win98.png" alt="">
               <span>系统属性</span>
             </span>
             <span class="w98-sw-meta">悬停查看熟练度</span>
@@ -715,8 +715,8 @@ ${postArticlesHtml}
   </div>
 
   <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="/js/win98-sfx.js?v=2.2"></script>
-  <script src="/js/wmp64.js?v=2.2"></script>
+  <script src="/js/win98-sfx.js?v=2.3"></script>
+  <script src="/js/wmp64.js?v=2.3"></script>
   <script>
     (function () {
       const root = document.documentElement;
@@ -1353,7 +1353,7 @@ ${postArticlesHtml}
             if (act === 'toggle') toggleMinWin();
             else if (act === 'search') { restoreWin(); openSearch(); }
             else if (act === 'winver') { restoreWin(); openWinver(); }
-            else if (act === 'light') toggleMode();
+            else if (act === 'light') { if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore(); toggleMode(); }
             else if (act === 'reboot') openReboot();
             else if (act === 'shutdown') document.getElementById('mainCloseBtn').click();
           });
@@ -1434,7 +1434,7 @@ ${postArticlesHtml}
             const act = item.dataset.act;
             hideCtx();
             if (act === 'refresh') location.reload();
-            else if (act === 'light') toggleMode();
+            else if (act === 'light') { if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore(); toggleMode(); }
             else if (act === 'crt') setCrt(!document.body.classList.contains('crt-on'));
             else if (act === 'winver') openWinver();
             else if (act === 'bsod') document.getElementById('wvBsodBtn').click();

@@ -214,7 +214,11 @@
     if (!target) return;
 
     var id = target.id || '';
+    var sm = target.getAttribute && target.getAttribute('data-sm');
+    var act = target.getAttribute && target.getAttribute('data-act');
     if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
+    if (sm === 'winver' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
+    if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'menuLightSwitch' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel') {

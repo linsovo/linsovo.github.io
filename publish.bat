@@ -29,7 +29,7 @@ if errorlevel 1 (
 echo.
 echo ============================================
 echo    完成！等 1-2 分钟后访问：
-echo    https://linsovo.github.io
+echo    https://linsovo.com
 echo ============================================
 echo.
 pause

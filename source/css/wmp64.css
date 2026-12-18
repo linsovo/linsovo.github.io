@@ -7,7 +7,9 @@
   right: 16px;
   bottom: 16px;
   z-index: 950;
-  width: 268px;
+  width: 276px;
+  box-sizing: border-box;
+  overflow: hidden;
   border: 2px outset #ffffff;
   background: #c0c0c0;
   color: #000000;
@@ -140,7 +142,7 @@
 }
 .wmp-vol-slider {
   -webkit-appearance: none; appearance: none;
-  width: 68px; height: 8px; padding: 0; margin: 0;
+  flex: 1 1 56px; min-width: 36px; max-width: 72px; width: auto; height: 8px; padding: 0; margin: 0;
   background: #141414; border: 2px inset #808080; outline: none; cursor: pointer;
 }
 [data-mode="light"] .wmp-vol-slider,
@@ -164,7 +166,7 @@
   background: #4a4a4a;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #777, inset -2px -2px #222;
 }
-.wmp-vol-pct { font-size: 10px; min-width: 26px; text-align: right; opacity: 0.8; }
+.wmp-vol-pct { font-size: 10px; min-width: 28px; flex: none; text-align: right; opacity: 0.8; }
 .wmp-btn {
   width: 26px; height: 22px; padding: 0; border: none; line-height: 1;
   box-sizing: border-box; flex: none;
@@ -187,5 +189,8 @@
 [data-theme="dark"] .wmp-note { color: #9a9a9a; }
 
 @media (max-width: 640px) {
-  .wmp-box { right: 8px; bottom: 8px; width: 236px; }
+  .wmp-box { right: 8px; bottom: 8px; width: min(264px, calc(100vw - 16px)); }
+  .wmp-box.wmp-docked { width: 100%; }
+  .wmp-ctrls { gap: 4px; }
+  .wmp-btn { width: 24px; height: 22px; }
 }

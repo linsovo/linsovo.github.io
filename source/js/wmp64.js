@@ -282,7 +282,18 @@
     document.addEventListener('keydown', onUnlock, true);
   }
 
+  var currentMetaHandler = null;
+  var loadSeq = 0;
+  var errStreak = 0;
+
   function loadTrack(idx, autoPlay, resumeSec) {
+    loadSeq++;
+    var seq = loadSeq;
+    if (currentMetaHandler) {
+      audio.removeEventListener('loadedmetadata', currentMetaHandler);
+      currentMetaHandler = null;
+    }
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
     state.idx = (idx + PLAYLIST.length) % PLAYLIST.length;
     var item = PLAYLIST[state.idx];
     trackEl.textContent = item.artist + ' - ' + item.title;
@@ -314,8 +325,11 @@
     }
     audio.src = item.url;
     noteEl.textContent = '正在加载音频...';
-    audio.addEventListener('loadedmetadata', function onMeta() {
+    currentMetaHandler = function onMeta() {
       audio.removeEventListener('loadedmetadata', onMeta);
+      if (currentMetaHandler === onMeta) currentMetaHandler = null;
+      if (seq !== loadSeq) return;
+      errStreak = 0;
       if (resumeSec && resumeSec > 0 && resumeSec < audio.duration) {
         audio.currentTime = resumeSec;
       }
@@ -323,17 +337,20 @@
       if (autoPlay) {
         audio.volume = 0;
         audio.play().then(function () {
+          if (seq !== loadSeq) return;
           fadeInAudio(DEFAULT_VOL, 1200);
           box.classList.add('playing');
           setPlayIcon(true);
           noteEl.textContent = '正在播放 · 切页自动续播';
         }).catch(function () {
+          if (seq !== loadSeq) return;
           armGestureResume(false);
         });
       } else {
         noteEl.textContent = '就绪 · 点击 ▶ 播放';
       }
-    });
+    };
+    audio.addEventListener('loadedmetadata', currentMetaHandler);
   }
 
   playBtn.addEventListener('click', function () {
@@ -409,6 +426,24 @@
     timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
   });
   audio.addEventListener('ended', function () { loadTrack(state.idx + 1, true, 0); });
+  audio.addEventListener('playing', function () { errStreak = 0; });
+  audio.addEventListener('error', function () {
+    if (!audio.getAttribute('src')) return;
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    var wasPlaying = box.classList.contains('playing');
+    box.classList.remove('playing');
+    setPlayIcon(false);
+    errStreak++;
+    if (errStreak < PLAYLIST.length && wasPlaying) {
+      noteEl.textContent = '音频加载失败，正在切下一首...';
+      var seqAtErr = loadSeq;
+      setTimeout(function () {
+        if (seqAtErr === loadSeq) loadTrack(state.idx + 1, true, 0);
+      }, 900);
+    } else {
+      noteEl.textContent = '音频加载失败 · 点击 ▶ 重试或切歌';
+    }
+  });
 
   window.addEventListener('pagehide', saveState);
   setInterval(function () { if (!audio.paused) saveState(); }, 1500);
