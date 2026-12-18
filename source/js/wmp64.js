@@ -88,12 +88,18 @@
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  var ICON_PREV = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="2" height="6"/><polygon points="9,2 4,5 9,8"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,1 9,5 2,9"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="2" height="8"/><rect x="6" y="1" width="2" height="8"/></svg>';
+  var ICON_STOP = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="6" height="6"/></svg>';
+  var ICON_NEXT = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,2 6,5 1,8"/><rect x="7" y="2" width="2" height="6"/></svg>';
+
   var box = document.createElement('aside');
   box.className = 'wmp-box';
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/media_player-0.png" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -110,13 +116,13 @@
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
         '<div class="wmp-btns">' +
-          '<button class="wmp-btn" id="wmpPrev" type="button" title="上一首">|&lt;</button>' +
-          '<button class="wmp-btn" id="wmpPlay" type="button" title="播放/暂停">▶</button>' +
-          '<button class="wmp-btn" id="wmpStop" type="button" title="停止">■</button>' +
-          '<button class="wmp-btn" id="wmpNext" type="button" title="下一首">&gt;|</button>' +
+          '<button class="wmp-btn" id="wmpPrev" type="button" title="上一首">' + ICON_PREV + '</button>' +
+          '<button class="wmp-btn" id="wmpPlay" type="button" title="播放/暂停">' + ICON_PLAY + '</button>' +
+          '<button class="wmp-btn" id="wmpStop" type="button" title="停止">' + ICON_STOP + '</button>' +
+          '<button class="wmp-btn" id="wmpNext" type="button" title="下一首">' + ICON_NEXT + '</button>' +
         '</div>' +
         '<div class="wmp-vol-wrap">' +
-          '<button class="wmp-btn" id="wmpMute" type="button" title="静音">' + (state.muted ? '🔇' : '🔊') + '</button>' +
+          '<button class="wmp-btn" id="wmpMute" type="button" title="静音">' + (state.muted ? '静' : '音') + '</button>' +
           '<input class="wmp-vol-slider" id="wmpVol" type="range" min="0" max="100" value="' + Math.round(DEFAULT_VOL * 100) + '" title="调节音量">' +
           '<span class="wmp-vol-pct" id="wmpVolPct">' + Math.round(DEFAULT_VOL * 100) + '%</span>' +
         '</div>' +
@@ -135,6 +141,9 @@
   var volSlider = box.querySelector('#wmpVol');
   var volPct = box.querySelector('#wmpVolPct');
   muteBtn.textContent = state.muted ? '静' : '音';
+  function setPlayIcon(isPlaying) {
+    playBtn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+  }
 
   function mount() {
     var dock = document.getElementById('wmpHomeDock');
@@ -258,7 +267,7 @@
         audio.play().then(function () {
           fadeInAudio(DEFAULT_VOL, 1000);
           box.classList.add('playing');
-          playBtn.textContent = '❚❚';
+          setPlayIcon(true);
           noteEl.textContent = '正在播放 · 切页自动续播';
           saveState();
         }).catch(function () {});
@@ -299,7 +308,7 @@
     if (!item.url) {
       audio.removeAttribute('src');
       box.classList.remove('playing');
-      playBtn.textContent = '▶';
+      setPlayIcon(false);
       noteEl.textContent = '待填入 R2 音频链接 (source/js/wmp64.js)';
       return;
     }
@@ -316,7 +325,7 @@
         audio.play().then(function () {
           fadeInAudio(DEFAULT_VOL, 1200);
           box.classList.add('playing');
-          playBtn.textContent = '❚❚';
+          setPlayIcon(true);
           noteEl.textContent = '正在播放 · 切页自动续播';
         }).catch(function () {
           armGestureResume(false);
@@ -338,7 +347,7 @@
       audio.play().then(function () {
         fadeInAudio(DEFAULT_VOL, 1200);
         box.classList.add('playing');
-        playBtn.textContent = '❚❚';
+        setPlayIcon(true);
         noteEl.textContent = '正在播放 · 切页自动续播';
         saveState();
       }).catch(function () {});
@@ -346,7 +355,7 @@
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
       audio.pause();
       box.classList.remove('playing');
-      playBtn.textContent = '▶';
+      setPlayIcon(false);
       noteEl.textContent = '已暂停';
       saveState();
     }
@@ -356,7 +365,7 @@
     audio.pause();
     audio.currentTime = 0;
     box.classList.remove('playing');
-    playBtn.textContent = '▶';
+    setPlayIcon(false);
     fillEl.style.width = '0%';
     noteEl.textContent = '已停止';
     saveState();
@@ -414,7 +423,7 @@
       audio.play().then(function () {
         fadeInAudio(DEFAULT_VOL, 1500);
         box.classList.add('playing');
-        playBtn.textContent = '❚❚';
+        setPlayIcon(true);
         noteEl.textContent = '正在随机播放 · 切页自动续播';
         saveState();
       }).catch(function () {
@@ -436,7 +445,7 @@
       if (!audio.paused) {
         audio.pause();
         box.classList.remove('playing');
-        playBtn.textContent = '▶';
+        setPlayIcon(false);
         noteEl.textContent = '已因系统异常暂停播放';
         saveState();
       }

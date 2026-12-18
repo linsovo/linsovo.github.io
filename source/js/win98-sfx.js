@@ -1,7 +1,7 @@
 /* ============================================================
    Authentic Windows 98 System Sound Effects Engine
-   - Startup / Popup / Ding / Error / Min / Restore / Recycle: Real Win98 MP3s
-   - Click: Soft, crisp IE5 / Explorer "START.WAV" tick ("啧"), never noisy
+   - Startup / IR Begin / Ding / Error / Min / Restore / Recycle / Tada / Shutdown: Real Win98 MP3s
+   - Click: Authentic Win98 / IE START.WAV ("啧"), zero-latency AudioBuffer + HTMLAudio fallback
    ============================================================ */
 (function () {
   if (window.Win98SFX) return;
@@ -9,14 +9,15 @@
   var BASE = '/audio/win98/';
   var FILES = {
     startup:  BASE + 'startup.mp3',
-    popup:    BASE + 'popup.mp3',
+    chime:    BASE + 'ir_begin.mp3',
     ding:     BASE + 'ding.mp3',
     error:    BASE + 'error.mp3',
     minimize: BASE + 'minimize.mp3',
     restore:  BASE + 'restore.mp3',
     recycle:  BASE + 'recycle.mp3',
     tada:     BASE + 'tada.mp3',
-    shutdown: BASE + 'shutdown.mp3'
+    shutdown: BASE + 'shutdown.mp3',
+    click:    BASE + 'start.wav'
   };
 
   var cache = {};
@@ -27,7 +28,7 @@
     cache[key] = a;
     return a;
   }
-  ['popup', 'ding', 'minimize', 'restore', 'tada', 'error', 'shutdown'].forEach(preload);
+  ['chime', 'ding', 'minimize', 'restore', 'tada', 'error', 'shutdown', 'click'].forEach(preload);
 
   function play(key, vol) {
     if (!FILES[key]) return;
@@ -38,35 +39,60 @@
     } catch (_) {}
   }
 
-  // Subtle, authentic IE5 / Win98 Explorer navigation "啧" tick (14ms, low volume)
+  // Authentic Win98 / IE START.WAV click ("啧") via Web Audio buffer (fallback to HTMLAudio)
   var ac = null;
+  var clickRawBuf = null;
+  var clickAudioBuf = null;
+  var clickDecoding = false;
+
+  if (window.fetch) {
+    fetch(FILES.click)
+      .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+      .then(function (buf) {
+        if (buf) clickRawBuf = buf;
+      })
+      .catch(function () {});
+  }
+
+  function ensureClickDecoded() {
+    if (clickAudioBuf || clickDecoding || !clickRawBuf || !ac) return;
+    clickDecoding = true;
+    try {
+      ac.decodeAudioData(
+        clickRawBuf.slice(0),
+        function (decoded) {
+          clickAudioBuf = decoded;
+          clickDecoding = false;
+        },
+        function () {
+          clickDecoding = false;
+        }
+      );
+    } catch (_) {
+      clickDecoding = false;
+    }
+  }
+
   function playSoftTick() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!ac) ac = new AC();
-      if (ac.state === 'suspended') ac.resume().catch(function () {});
-      var now = ac.currentTime;
-      var len = Math.floor(ac.sampleRate * 0.014);
-      var buf = ac.createBuffer(1, len, ac.sampleRate);
-      var d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) {
-        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+      if (AC) {
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(function () {});
+        ensureClickDecoded();
+        if (clickAudioBuf && ac.state === 'running') {
+          var src = ac.createBufferSource();
+          src.buffer = clickAudioBuf;
+          var g = ac.createGain();
+          g.gain.setValueAtTime(0.90, ac.currentTime);
+          src.connect(g);
+          g.connect(ac.destination);
+          src.start(0);
+          return;
+        }
       }
-      var src = ac.createBufferSource();
-      src.buffer = buf;
-      var bp = ac.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(2200, now);
-      bp.Q.setValueAtTime(1.8, now);
-      var g = ac.createGain();
-      g.gain.setValueAtTime(0.45, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
-      src.connect(bp);
-      bp.connect(g);
-      g.connect(ac.destination);
-      src.start(now);
     } catch (_) {}
+    play('click', 0.90);
   }
 
   // Classic PC Speaker BIOS POST Beep ("滴!") at 0.2s after page open (or on first gesture if autoplay blocked)
@@ -188,15 +214,11 @@
     if (!target) return;
 
     var id = target.id || '';
-    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
+    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'menuLightSwitch' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel') {
       play('minimize', 0.56);
-      return;
-    }
-    if (id === 'openSearchBtn' || id === 'menuSearchBtn' || id === 'openAddLinkBtn' || target.classList.contains('y2k-post')) {
-      play('popup', 0.78);
       return;
     }
     if (id === 'wvCleanMem') {
@@ -213,7 +235,8 @@
   window.Win98SFX = {
     play: play,
     click: playSoftTick,
-    popup: function () { play('popup', 0.78); },
+    chime: function () { play('chime', 0.62); },
+    popup: function () { play('chime', 0.62); },
     ding: function () { play('ding', 0.85); },
     error: function () { play('error', 0.95); },
     minimize: function () { play('minimize', 0.56); },

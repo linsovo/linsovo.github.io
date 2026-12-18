@@ -21,7 +21,7 @@ C:\Blog_v1\
 │   ├── about/ categories/ tags/ # 独立页（勿删，否则导航 404）
 │   ├── css/                   # win98-home.css / win98-subpages.css / wmp64.css
 │   ├── js/                    # wmp64.js（R2 音频与封面提取）/ win98-sfx.js（系统音效）
-│   ├── audio/win98/           # 9 条原版 Win95/98 系统音效（含经典 DING/TADA/CHORD/关机/回收站）
+│   ├── audio/win98/           # 10 条原版 Win95/98 系统音效（含经典 START/DING/TADA/CHORD/关机/回收站）
 │   ├── fonts/                 # oppo-sans/ + chill-bitmap/（cn-font-split 分片）
 │   └── img/                   # 像素自画像 favicon、CRT 程序图标、2005 抖动/高清双头像、win98 图标与 88×31 徽章
 └── public/ .deploy_git/       # 【禁止手改】构建与部署产物

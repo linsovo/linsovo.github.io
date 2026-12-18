@@ -1100,7 +1100,7 @@ inject:
       </style>
     - <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
     - <link rel="stylesheet" href="/css/win98-subpages.css">
-    - <link rel="stylesheet" href="/css/wmp64.css">
+    - <link rel="stylesheet" href="/css/wmp64.css?v=2.2">
     - |
       <script>
       (function () {
@@ -1139,8 +1139,8 @@ inject:
       </script>
   bottom:
     # - <script src="xxxx"></script>
-    - <script src="/js/win98-sfx.js"></script>
-    - <script src="/js/wmp64.js"></script>
+    - <script src="/js/win98-sfx.js?v=2.2"></script>
+    - <script src="/js/wmp64.js?v=2.2"></script>
     - <script src="/js/qq05-aside.js"></script>
 
 # CDN Settings
