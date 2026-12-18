@@ -1139,7 +1139,7 @@ inject:
       </script>
   bottom:
     # - <script src="xxxx"></script>
-    - <script src="/js/win98-sfx.js?v=2.4"></script>
+    - <script src="/js/win98-sfx.js?v=2.5"></script>
     - <script src="/js/wmp64.js?v=2.4"></script>
     - <script src="/js/qq05-aside.js?v=2.4"></script>
 
