@@ -408,6 +408,10 @@ blockquote,
 .search-dialog #local-search {
   padding: 14px 16px !important;
 }
+.search-dialog .search-result-list {
+  margin: 0 !important;
+  padding: 0 4px !important;
+}
 .search-dialog .local-search-box--input,
 .search-dialog .local-search-input input {
   width: 100% !important;

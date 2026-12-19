@@ -366,7 +366,11 @@
         }).catch(function (err) {
           if (seq !== loadSeq) return;
           if (err && err.name === 'AbortError') return;
-          armGestureResume(false);
+          if (err && err.name === 'NotAllowedError') {
+            armGestureResume(false);
+          } else if (!audio.error) {
+            noteEl.textContent = '音频加载失败 · 点击 ▶ 重试或切歌';
+          }
         });
       }
     }
@@ -430,6 +434,7 @@
   });
 
   box.querySelector('#wmpStop').addEventListener('click', function () {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
     audio.pause();
     audio.currentTime = 0;
     box.classList.remove('playing');
@@ -514,8 +519,10 @@
         setPlayIcon(true);
         noteEl.textContent = '正在随机播放 · 切页自动续播';
         saveState();
-      }).catch(function () {
-        armGestureResume(true);
+      }).catch(function (err) {
+        if (err && err.name === 'NotAllowedError') {
+          armGestureResume(true);
+        }
       });
     }
   }
