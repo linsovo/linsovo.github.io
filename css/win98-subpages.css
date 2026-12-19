@@ -376,12 +376,12 @@ blockquote,
   border-radius: 0 !important;
 }
 
-/* Butterfly Local Search Dialog -> Authentic Win98 Find Dialog (Hard Cut) */
+/* Butterfly Local Search Dialog -> Authentic Win98 Find Dialog (Hard Cut, Preserves animationend for closeSearch) */
 .search-dialog {
   padding: 0 !important;
   border: 2px outset #ffffff !important;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55) !important;
-  animation: none !important;
+  animation-duration: 1ms !important;
   transition: none !important;
 }
 [data-theme="dark"] .search-dialog {
@@ -410,6 +410,9 @@ blockquote,
 }
 .search-dialog .search-result-list {
   margin: 0 !important;
+  padding: 0 4px !important;
+}
+.search-dialog .search-result-stats {
   padding: 0 4px !important;
 }
 .search-dialog .local-search-box--input,
@@ -472,6 +475,7 @@ blockquote,
 /* Rightside Floating Buttons -> Win98 3D Raised Square Buttons (Dynamic Offset above WMP 6.4) */
 #rightside {
   bottom: 52px !important;
+  transition: transform 0.3s, opacity 0.3s !important;
 }
 body.wmp-floating-open #rightside {
   bottom: 200px !important;
