@@ -1111,7 +1111,8 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
 [data-mode="light"] .w98-taskbar {
   background: #c0c0c0; border-top-color: #ffffff; color: #000000;
 }
-.w98-tb-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.w98-tb-l { display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow: hidden; }
+.w98-start-btn { flex: none; }
 .w98-start-btn,
 .w98-task-item {
   height: 24px; padding: 0 9px; display: inline-flex; align-items: center; gap: 6px;
@@ -1119,6 +1120,7 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
   background: #3a3a3a; color: #eaeaea;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d;
 }
+.w98-task-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 [data-mode="light"] .w98-start-btn,
 [data-mode="light"] .w98-task-item {
   background: #c0c0c0; color: #000000;
@@ -1146,7 +1148,8 @@ body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
 /* Classic Win98 Desktop Icons (Shown When Main Window Is Minimized) */
 .w98-desktop-icons {
   position: fixed; top: 20px; left: 20px; z-index: 20;
-  display: none; flex-direction: column; gap: 14px;
+  max-height: calc(100vh - 52px);
+  display: none; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 12px 14px;
   user-select: none;
 }
 body.w98-minimized .w98-desktop-icons { display: flex; }
@@ -1229,7 +1232,7 @@ body.w98-minimized .w98-desktop-icons { display: flex; }
 }
 [data-mode="light"] .w98-sm-sep { border-top-color: #808080; border-bottom-color: #ffffff; }
 .w98-tray {
-  height: 24px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; flex: none;
   font-size: 12px;
   box-shadow: inset 1px 1px #111, inset -1px -1px #555;
   background: #222222;
@@ -1386,7 +1389,7 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
   top: 0;
   left: 0;
   right: 0;
-  bottom: 30px;
+  bottom: 32px;
   z-index: -1;
   display: none;
   pointer-events: none;
@@ -1446,10 +1449,10 @@ body.has-wallpaper .w98-dicon.selected span {
   left: 0 !important;
   transform: none !important;
   width: 100vw !important;
-  height: calc(100vh - 30px) !important;
+  height: calc(100vh - 32px) !important;
   box-shadow: none;
 }
-.w98-np-bar { cursor: move; user-select: none; }
+.w98-np-bar { cursor: move; user-select: none; touch-action: none; }
 .w98-notepad.np-max .w98-np-bar { cursor: var(--cur-arrow); }
 .w98-np-menubar {
   display: flex;
@@ -1589,7 +1592,8 @@ body.has-wallpaper .w98-dicon.selected span {
   .l-form { grid-template-columns: 1fr; }
   .y2k-tb-status { display: none; }
   .w98-menubar a { padding: 2px 6px; }
-  .w98-task-item { min-width: 0; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w98-task-item { min-width: 0; flex: 0 1 150px; padding: 0 6px; overflow: hidden; }
+  .w98-task-item.active { padding: 1px 5px 0 7px; }
 }
 
 @media (max-width: 980px) {
@@ -1597,6 +1601,8 @@ body.has-wallpaper .w98-dicon.selected span {
   .y2k-col-l { border-right: none; border-bottom: 1px dashed var(--line); }
   .qq08-drawer { position: static; width: auto; margin: 6px 8px; transform: none; display: none; }
   .qq08-card:hover .qq08-drawer, .qq08-card:focus-within .qq08-drawer { display: block; }
+  .qq08-hint { font-size: 0; }
+  .qq08-hint::after { content: '▾ 轻点查看详细资料'; font-size: 11px; }
 }
 
 /* ============================================================
@@ -1673,6 +1679,7 @@ body.has-wallpaper .w98-dicon.selected span {
 [data-skin="colorful"] .qq08-avatar { border: 2px inset #808080; background: #0b121c; }
 [data-skin="colorful"] .sk-bar-10 i.on { background: #1084d0; }
 [data-skin="colorful"] .y2k-dev-role { color: #38bdf8; }
+[data-skin="colorful"][data-mode="light"] .y2k-dev-role { color: #0055aa; }
 [data-skin="colorful"] .y2k-counter { border-color: #38bdf8; color: #4ade80; }
 
 [data-skin="colorful"][data-mode="dark"] {

@@ -185,7 +185,10 @@
 }
 .wmp-btn:hover { background: #000080 !important; color: #ffffff !important; }
 .wmp-btn:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
-.wmp-note { margin-top: 5px; font-size: 10.5px; color: #555; line-height: 1.35; }
+.wmp-note {
+  margin-top: 5px; font-size: 10.5px; color: #555; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 [data-mode="dark"] .wmp-note,
 [data-theme="dark"] .wmp-note { color: #9a9a9a; }
 
