@@ -205,7 +205,7 @@ hexo.extend.filter.register('after_generate', function () {
         <div class="qq08-bar">
           <span>QQ 2005 · 个人资料</span>
           <div class="qq08-bar-r">
-            <button class="qq08-nudge" id="qqNudgeBtn" type="button" title="给 2005 年的泠潇发送一个窗口抖动！" aria-label="发送窗口抖动"><img src="/img/win98/telephony-0.png?v=2.2.0" alt=""></button>
+            <button class="qq08-nudge" id="qqNudgeBtn" type="button" title="给 2005 年的泠潇发送一个窗口抖动！" aria-label="发送窗口抖动"><img src="/img/qq/nudge.png?v=2.2.0" alt=""></button>
             <span class="qq08-online" id="qqStatusToggle" title="点击切换 QQ 在线状态"><img class="qq08-st-ico" id="qqStatusDot" src="/img/qq/st-online.png?v=2.2.0" alt=""><span id="qqStatusTxt">在线</span></span>
           </div>
         </div>
@@ -243,7 +243,7 @@ hexo.extend.filter.register('after_generate', function () {
         <div class="qq08-foot">
           <a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt=""><span>邮箱</span></a>
           <a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png?v=2.2.0" alt=""><span>GitHub</span></a>
-          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/network_televisons-0.png" alt=""><span>B站 · 程泠潇Lab</span></a>
+          <a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/tvx_128-2.png?v=2.2.0" alt=""><span>B站 · 程泠潇Lab</span></a>
         </div>
       </aside>
     </header>
@@ -544,7 +544,7 @@ ${postArticlesHtml}
         <span class="y2k-sb-cell">浏览 <span class="y2k-counter" id="busuanzi_value_site_pv">--</span></span>
       </div>
       <div class="y2k-sb-group">
-        <span class="y2k-sb-cell" id="sbWinverTrigger" style="cursor:pointer" title="彩蛋：点击查看 winver">cout &lt;&lt; "Hello World!" &lt;&lt; endl; Commit?(Y/N) y_</span>
+        <span class="y2k-sb-cell" id="sbWinverTrigger" style="cursor:var(--cur-hand)" title="彩蛋：点击查看 winver">cout &lt;&lt; "Hello World!" &lt;&lt; endl; Commit?(Y/N) y_</span>
         <span class="y2k-sb-cell">© 2026 泠潇</span>
       </div>
     </footer>
@@ -1156,7 +1156,7 @@ ${postArticlesHtml}
           }, 90);
           document.body.classList.remove('w98-boot-pending');
           document.body.classList.add('w98-desktop-reveal');
-          setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 3160);
+          setTimeout(() => { document.body.classList.remove('w98-desktop-reveal'); }, 2150);
         };
         bootEl.addEventListener('pointerdown', stopPointer, true);
         bootEl.addEventListener('click', finishBoot);
@@ -1448,6 +1448,7 @@ ${postArticlesHtml}
         wvModal.classList.add('open');
       };
       const closeWinver = () => wvModal.classList.remove('open');
+      let bsodOpenedAt = 0;
       const closeBsod = () => bsodEl.classList.remove('open');
       document.getElementById('menuWinverBtn').addEventListener('click', openWinver);
       document.getElementById('sbWinverTrigger').addEventListener('click', openWinver);
@@ -1474,6 +1475,7 @@ ${postArticlesHtml}
         bsodEl.classList.remove('open');
         void bsodEl.offsetWidth;
         bsodEl.classList.add('open');
+        bsodOpenedAt = Date.now();
         playBsodSound();
       });
       bsodEl.addEventListener('click', closeBsod);
@@ -2963,6 +2965,7 @@ ${postArticlesHtml}
         if (bsodEl.classList.contains('open')) {
           e.preventDefault();
           e.stopPropagation();
+          if (Date.now() - bsodOpenedAt < 300) return;
           closeBsod();
           return;
         }

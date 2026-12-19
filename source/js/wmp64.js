@@ -94,6 +94,12 @@
   var ICON_PAUSE = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="2" height="6"/><rect x="6" y="2" width="2" height="6"/></svg>';
   var ICON_STOP = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="6" height="6"/></svg>';
   var ICON_NEXT = '<svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,2 6,5 1,8"/><rect x="7" y="2" width="2" height="6"/></svg>';
+  var ICON_LIST = '<svg width="9" height="8" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="2" width="9" height="1"/><rect x="1" y="3" width="7" height="1"/><rect x="2" y="4" width="5" height="1"/><rect x="3" y="5" width="3" height="1"/><rect x="4" y="6" width="1" height="1"/></svg>';
+  var ICON_LIST_OPEN = '<svg width="9" height="8" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="2" y="3" width="5" height="1"/><rect x="1" y="4" width="7" height="1"/><rect x="0" y="5" width="9" height="1"/></svg>';
+  var ICON_MIN = '<svg width="10" height="8" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="6" height="2"/></svg>';
+  var ICON_RESTORE = '<svg width="10" height="8" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="3" width="6" height="2"/><rect x="4" y="1" width="2" height="6"/></svg>';
+  var ICON_VOL_ON = '<img src="/img/win98/loudspeaker_rays-1.png?v=2.2.0" alt="音量">';
+  var ICON_VOL_OFF = '<img src="/img/win98/loudspeaker_muted-1.png?v=2.2.0" alt="静音">';
 
   var box = document.createElement('aside');
   box.className = 'wmp-box';
@@ -102,8 +108,8 @@
     '<div class="wmp-bar">' +
       '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.2.0" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<span class="wmp-bar-r">' +
-        '<button class="wmp-bar-btn" id="wmpListBtn" type="button" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)"><img src="/img/win98/multimedia-0.png?v=2.2.0" alt="歌单"></button>' +
-        '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
+        '<button class="wmp-bar-btn" id="wmpListBtn" type="button" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)" aria-label="展开或收起歌单">' + ICON_LIST + '</button>' +
+        '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开" aria-label="折叠或展开播放器">' + ICON_MIN + '</button>' +
       '</span>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -126,7 +132,7 @@
           '<button class="wmp-btn" id="wmpNext" type="button" title="下一首">' + ICON_NEXT + '</button>' +
         '</div>' +
         '<div class="wmp-vol-wrap">' +
-          '<button class="wmp-btn" id="wmpMute" type="button" title="静音">' + (state.muted ? '静' : '音') + '</button>' +
+          '<button class="wmp-btn wmp-ico-btn" id="wmpMute" type="button" title="静音" aria-label="静音">' + (state.muted ? ICON_VOL_OFF : ICON_VOL_ON) + '</button>' +
           '<input class="wmp-vol-slider" id="wmpVol" type="range" min="0" max="100" value="' + Math.round(DEFAULT_VOL * 100) + '" title="调节音量">' +
           '<span class="wmp-vol-pct" id="wmpVolPct">' + Math.round(DEFAULT_VOL * 100) + '%</span>' +
         '</div>' +
@@ -147,9 +153,17 @@
   var muteBtn = box.querySelector('#wmpMute');
   var volSlider = box.querySelector('#wmpVol');
   var volPct = box.querySelector('#wmpVolPct');
-  muteBtn.textContent = state.muted ? '静' : '音';
+  function setMuteIcon(isMuted) {
+    muteBtn.innerHTML = isMuted ? ICON_VOL_OFF : ICON_VOL_ON;
+    muteBtn.title = isMuted ? '取消静音' : '静音';
+    muteBtn.classList.toggle('active', !!isMuted);
+  }
+  setMuteIcon(state.muted);
   function setPlayIcon(isPlaying) {
     playBtn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+  }
+  function setMinIcon(isCollapsed) {
+    minBtn.innerHTML = isCollapsed ? ICON_RESTORE : ICON_MIN;
   }
 
   function renderPlaylist() {
@@ -207,13 +221,13 @@
     if (dock) {
       box.classList.add('wmp-docked');
       box.classList.remove('collapsed');
-      minBtn.textContent = '_';
+      setMinIcon(false);
       if (!dock.contains(box)) dock.appendChild(box);
     } else {
       box.classList.remove('wmp-docked');
       var shouldCollapse = state.collapsed !== false;
       box.classList.toggle('collapsed', shouldCollapse);
-      minBtn.textContent = shouldCollapse ? '+' : '_';
+      setMinIcon(shouldCollapse);
       if (!document.body.contains(box)) document.body.appendChild(box);
     }
     syncFloatingBodyClass();
@@ -500,7 +514,7 @@
   box.querySelector('#wmpNext').addEventListener('click', function () { loadTrack(state.idx + 1, true, 0); });
   muteBtn.addEventListener('click', function () {
     audio.muted = !audio.muted;
-    muteBtn.textContent = audio.muted ? '静' : '音';
+    setMuteIcon(audio.muted);
     emitTrack();
     saveState();
   });
@@ -509,7 +523,7 @@
     var v = Math.max(0, Math.min(100, Number(volSlider.value))) / 100;
     DEFAULT_VOL = v;
     audio.volume = v;
-    if (v > 0 && audio.muted) { audio.muted = false; muteBtn.textContent = '音'; }
+    if (v > 0 && audio.muted) { audio.muted = false; setMuteIcon(false); }
     volPct.textContent = Math.round(v * 100) + '%';
     emitTrack();
     saveState();
@@ -518,7 +532,7 @@
     listBtn.addEventListener('click', function () {
       if (box.classList.contains('collapsed')) {
         box.classList.remove('collapsed');
-        minBtn.textContent = '_';
+        setMinIcon(false);
         if (!box.classList.contains('wmp-docked')) state.collapsed = false;
         listEl.classList.add('open');
       } else {
@@ -526,6 +540,7 @@
       }
       var isOpen = listEl.classList.contains('open');
       listBtn.classList.toggle('active', isOpen);
+      listBtn.innerHTML = isOpen ? ICON_LIST_OPEN : ICON_LIST;
       syncFloatingBodyClass();
       if (isOpen) {
         var curRow = listEl.querySelector('.wmp-pl-item.active');
@@ -583,10 +598,11 @@
     }
     function applyToggle() {
       box.classList.toggle('collapsed', willCollapse);
-      minBtn.textContent = willCollapse ? '+' : '_';
+      setMinIcon(willCollapse);
       if (willCollapse && listEl && listBtn) {
         listEl.classList.remove('open');
         listBtn.classList.remove('active');
+        listBtn.innerHTML = ICON_LIST;
       }
       if (isFloating) state.collapsed = willCollapse;
       syncFloatingBodyClass();

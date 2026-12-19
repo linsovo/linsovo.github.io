@@ -374,7 +374,16 @@ blockquote,
 }
 .qq05-bar-l { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .qq05-bar-l img { width: 15px; height: 15px; image-rendering: pixelated; flex: none; display: block; border-radius: 0 !important; }
-.qq05-online { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; font-size: 11px; }
+.qq05-online {
+  height: 18px; padding: 0 5px; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 400; font-size: 11px; line-height: 1;
+  cursor: var(--w98-cur-hand); user-select: none; flex: none;
+}
+.qq05-online:hover { background: rgba(255, 255, 255, 0.28); border-color: #fde047; }
+.qq05-online:active { transform: translateY(1px); }
 .qq05-st-ico { width: 12px; height: 12px; image-rendering: pixelated; display: block; flex: none; border-radius: 0 !important; }
 .qq05-main {
   display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px;
@@ -422,7 +431,7 @@ blockquote,
   background: #ece9d8; color: #000000 !important; border-color: #808080;
   box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
 }
-.qq05-foot a img { width: 12px; height: 12px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
+.qq05-foot a img { width: 16px; height: 16px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
 .qq05-foot a:hover {
   background: #000080 !important; color: #ffffff !important; border-color: #6699ff !important;
   outline: 1px dotted #ffff00; outline-offset: -3px;

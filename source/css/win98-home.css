@@ -215,17 +215,21 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   font-size: 11.5px; color: #eef8fa; font-weight: 700;
 }
 .qq08-bar-r { display: inline-flex; align-items: center; gap: 4px; flex: none; }
-.qq08-nudge {
-  width: 19px; height: 17px; padding: 0;
+.qq08-nudge,
+.qq08-online {
+  height: 18px; box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  cursor: var(--cur-hand); flex: none;
+  cursor: var(--cur-hand); flex: none; user-select: none;
 }
-.qq08-nudge:hover { background: rgba(255, 255, 255, 0.28); border-color: #fde047; }
-.qq08-nudge:active { transform: translateY(1px); }
-.qq08-nudge img { width: 13px; height: 13px; object-fit: contain; display: block; pointer-events: none; }
-.qq08-online { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; font-size: 11px; }
+.qq08-nudge:hover,
+.qq08-online:hover { background: rgba(255, 255, 255, 0.28); border-color: #fde047; }
+.qq08-nudge:active,
+.qq08-online:active { transform: translateY(1px); }
+.qq08-nudge { width: 20px; padding: 0; }
+.qq08-nudge img { width: 16px; height: 16px; object-fit: contain; display: block; pointer-events: none; }
+.qq08-online { gap: 4px; padding: 0 5px; font-weight: 500; font-size: 11px; line-height: 1; }
 .qq08-st-ico { width: 12px; height: 12px; image-rendering: pixelated; display: block; flex: none; }
 @keyframes w98NudgeShake {
   0%, 100% { transform: translate(0, 0); }
@@ -324,7 +328,7 @@ button { font-family: var(--font); color: inherit; background: none; border: non
   box-shadow: inset 1px 1px 0 rgba(255,255,255,.16), inset -1px -1px 0 rgba(0,0,0,.75);
   transition: transform 0.12s steps(2, end);
 }
-.qq08-foot a img { width: 13px; height: 13px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
+.qq08-foot a img { width: 16px; height: 16px; image-rendering: pixelated; flex: none; transition: transform 0.12s steps(2, end); }
 .qq08-foot a:hover {
   background: #000080; border-color: #6699ff; color: #ffffff;
   outline: 1px dotted #ffff00; outline-offset: -3px;
@@ -994,7 +998,7 @@ button { font-family: var(--font); color: inherit; background: none; border: non
 }
 .w98-boot-skip:hover { background: #1084d0; outline: 1px dotted #ffff00; outline-offset: -3px; }
 
-/* Staggered Outside-In Win98 Hard-Paint Window Reveal (~3.0s, Zero Fade/Gradient) */
+/* Top-to-Bottom Row-by-Row Win98 Hard-Paint Window Reveal (~2.0s, Zero Fade/Gradient) */
 body.w98-boot-pending .w98-taskbar,
 body.w98-boot-pending .y2k-frame,
 body.w98-boot-pending .y2k-hero > div,
@@ -1010,20 +1014,20 @@ body.w98-desktop-reveal .qq08-card,
 body.w98-desktop-reveal .w98-subwin,
 body.w98-desktop-reveal #wmpHomeDock {
   visibility: hidden;
-  animation: w98HardPaint 0.13s steps(3, end) forwards;
+  animation: w98HardPaint 0.16s steps(4, end) forwards;
 }
-/* Main outer window & taskbar first, then inner sub-windows one by one (~3.0s total) */
-body.w98-desktop-reveal .w98-taskbar { animation-delay: 40ms; }
+/* Taskbar first (fast), then outer window & row-by-row top-to-bottom (~2.0s total) */
+body.w98-desktop-reveal .w98-taskbar { animation: w98HardPaint 0.08s steps(3, end) 20ms forwards; }
 body.w98-desktop-reveal .y2k-frame { animation-delay: 80ms; }
-body.w98-desktop-reveal .y2k-hero > div { animation-delay: 420ms; }
-body.w98-desktop-reveal .qq08-card { animation-delay: 720ms; }
-body.w98-desktop-reveal #postsBlock { animation-delay: 1020ms; }
-body.w98-desktop-reveal #devicesBlock { animation-delay: 1340ms; }
-body.w98-desktop-reveal #skillsBlock { animation-delay: 1660ms; }
-body.w98-desktop-reveal #friendsBlock { animation-delay: 1980ms; }
-body.w98-desktop-reveal #wmpHomeDock { animation-delay: 2280ms; }
-body.w98-desktop-reveal #clockBlock { animation-delay: 2580ms; }
-body.w98-desktop-reveal #badgesBlock { animation-delay: 2860ms; }
+body.w98-desktop-reveal .y2k-hero > div { animation-delay: 300ms; }
+body.w98-desktop-reveal .qq08-card { animation-delay: 360ms; }
+body.w98-desktop-reveal #postsBlock { animation-delay: 700ms; }
+body.w98-desktop-reveal #devicesBlock { animation-delay: 760ms; }
+body.w98-desktop-reveal #skillsBlock { animation-delay: 1120ms; }
+body.w98-desktop-reveal #friendsBlock { animation-delay: 1180ms; }
+body.w98-desktop-reveal #clockBlock { animation-delay: 1540ms; }
+body.w98-desktop-reveal #wmpHomeDock { animation-delay: 1600ms; }
+body.w98-desktop-reveal #badgesBlock { animation-delay: 1800ms; }
 @keyframes w98HardPaint {
   0% { visibility: visible; clip-path: inset(0 0 100% 0); }
   100% { visibility: visible; clip-path: inset(0 0 0 0); }
@@ -1773,10 +1777,6 @@ body.has-wallpaper .w98-dicon.selected span {
 .w98-ctx-subwrap.flip-left > .w98-ctx-submenu { left: auto; right: calc(100% - 2px); }
 .w98-ctx-submenu .w98-ctx-item { justify-content: flex-start; gap: 6px; padding: 4px 10px 4px 8px; }
 .w98-wp-chk { display: inline-block; width: 12px; text-align: center; font-weight: 700; flex: none; }
-
-/* QQ 2005 Clickable Status Toggle */
-.qq08-online { cursor: var(--cur-hand); padding: 1px 4px; }
-.qq08-online:hover { background: rgba(255, 255, 255, 0.18); }
 
 /* Win98 Safe-to-Turn-Off Shutdown Screen */
 .w98-shutdown {

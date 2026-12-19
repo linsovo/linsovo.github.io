@@ -47,7 +47,8 @@
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-hand, var(--w98-cur-hand, pointer)); flex: none;
 }
-.wmp-bar-btn img { width: 11px; height: 11px; object-fit: contain; display: block; pointer-events: none; image-rendering: auto; }
+.wmp-bar-btn svg,
+.wmp-min-btn svg { width: auto; height: 8px; fill: currentColor; display: block; flex: none; pointer-events: none; }
 .wmp-bar-btn:active,
 .wmp-bar-btn.active,
 .wmp-min-btn:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
@@ -184,13 +185,20 @@
 .wmp-btn svg {
   width: 10px; height: 10px; fill: currentColor; display: block; flex: none; pointer-events: none;
 }
+.wmp-btn img {
+  width: 16px; height: 16px; image-rendering: pixelated; display: block; flex: none; pointer-events: none;
+}
 [data-mode="dark"] .wmp-btn,
 [data-theme="dark"] .wmp-btn {
   background: #3a3a3a; color: #eaeaea;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d;
 }
 .wmp-btn:hover { background: #000080 !important; color: #ffffff !important; }
-.wmp-btn:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
+.wmp-btn:active,
+.wmp-btn.active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
+.wmp-btn.active { background: #e4e1d8; }
+[data-mode="dark"] .wmp-btn.active,
+[data-theme="dark"] .wmp-btn.active { background: #262626; box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #666; }
 .wmp-note {
   margin-top: 5px; font-size: 10.5px; color: #555; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
