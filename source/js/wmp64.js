@@ -100,8 +100,11 @@
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.4" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
-      '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.2.0" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-r">' +
+        '<button class="wmp-bar-btn" id="wmpListBtn" type="button" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)"><img src="/img/win98/multimedia-0.png?v=2.2.0" alt="歌单"></button>' +
+        '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
+      '</span>' +
     '</div>' +
     '<div class="wmp-body">' +
       '<div class="wmp-top-row">' +
@@ -112,7 +115,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -129,6 +132,7 @@
         '</div>' +
       '</div>' +
       '<div class="wmp-note" id="wmpNote">就绪 · 点击 ▶ 播放</div>' +
+      '<div class="wmp-playlist" id="wmpPlaylist" role="listbox" aria-label="千禧金曲播放列表"></div>' +
     '</div>';
 
   var trackEl = box.querySelector('#wmpTrack');
@@ -137,6 +141,8 @@
   var fillEl = box.querySelector('#wmpFill');
   var playBtn = box.querySelector('#wmpPlay');
   var noteEl = box.querySelector('#wmpNote');
+  var listBtn = box.querySelector('#wmpListBtn');
+  var listEl = box.querySelector('#wmpPlaylist');
   var minBtn = box.querySelector('#wmpMinBtn');
   var muteBtn = box.querySelector('#wmpMute');
   var volSlider = box.querySelector('#wmpVol');
@@ -146,14 +152,54 @@
     playBtn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
   }
 
+  function renderPlaylist() {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    PLAYLIST.forEach(function (it, i) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'wmp-pl-item' + (i === state.idx ? ' active' : '');
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', i === state.idx ? 'true' : 'false');
+      row.dataset.wmpIdx = String(i);
+      var num = (i + 1 < 10 ? '0' : '') + (i + 1);
+      var idxSpan = document.createElement('span');
+      idxSpan.className = 'wmp-pl-num';
+      idxSpan.textContent = i === state.idx ? '▶' : num;
+      var txtSpan = document.createElement('span');
+      txtSpan.className = 'wmp-pl-txt';
+      txtSpan.textContent = it.artist + ' - ' + it.title;
+      row.appendChild(idxSpan);
+      row.appendChild(txtSpan);
+      row.addEventListener('click', function () {
+        loadTrack(i, true, 0);
+      });
+      listEl.appendChild(row);
+    });
+  }
+  function syncPlaylistActive() {
+    if (!listEl) return;
+    var rows = listEl.querySelectorAll('.wmp-pl-item');
+    rows.forEach(function (row, i) {
+      var isCur = i === state.idx;
+      row.classList.toggle('active', isCur);
+      row.setAttribute('aria-selected', isCur ? 'true' : 'false');
+      var numEl = row.querySelector('.wmp-pl-num');
+      if (numEl) numEl.textContent = isCur ? '▶' : ((i + 1 < 10 ? '0' : '') + (i + 1));
+    });
+  }
+  renderPlaylist();
+
   function syncFloatingBodyClass() {
     if (box.classList.contains('wmp-docked')) {
-      document.body.classList.remove('wmp-floating-open', 'wmp-floating-collapsed');
+      document.body.classList.remove('wmp-floating-open', 'wmp-floating-collapsed', 'wmp-playlist-open');
       return;
     }
     var isCollapsed = box.classList.contains('collapsed');
+    var isListOpen = !isCollapsed && !!(listEl && listEl.classList.contains('open'));
     document.body.classList.toggle('wmp-floating-collapsed', isCollapsed);
     document.body.classList.toggle('wmp-floating-open', !isCollapsed);
+    document.body.classList.toggle('wmp-playlist-open', isListOpen);
   }
 
   function mount() {
@@ -177,7 +223,7 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD">';
       return;
     }
     // Pre-rendered local 48x48 covers: render directly to reuse browser disk cache across pages
@@ -188,7 +234,7 @@
       directImg.width = 48;
       directImg.height = 48;
       directImg.onerror = function () {
-        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD">';
+        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD">';
       };
       coverEl.innerHTML = '';
       coverEl.appendChild(directImg);
@@ -267,7 +313,13 @@
   function emitTrack() {
     var item = PLAYLIST[state.idx];
     window.dispatchEvent(new CustomEvent('wmp64:trackChange', {
-      detail: { label: item.artist + ' - ' + item.title, playing: !audio.paused && !audio.ended }
+      detail: {
+        idx: state.idx,
+        label: item.artist + ' - ' + item.title,
+        playing: !audio.paused && !audio.ended,
+        muted: !!audio.muted,
+        volume: DEFAULT_VOL
+      }
     }));
   }
 
@@ -323,6 +375,7 @@
     state.idx = (idx + PLAYLIST.length) % PLAYLIST.length;
     var item = PLAYLIST[state.idx];
     trackEl.textContent = item.artist + ' - ' + item.title;
+    syncPlaylistActive();
     emitTrack();
     if (item.cover) {
       renderMosaicCover(item.cover);
@@ -448,6 +501,7 @@
   muteBtn.addEventListener('click', function () {
     audio.muted = !audio.muted;
     muteBtn.textContent = audio.muted ? '静' : '音';
+    emitTrack();
     saveState();
   });
   volSlider.addEventListener('input', function () {
@@ -457,18 +511,99 @@
     audio.volume = v;
     if (v > 0 && audio.muted) { audio.muted = false; muteBtn.textContent = '音'; }
     volPct.textContent = Math.round(v * 100) + '%';
+    emitTrack();
     saveState();
   });
+  if (listBtn && listEl) {
+    listBtn.addEventListener('click', function () {
+      if (box.classList.contains('collapsed')) {
+        box.classList.remove('collapsed');
+        minBtn.textContent = '_';
+        if (!box.classList.contains('wmp-docked')) state.collapsed = false;
+        listEl.classList.add('open');
+      } else {
+        listEl.classList.toggle('open');
+      }
+      var isOpen = listEl.classList.contains('open');
+      listBtn.classList.toggle('active', isOpen);
+      syncFloatingBodyClass();
+      if (isOpen) {
+        var curRow = listEl.querySelector('.wmp-pl-item.active');
+        if (curRow && curRow.scrollIntoView) curRow.scrollIntoView({ block: 'nearest' });
+      }
+      if (window.Win98SFX && window.Win98SFX.click) window.Win98SFX.click();
+      saveState();
+    });
+  }
+  var wmpBarEl = box.querySelector('.wmp-bar');
+  var wmpAnimEl = null;
+  var wmpAnimTimer = null;
+  var wmpAnimDone = null;
+  function animateWmpBar(fromRect, toRect, onDone) {
+    if (wmpAnimTimer) { clearInterval(wmpAnimTimer); wmpAnimTimer = null; }
+    if (wmpAnimDone) { var prev = wmpAnimDone; wmpAnimDone = null; prev(); }
+    if (!fromRect || !toRect || fromRect.width <= 0 || toRect.width <= 0) { if (onDone) onDone(); return; }
+    if (!wmpAnimEl) {
+      wmpAnimEl = document.createElement('div');
+      wmpAnimEl.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;background:#000;border:1px solid #808080;display:none';
+      document.body.appendChild(wmpAnimEl);
+    }
+    wmpAnimDone = onDone || null;
+    var steps = 9, step = 0;
+    function paint(t) {
+      wmpAnimEl.style.left = Math.round(fromRect.left + (toRect.left - fromRect.left) * t) + 'px';
+      wmpAnimEl.style.top = Math.round(fromRect.top + (toRect.top - fromRect.top) * t) + 'px';
+      wmpAnimEl.style.width = Math.max(24, Math.round(fromRect.width + (toRect.width - fromRect.width) * t)) + 'px';
+      wmpAnimEl.style.height = Math.max(18, Math.round(fromRect.height + (toRect.height - fromRect.height) * t)) + 'px';
+    }
+    wmpAnimEl.style.display = 'block';
+    paint(0);
+    wmpAnimTimer = setInterval(function () {
+      step++;
+      if (step >= steps) {
+        clearInterval(wmpAnimTimer);
+        wmpAnimTimer = null;
+        wmpAnimEl.style.display = 'none';
+        var cb = wmpAnimDone;
+        wmpAnimDone = null;
+        if (cb) cb();
+        return;
+      }
+      paint(step / steps);
+    }, 24);
+  }
+
   minBtn.addEventListener('click', function () {
-    var c = box.classList.toggle('collapsed');
-    minBtn.textContent = c ? '+' : '_';
-    if (!box.classList.contains('wmp-docked')) state.collapsed = c;
-    syncFloatingBodyClass();
+    var willCollapse = !box.classList.contains('collapsed');
+    var isFloating = !box.classList.contains('wmp-docked');
+    var fromRect = (isFloating && wmpBarEl) ? wmpBarEl.getBoundingClientRect() : null;
     if (window.Win98SFX) {
-      if (c) window.Win98SFX.minimize();
+      if (willCollapse) window.Win98SFX.minimize();
       else window.Win98SFX.restore();
     }
-    saveState();
+    function applyToggle() {
+      box.classList.toggle('collapsed', willCollapse);
+      minBtn.textContent = willCollapse ? '+' : '_';
+      if (willCollapse && listEl && listBtn) {
+        listEl.classList.remove('open');
+        listBtn.classList.remove('active');
+      }
+      if (isFloating) state.collapsed = willCollapse;
+      syncFloatingBodyClass();
+      saveState();
+    }
+    if (isFloating && fromRect && wmpBarEl) {
+      applyToggle();
+      var toRect = wmpBarEl.getBoundingClientRect();
+      if (Math.abs(toRect.top - fromRect.top) > 4 || Math.abs(toRect.width - fromRect.width) > 4) {
+        box.style.visibility = 'hidden';
+        animateWmpBar(fromRect, toRect, function () {
+          box.style.visibility = '';
+        });
+      }
+    } else {
+      applyToggle();
+    }
   });
   box.querySelector('#wmpSeek').addEventListener('click', function (e) {
     if (!isFinite(audio.duration) || audio.duration <= 0) return;
@@ -533,7 +668,34 @@
   window.WMP64 = {
     getCurrentTrack: function () {
       var item = PLAYLIST[state.idx];
-      return { label: item.artist + ' - ' + item.title, playing: !audio.paused && !audio.ended };
+      return {
+        idx: state.idx,
+        label: item.artist + ' - ' + item.title,
+        playing: !audio.paused && !audio.ended,
+        muted: !!audio.muted,
+        volume: DEFAULT_VOL
+      };
+    },
+    togglePlay: function () {
+      playBtn.click();
+    },
+    toggleMute: function () {
+      muteBtn.click();
+      return !!audio.muted;
+    },
+    isMuted: function () {
+      return !!audio.muted;
+    },
+    getVolume: function () {
+      return DEFAULT_VOL;
+    },
+    getPlaylist: function () {
+      return PLAYLIST.map(function (it, i) {
+        return { idx: i, artist: it.artist, title: it.title };
+      });
+    },
+    playIndex: function (i) {
+      loadTrack(Number(i) || 0, true, 0);
     },
     pause: function () {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }

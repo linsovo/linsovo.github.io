@@ -297,11 +297,11 @@
     var sm = target.getAttribute && target.getAttribute('data-sm');
     var act = target.getAttribute && target.getAttribute('data-act');
     var wp = target.getAttribute && target.getAttribute('data-wp');
-    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'npMinBtn' || id === 'npMaxBtn' || id === 'npCloseBtn' || id === 'tbNotepadBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
-    if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
-    if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
+    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'wmpListBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'npMinBtn' || id === 'npMaxBtn' || id === 'npCloseBtn' || id === 'tbNotepadBtn' || id === 'rcMinBtn' || id === 'rcMaxBtn' || id === 'rcCloseBtn' || id === 'rcEmptyBtn' || id === 'rcRestoreBtn' || id === 'tbRecycleBtn' || id === 'dosMinBtn' || id === 'dosMaxBtn' || id === 'dosCloseBtn' || id === 'tbDosBtn' || id === 'trayVol' || id === 'qqNudgeBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
+    if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle' || sm === 'dos' || sm === 'screensaver') return;
+    if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt' || act === 'screensaver') return;
     if (wp) return;
-    if (target.classList && target.classList.contains('w98-np-mitem')) return;
+    if (target.classList && (target.classList.contains('w98-np-mitem') || target.classList.contains('w98-card-min'))) return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {
