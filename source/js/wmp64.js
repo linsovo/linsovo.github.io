@@ -45,9 +45,10 @@
   if (state.idx < 0 || state.idx >= PLAYLIST.length) state.idx = 0;
 
   var audio = new Audio();
-  audio.preload = 'metadata';
+  audio.preload = 'none';
   audio.muted = !!state.muted;
   audio.volume = 0;
+  var pendingResumeSec = 0;
 
   var fadeTimer = null;
   function fadeInAudio(targetVol, durationMs) {
@@ -108,8 +109,8 @@
     '<div class="wmp-bar">' +
       '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.2.0" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<span class="wmp-bar-r">' +
-        '<button class="wmp-bar-btn" id="wmpListBtn" type="button" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)" aria-label="展开或收起歌单">' + ICON_LIST + '</button>' +
-        '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开" aria-label="折叠或展开播放器">' + ICON_MIN + '</button>' +
+        '<button class="wmp-bar-btn" id="wmpListBtn" type="button" data-sfx="custom" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)" aria-label="展开或收起歌单">' + ICON_LIST + '</button>' +
+        '<button class="wmp-min-btn" id="wmpMinBtn" type="button" data-sfx="custom" title="折叠/展开" aria-label="折叠或展开播放器">' + ICON_MIN + '</button>' +
       '</span>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -354,7 +355,12 @@
         return;
       }
       cleanup();
-      if (audio.paused && audio.src) {
+      var item = PLAYLIST[state.idx];
+      if (audio.paused && item && item.url) {
+        if (!audio.getAttribute('src')) {
+          audio.src = item.url;
+          audio.load();
+        }
         audio.volume = 0;
         audio.play().then(function () {
           fadeInAudio(DEFAULT_VOL, 1000);
@@ -410,12 +416,26 @@
     fillEl.style.width = '0%';
     timeEl.textContent = '00:00 / 00:00';
     if (!item.url) {
+      pendingResumeSec = 0;
       audio.removeAttribute('src');
       box.classList.remove('playing');
       setPlayIcon(false);
       noteEl.textContent = '待填入 R2 音频链接 (source/js/wmp64.js)';
       return;
     }
+    if (!autoPlay) {
+      pendingResumeSec = (resumeSec && resumeSec > 0) ? resumeSec : 0;
+      if (audio.getAttribute('src')) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      }
+      box.classList.remove('playing');
+      setPlayIcon(false);
+      noteEl.textContent = '就绪 · 点击 ▶ 播放';
+      return;
+    }
+    pendingResumeSec = 0;
     audio.src = item.url;
     noteEl.textContent = '正在加载音频...';
     var playNow = !!(autoPlay && (!resumeSec || resumeSec <= 0));
@@ -473,7 +493,18 @@
         errStreak = 0;
         audio.src = item.url;
         audio.load();
-        noteEl.textContent = '正在重新加载音频...';
+        noteEl.textContent = '正在加载音频...';
+        if (pendingResumeSec > 0) {
+          var seekTarget = pendingResumeSec;
+          pendingResumeSec = 0;
+          var onMetaSeek = function () {
+            audio.removeEventListener('loadedmetadata', onMetaSeek);
+            if (isFinite(audio.duration) && seekTarget < audio.duration) {
+              audio.currentTime = seekTarget;
+            }
+          };
+          audio.addEventListener('loadedmetadata', onMetaSeek);
+        }
       }
       audio.volume = 0;
       audio.play().then(function () {
@@ -502,6 +533,7 @@
 
   box.querySelector('#wmpStop').addEventListener('click', function () {
     if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    pendingResumeSec = 0;
     audio.pause();
     audio.currentTime = 0;
     box.classList.remove('playing');
@@ -662,7 +694,12 @@
       noteEl.textContent = '等待 Win98 开机音乐播完...';
       return;
     }
-    if (audio.paused && audio.src) {
+    var item = PLAYLIST[state.idx];
+    if (audio.paused && item && item.url) {
+      if (!audio.getAttribute('src')) {
+        audio.src = item.url;
+        audio.load();
+      }
       audio.volume = 0;
       audio.play().then(function () {
         fadeInAudio(DEFAULT_VOL, 1500);

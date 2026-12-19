@@ -289,31 +289,28 @@
     }
   }
 
+  var SFX_PRESETS = {
+    minimize: ['minimize', 0.56],
+    restore:  ['restore', 0.58],
+    recycle:  ['recycle', 0.84],
+    ding:     ['ding', 0.85],
+    chime:    ['chime', 0.62],
+    tada:     ['tada', 0.75],
+    error:    ['error', 0.95]
+  };
+
   document.addEventListener('pointerdown', function (e) {
-    var target = e.target && e.target.closest && e.target.closest('a, button, .y2k-post, .dm-box, .menus_item, #rightside button');
+    var target = e.target && e.target.closest && e.target.closest('a, button, .y2k-post, .dm-box, .menus_item, #rightside button, [data-sfx]');
     if (!target) return;
 
-    var id = target.id || '';
-    var sm = target.getAttribute && target.getAttribute('data-sm');
-    var act = target.getAttribute && target.getAttribute('data-act');
-    var wp = target.getAttribute && target.getAttribute('data-wp');
-    if (id === 'wvBsodBtn' || id === 'wmpMinBtn' || id === 'wmpListBtn' || id === 'menuWinverBtn' || id === 'sbWinverTrigger' || id === 'mainMinBtn' || id === 'mainMaxBtn' || id === 'mainCloseBtn' || id === 'npMinBtn' || id === 'npMaxBtn' || id === 'npCloseBtn' || id === 'tbNotepadBtn' || id === 'rcMinBtn' || id === 'rcMaxBtn' || id === 'rcCloseBtn' || id === 'rcEmptyBtn' || id === 'rcRestoreBtn' || id === 'tbRecycleBtn' || id === 'dosMinBtn' || id === 'dosMaxBtn' || id === 'dosCloseBtn' || id === 'tbDosBtn' || id === 'trayVol' || id === 'qqNudgeBtn' || id === 'menuRebootBtn' || id === 'qRebootFromClose' || id === 'tbRestoreBtn' || id === 'tbStartBtn' || id === 'qFakeShutdown' || id === 'rbConfirm') return;
-    if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle' || sm === 'dos' || sm === 'screensaver') return;
-    if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt' || act === 'screensaver') return;
-    if (wp) return;
-    if (target.classList && (target.classList.contains('w98-np-mitem') || target.classList.contains('w98-card-min'))) return;
-    if (id === 'sClear') { play('recycle', 0.82); return; }
-    if (id === 'modeToggleBtn' || id === 'darkmode') { play('restore', 0.58); return; }
-    if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {
-      play('minimize', 0.56);
+    var sfxTag = target.getAttribute && target.getAttribute('data-sfx');
+    if (sfxTag === 'custom' || sfxTag === 'none') return;
+    if (sfxTag && SFX_PRESETS[sfxTag]) {
+      play(SFX_PRESETS[sfxTag][0], SFX_PRESETS[sfxTag][1]);
       return;
     }
-    if (id === 'wvCleanMem') {
-      play('recycle', 0.85);
-      return;
-    }
-    if (id === 'lCopyTpl' || target.classList.contains('l-cp')) {
-      play('ding', 0.85);
+    if (target.id === 'darkmode') {
+      play('restore', 0.58);
       return;
     }
     playSoftTick();

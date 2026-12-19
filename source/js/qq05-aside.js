@@ -120,6 +120,7 @@
       var foldBtn = document.createElement('button');
       foldBtn.type = 'button';
       foldBtn.className = 'w98-card-min';
+      foldBtn.setAttribute('data-sfx', 'custom');
       foldBtn.title = '折叠/展开窗口';
       foldBtn.textContent = '_';
       foldBtn.addEventListener('click', function (e) {
