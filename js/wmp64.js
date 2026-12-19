@@ -100,7 +100,7 @@
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.3" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.1.4" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<button class="wmp-min-btn" id="wmpMinBtn" type="button" title="折叠/展开">_</button>' +
     '</div>' +
     '<div class="wmp-body">' +
@@ -112,7 +112,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.3" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -177,7 +177,7 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.3" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD">';
       return;
     }
     // Pre-rendered local 48x48 covers: render directly to reuse browser disk cache across pages
@@ -188,7 +188,7 @@
       directImg.width = 48;
       directImg.height = 48;
       directImg.onerror = function () {
-        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.3" alt="CD">';
+        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.1.4" alt="CD">';
       };
       coverEl.innerHTML = '';
       coverEl.appendChild(directImg);
@@ -351,6 +351,25 @@
     }
     audio.src = item.url;
     noteEl.textContent = '正在加载音频...';
+    var playNow = !!(autoPlay && (!resumeSec || resumeSec <= 0));
+    function startPlayForSeq() {
+      audio.volume = 0;
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () {
+          if (seq !== loadSeq) return;
+          fadeInAudio(DEFAULT_VOL, 1200);
+          box.classList.add('playing');
+          setPlayIcon(true);
+          noteEl.textContent = '正在播放 · 切页自动续播';
+          saveState();
+        }).catch(function (err) {
+          if (seq !== loadSeq) return;
+          if (err && err.name === 'AbortError') return;
+          armGestureResume(false);
+        });
+      }
+    }
     currentMetaHandler = function onMeta() {
       audio.removeEventListener('loadedmetadata', onMeta);
       if (currentMetaHandler === onMeta) currentMetaHandler = null;
@@ -360,23 +379,16 @@
         audio.currentTime = resumeSec;
       }
       timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
-      if (autoPlay) {
-        audio.volume = 0;
-        audio.play().then(function () {
-          if (seq !== loadSeq) return;
-          fadeInAudio(DEFAULT_VOL, 1200);
-          box.classList.add('playing');
-          setPlayIcon(true);
-          noteEl.textContent = '正在播放 · 切页自动续播';
-        }).catch(function () {
-          if (seq !== loadSeq) return;
-          armGestureResume(false);
-        });
-      } else {
+      if (autoPlay && !playNow) {
+        startPlayForSeq();
+      } else if (!autoPlay) {
         noteEl.textContent = '就绪 · 点击 ▶ 播放';
       }
     };
     audio.addEventListener('loadedmetadata', currentMetaHandler);
+    if (playNow) {
+      startPlayForSeq();
+    }
   }
 
   playBtn.addEventListener('click', function () {
@@ -386,6 +398,12 @@
       return;
     }
     if (audio.paused) {
+      if (audio.error || !audio.getAttribute('src') || audio.networkState === 3) {
+        errStreak = 0;
+        audio.src = item.url;
+        audio.load();
+        noteEl.textContent = '正在重新加载音频...';
+      }
       audio.volume = 0;
       audio.play().then(function () {
         fadeInAudio(DEFAULT_VOL, 1200);
@@ -393,7 +411,14 @@
         setPlayIcon(true);
         noteEl.textContent = '正在播放 · 切页自动续播';
         saveState();
-      }).catch(function () {});
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') {
+          armGestureResume(false);
+        } else {
+          noteEl.textContent = '音频加载失败 · 点击 ▶ 重试或切歌';
+        }
+      });
     } else {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
       audio.pause();

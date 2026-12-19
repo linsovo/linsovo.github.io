@@ -183,15 +183,20 @@
   function playPostBeep() {
     if (beepPlayed) return;
     try {
+      // Do not create/resume AudioContext before user gesture, otherwise pending resume()
+      // would fire a delayed BIOS beep on a later normal click.
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!ac) ac = new AC();
       if (ac.state === 'running') {
         emitPostBeepOsc();
       } else if (ac.state === 'suspended') {
+        var startedAt = Date.now();
         var rp = ac.resume();
         if (rp && rp.then) {
           rp.then(function () {
+            if (Date.now() - startedAt > 500) return;
             if (ac && ac.state === 'running') emitPostBeepOsc();
           }).catch(function () {});
         }
@@ -296,6 +301,7 @@
     if (sm === 'winver' || sm === 'welcome' || sm === 'reboot' || sm === 'shutdown' || sm === 'light' || sm === 'toggle') return;
     if (act === 'winver' || act === 'bsod' || act === 'reboot' || act === 'light' || act === 'crt') return;
     if (wp) return;
+    if (target.classList && target.classList.contains('w98-np-mitem')) return;
     if (id === 'sClear') { play('recycle', 0.82); return; }
     if (id === 'modeToggleBtn' || id === 'darkmode') { play('restore', 0.58); return; }
     if (id === 'mClose' || id === 'mCloseTop' || id === 'sClose' || id === 'sCloseTop' || id === 'lCloseTop' || id === 'wvCloseTop' || id === 'wvOk' || id === 'qCloseTop' || id === 'qStay' || id === 'rbCloseTop' || id === 'rbCancel' || id === 'welCloseTop' || id === 'welCloseBtn') {

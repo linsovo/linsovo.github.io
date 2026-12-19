@@ -305,13 +305,16 @@ blockquote,
 }
 
 /* Post Links, TOC, Archives, Tags -> Win98 Blue Selection */
-#article-container a:hover,
+#article-container a:not(.fancybox):hover,
 .article-sort-item-title:hover,
 .toc-link:hover,
 .toc-link.active {
   background: #000080 !important;
   color: #ffffff !important;
   text-decoration: none !important;
+}
+#article-container a.fancybox:hover {
+  background: transparent !important;
 }
 .tag-cloud-list a {
   font-family: var(--w98-font) !important;
@@ -467,7 +470,7 @@ blockquote,
   bottom: 52px !important;
 }
 body.wmp-floating-open #rightside {
-  bottom: 188px !important;
+  bottom: 200px !important;
 }
 #rightside > div > button,
 #rightside > div > a {
@@ -483,6 +486,65 @@ body.wmp-floating-open #rightside {
 }
 #rightside > div > button:hover,
 #rightside > div > a:hover {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+/* Reading Mode Compatibility (Clean Background + Exit Button Never Covered by WMP 6.4) */
+[data-theme="light"] body.read-mode {
+  background: #f6f4ec !important;
+  color: #222222 !important;
+}
+[data-theme="dark"] body.read-mode {
+  background: #141414 !important;
+  color: #eaeaea !important;
+}
+body.read-mode #page-header,
+body.read-mode #page-header.post-bg {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding-top: 32px !important;
+  padding-bottom: 12px !important;
+}
+[data-theme="light"] body.read-mode #page-header #post-info .post-title,
+[data-theme="light"] body.read-mode #page-header #post-meta,
+[data-theme="light"] body.read-mode #page-header #post-meta a {
+  color: #1a1a1a !important;
+  text-shadow: none !important;
+}
+[data-theme="dark"] body.read-mode #page-header #post-info .post-title {
+  color: #f2f2f2 !important;
+  text-shadow: none !important;
+}
+[data-theme="dark"] body.read-mode #page-header #post-meta,
+[data-theme="dark"] body.read-mode #page-header #post-meta a {
+  color: #b8b8b8 !important;
+}
+body.read-mode #post {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.read-mode .exit-readmode {
+  z-index: 980 !important;
+  top: 20px !important;
+  right: 20px !important;
+  bottom: auto !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+}
+[data-theme="dark"] .read-mode .exit-readmode {
+  background: #3a3a3a !important;
+  color: #eaeaea !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d !important;
+}
+.read-mode .exit-readmode:hover {
   background: #000080 !important;
   color: #ffffff !important;
 }

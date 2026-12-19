@@ -10,7 +10,7 @@
     if (!card || card.dataset.qq05) return;
     card.dataset.qq05 = '1';
     card.innerHTML =
-      '<div class="qq05-bar"><span>QQ 2005 · 个人资料</span><span class="qq05-online"><i></i>在线</span></div>' +
+      '<div class="qq05-bar"><span>QQ 2005 · 个人资料</span><span class="qq05-online" title="点击切换 QQ 在线状态"><i></i><span>在线</span></span></div>' +
       '<div class="qq05-main">' +
         '<div class="qq05-ava" title="2005 像素版 · 悬停穿越回 2026 高清原图"><img class="qq-ava-retro" src="/img/mayadajie-2005.png" alt="泠潇"><img class="qq-ava-hd" data-src="/img/mayadajie.jpg" alt="" style="visibility:hidden"></div>' +
         '<div style="min-width:0">' +
@@ -29,7 +29,7 @@
         '</div>' +
       '</div>' +
       '<div class="qq05-meta">' +
-        '<div class="qq05-field"><img src="/img/win98/users-2.png" alt=""><b>性别</b>男</div>' +
+        '<div class="qq05-field"><img src="/img/win98/users-2.png?v=2.1.4" alt=""><b>性别</b>男</div>' +
         '<div class="qq05-field"><img src="/img/win98/clock.png" alt=""><b>时区</b>UTC+8</div>' +
         '<div class="qq05-field"><img src="/img/win98/world.png" alt=""><b>所在地</b>海南海口</div>' +
         '<div class="qq05-field"><img src="/img/win98/badge.png" alt=""><b>MBTI</b>ENFP-T</div>' +
@@ -37,9 +37,30 @@
       '</div>' +
       '<div class="qq05-foot">' +
         '<a href="mailto:linsovo@qq.com"><img src="/img/win98/mail-w98.png" alt="">邮箱</a>' +
-        '<a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png" alt="">GitHub</a>' +
+        '<a href="https://github.com/linsovo" target="_blank" rel="noopener"><img src="/img/win98/console_prompt-0.png?v=2.1.4" alt="">GitHub</a>' +
         '<a href="https://space.bilibili.com/114187952" target="_blank" rel="noopener"><img src="/img/win98/network_televisons-0.png" alt="">B站</a>' +
       '</div>';
+
+    var stWrap = card.querySelector('.qq05-online');
+    var stDot = stWrap ? stWrap.querySelector('i') : null;
+    var stTxt = stWrap ? stWrap.querySelector('span') : null;
+    if (stWrap && stDot && stTxt) {
+      var STATES = [
+        { t: '在线', c: '#4ade80' },
+        { t: '忙碌', c: '#ef4444' },
+        { t: '离开', c: '#facc15' },
+        { t: '隐身', c: '#9ca3af' }
+      ];
+      var stIdx = 0;
+      stWrap.style.cursor = 'var(--w98-cur-hand, pointer)';
+      stWrap.addEventListener('click', function (e) {
+        e.stopPropagation();
+        stIdx = (stIdx + 1) % STATES.length;
+        stTxt.textContent = STATES[stIdx].t;
+        stDot.style.background = STATES[stIdx].c;
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+      });
+    }
 
     var avaWrap = card.querySelector('.qq05-ava');
     var hdImg = card.querySelector('.qq-ava-hd');
