@@ -1380,12 +1380,31 @@ body.crt-on .y2k-frame { filter: contrast(1.06) saturate(1.1); }
 .w98-ctx-sep { height: 2px; margin: 3px 2px; border-top: 1px solid #181818; border-bottom: 1px solid #555555; }
 [data-mode="light"] .w98-ctx-sep { border-top-color: #808080; border-bottom-color: #ffffff; }
 
-body.has-wallpaper {
-  background-image: var(--w98-wallpaper);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+/* Full-Frame Crisp Retro Desktop Wallpaper Layer (Stops Above Taskbar) */
+.w98-wp-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: -1;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+body.has-wallpaper .w98-wp-layer { display: block; }
+.w98-wp-layer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+@media (orientation: portrait) {
+  .w98-wp-layer img { object-fit: cover; }
 }
 body.has-wallpaper .w98-dicon span {
   background: rgba(0, 48, 64, 0.72);

@@ -43,29 +43,32 @@ hexo.extend.filter.register('after_generate', function () {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LiNSO ARCHIVE 98 — 数码评测/技术分享/碎碎念</title>
   <meta name="description" content="请不要害怕让我们相遇的这个世界">
-  <link rel="icon" href="/img/favicon.png?v=2.1.2">
+  <link rel="icon" href="/img/favicon.png?v=2.1.3">
   <link rel="stylesheet" href="/fonts/oppo-sans/result.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css" media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet" href="/fonts/oppo-sans/result.css">
     <link rel="stylesheet" href="/fonts/chill-bitmap/result.css">
   </noscript>
-  <link rel="stylesheet" href="/css/win98-home.css?v=2.1.2">
-  <link rel="stylesheet" href="/css/wmp64.css?v=2.1.2">
+  <link rel="stylesheet" href="/css/win98-home.css?v=2.1.3">
+  <link rel="stylesheet" href="/css/wmp64.css?v=2.1.3">
 </head>
 <body>
+  <!-- Full-Frame Crisp Retro Desktop Wallpaper Layer (On-Demand) -->
+  <div class="w98-wp-layer" id="w98WpLayer" aria-hidden="true"><img id="w98WpImg" alt=""></div>
+
   <!-- Authentic 1998 AMIBIOS Pixel-Art POST Screen (Reboot & Wake-from-Shutdown) -->
   <div class="w98-bios" id="w98Bios" aria-hidden="true">
     <div class="w98-bios-screen">
       <div class="w98-bios-top">
         <div class="w98-bios-award">
-          <img class="w98-bios-award-ico" src="/img/win98/bios-ami.png?v=2.1.2" alt="AMIBIOS" width="60" height="33" loading="lazy">
+          <img class="w98-bios-award-ico" src="/img/win98/bios-ami.png?v=2.1.3" alt="AMIBIOS" width="60" height="33" loading="lazy">
           <div>
             <div class="w98-bios-hi">AMIBIOS (C)1998 American Megatrends, Inc.</div>
             <div>LiNSO-440BX AGPSet BIOS Revision 2.1.1</div>
           </div>
         </div>
-        <img class="w98-bios-epa" src="/img/win98/bios-epa.png?v=2.1.2" alt="EPA POLLUTION PREVENTER" width="136" height="84" loading="lazy">
+        <img class="w98-bios-epa" src="/img/win98/bios-epa.png?v=2.1.3" alt="EPA POLLUTION PREVENTER" width="136" height="84" loading="lazy">
       </div>
       <div class="w98-bios-body" id="w98BiosBody">
         <div class="w98-bios-line w98-bios-hi" data-bios-step="0">AMIBIOS Release 12/05/1998 S — Energy Star Ally</div>
@@ -115,7 +118,7 @@ hexo.extend.filter.register('after_generate', function () {
     <!-- Authentic Win98 Titlebar -->
     <div class="y2k-titlebar" id="mainTitlebar" title="双击打开 winver.exe 彩蛋">
       <div class="y2k-tb-left">
-        <img src="/img/favicon-16.png?v=2.1.2" alt="">
+        <img src="/img/favicon-16.png?v=2.1.3" alt="">
         <span class="y2k-tb-title">LiNSO_ARCHIVE.exe</span>
         <span class="y2k-tb-status">— 泠潇更(mō)新(yú)中…… 梦想是睡到自然醒(。-ω-)zzz</span>
       </div>
@@ -150,14 +153,14 @@ hexo.extend.filter.register('after_generate', function () {
     <!-- Scheme A: Win98 Icon Toolbar (Site Pages + Categories + Tags + Search) -->
     <div class="w98-toolbar" role="toolbar" aria-label="快捷工具栏">
       <a class="w98-tbtn w98-tbtn-hi" href="/about/">
-        <img src="/img/win98/users-2.png?v=2.1.2" alt=""><span>关于我 · 正经简介</span>
+        <img src="/img/win98/users-2.png?v=2.1.3" alt=""><span>关于我 · 正经简介</span>
       </a>
       <a class="w98-tbtn w98-tbtn-hi" href="/posts/kai-zhang/">
-        <img src="/img/win98/write_wordpad-0.png?v=2.1.2" alt=""><span>开篇自述 · 碎碎念</span>
+        <img src="/img/win98/write_wordpad-0.png?v=2.1.3" alt=""><span>开篇自述 · 碎碎念</span>
       </a>
       <span class="w98-tsep" aria-hidden="true"></span>
       <a class="w98-tbtn" href="/archives/">
-        <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.2" alt=""><span>全部文章 (${posts.length})</span>
+        <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.3" alt=""><span>全部文章 (${posts.length})</span>
       </a>
       <a class="w98-tbtn" href="/categories/">
         <img src="/img/win98/book.png" alt=""><span>分类</span>
@@ -167,7 +170,7 @@ hexo.extend.filter.register('after_generate', function () {
       </a>
       <span class="w98-tsep" aria-hidden="true"></span>
       <button class="w98-tbtn" id="openSearchBtn" type="button" title="站内搜索 (Ctrl+K)">
-        <img src="/img/win98/search.png?v=2.1.2" alt=""><span>搜索</span>
+        <img src="/img/win98/search.png?v=2.1.3" alt=""><span>搜索</span>
       </button>
     </div>
 
@@ -211,7 +214,7 @@ hexo.extend.filter.register('after_generate', function () {
         <div class="qq08-drawer">
           <div class="qq08-drawer-hd">详细资料</div>
           <div class="qq08-drawer-grid">
-            <div class="qq08-field"><img src="/img/win98/users-2.png?v=2.1.2" alt=""><b>性别</b>男</div>
+            <div class="qq08-field"><img src="/img/win98/users-2.png?v=2.1.3" alt=""><b>性别</b>男</div>
             <div class="qq08-field"><img src="/img/win98/clock.png" alt=""><b>时区</b>UTC+8</div>
             <div class="qq08-field"><img src="/img/win98/world.png" alt=""><b>所在地</b>海南海口</div>
             <div class="qq08-field"><img src="/img/win98/badge.png" alt=""><b>MBTI</b>ENFP-T</div>
@@ -233,7 +236,7 @@ hexo.extend.filter.register('after_generate', function () {
         <section class="w98-subwin" id="postsBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.2" alt="">
+              <img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.3" alt="">
               <span>我的文档</span>
             </span>
             <a class="w98-sw-link" href="/archives/">全部归档 (${posts.length}) &gt;&gt;</a>
@@ -259,8 +262,8 @@ ${postArticlesHtml}
                 <div class="sk-grid">
                   <div class="sk-item" data-tip="剪映专业版 · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/movie_maker-0.png" alt="剪映"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Canva · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/paint_file-2.png" alt="Canva"></div><div class="sk-bar-10"></div></div>
-                  <div class="sk-item" data-tip="PowerPoint · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/ppt-1994.png?v=2.1.2" alt="PowerPoint"></div><div class="sk-bar-10"></div></div>
-                  <div class="sk-item" data-tip="Photoshop · 60%" data-pct="60"><div class="sk-ico"><img src="/img/win98/ps-7.png?v=2.1.2" alt="Photoshop"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="PowerPoint · 80%" data-pct="80"><div class="sk-ico"><img src="/img/win98/ppt-1994.png?v=2.1.3" alt="PowerPoint"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="Photoshop · 60%" data-pct="60"><div class="sk-ico"><img src="/img/win98/ps-7.png?v=2.1.3" alt="Photoshop"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="FL Studio · 30%" data-pct="30"><div class="sk-ico"><img src="/img/win98/fl-studio.png" alt="FL Studio"></div><div class="sk-bar-10"></div></div>
                 </div>
               </div>
@@ -269,7 +272,7 @@ ${postArticlesHtml}
                 <div class="sk-grid">
                   <div class="sk-item" data-tip="Scratch · 90%" data-pct="90"><div class="sk-ico"><img src="/img/win98/scratch-cat.png" alt="Scratch"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Windows · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/win98-flag.png" alt="Windows"></div><div class="sk-bar-10"></div></div>
-                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png?v=2.1.2" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
+                  <div class="sk-item" data-tip="macOS · 75%" data-pct="75"><div class="sk-ico"><img src="/img/win98/finder-os8.png?v=2.1.3" alt="Mac OS"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Ubuntu · 45%" data-pct="45"><div class="sk-ico"><img src="/img/win98/ubuntu-2004.svg" alt="Ubuntu 2004"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="Python · 35%" data-pct="35"><div class="sk-ico"><img src="/img/win98/python-old.png" alt="Python"></div><div class="sk-bar-10"></div></div>
                   <div class="sk-item" data-tip="C++ · 25%" data-pct="25"><div class="sk-ico"><img src="/img/win98/devcpp.png" alt="C++"></div><div class="sk-bar-10"></div></div>
@@ -295,7 +298,7 @@ ${postArticlesHtml}
         <section class="w98-subwin" id="clockBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/time_and_date-0.png?v=2.1.2" alt="">
+              <img src="/img/win98/time_and_date-0.png?v=2.1.3" alt="">
               <span>日期/时间 属性</span>
             </span>
             <span class="w98-sw-meta">TIMEDATE.cpl</span>
@@ -326,7 +329,7 @@ ${postArticlesHtml}
           <div class="w98-sw-body dm-body">
             <div class="dm-root">
               <button class="dm-box" id="dmRootToggle" type="button" title="展开/折叠全部">-</button>
-              <img src="/img/win98/computer_explorer_cool-0.png?v=2.1.2" alt="">
+              <img src="/img/win98/computer_explorer_cool-0.png?v=2.1.3" alt="">
               <span class="dm-root-name">LiNSO-Workstation</span>
             </div>
             <ul class="dm-tree" id="dmTree">
@@ -334,7 +337,7 @@ ${postArticlesHtml}
                 <div class="dm-row">
                   <button class="dm-box" type="button" title="展开/折叠">-</button>
                   <div class="dm-item">
-                    <img src="/img/win98/computer_2_cool-0.png?v=2.1.2" alt="计算机">
+                    <img src="/img/win98/computer_2_cool-0.png?v=2.1.3" alt="计算机">
                     <span class="y2k-dev-model">BEVERLY ITX 主机</span>
                     <span class="y2k-dev-role">计算机</span>
                   </div>
@@ -342,13 +345,13 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/chip_ramdrive-5.png?v=2.1.2" alt="处理器">
+                      <img src="/img/win98/chip_ramdrive-5.png?v=2.1.3" alt="处理器">
                       <span class="dm-leaf-name">AMD Ryzen 7 5700X</span>
                     </div>
                   </li>
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/expansion_board_modem-1.png?v=2.1.2" alt="显示适配器">
+                      <img src="/img/win98/expansion_board_modem-1.png?v=2.1.3" alt="显示适配器">
                       <span class="dm-leaf-name">AMD Radeon RX 6600 XT</span>
                     </div>
                   </li>
@@ -366,13 +369,13 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/chip_ramdrive-5.png?v=2.1.2" alt="处理器">
+                      <img src="/img/win98/chip_ramdrive-5.png?v=2.1.3" alt="处理器">
                       <span class="dm-leaf-name">Intel Core i5-1135G7</span>
                     </div>
                   </li>
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/expansion_board_modem-1.png?v=2.1.2" alt="显示适配器">
+                      <img src="/img/win98/expansion_board_modem-1.png?v=2.1.3" alt="显示适配器">
                       <span class="dm-leaf-name">Intel Iris Xe Graphics</span>
                     </div>
                   </li>
@@ -390,7 +393,7 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/device_rhombic_chip.png?v=2.1.2" alt="SoC">
+                      <img src="/img/win98/device_rhombic_chip.png?v=2.1.3" alt="SoC">
                       <span class="dm-leaf-name">MediaTek Dimensity 9400 Plus</span>
                     </div>
                   </li>
@@ -408,7 +411,7 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/device_rhombic_chip.png?v=2.1.2" alt="SoC">
+                      <img src="/img/win98/device_rhombic_chip.png?v=2.1.3" alt="SoC">
                       <span class="dm-leaf-name">Snapdragon 8 Gen 5</span>
                     </div>
                   </li>
@@ -426,7 +429,7 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/camera_2-1.png?v=2.1.2" alt="镜头">
+                      <img src="/img/win98/camera_2-1.png?v=2.1.3" alt="镜头">
                       <span class="dm-leaf-name">SONY E PZ 16-50mm F3.5-5.6 OSS</span>
                     </div>
                   </li>
@@ -444,7 +447,7 @@ ${postArticlesHtml}
                 <ul class="dm-sub">
                   <li class="dm-leaf">
                     <div class="dm-leaf-item">
-                      <img src="/img/win98/microphone-1.png?v=2.1.2" alt="麦克风">
+                      <img src="/img/win98/microphone-1.png?v=2.1.3" alt="麦克风">
                       <span class="dm-leaf-name">DJI Mic mini</span>
                     </div>
                   </li>
@@ -458,7 +461,7 @@ ${postArticlesHtml}
         <section class="w98-subwin" id="friendsBlock">
           <div class="w98-sw-bar">
             <span class="w98-sw-title">
-              <img src="/img/win98/network-neighborhood.png?v=2.1.2" alt="">
+              <img src="/img/win98/network-neighborhood.png?v=2.1.3" alt="">
               <span>网上邻居</span>
             </span>
             <span class="w98-sw-meta">互换友链请发邮件</span>
@@ -549,7 +552,7 @@ ${postArticlesHtml}
     <div class="modal-box s-modal-box">
       <div class="y2k-titlebar">
         <div class="y2k-tb-left">
-          <img src="/img/win98/search.png?v=2.1.2" alt="" loading="lazy">
+          <img src="/img/win98/search.png?v=2.1.3" alt="" loading="lazy">
           <span class="y2k-tb-title">查找：所有文件 — FIND.exe</span>
         </div>
         <button class="w98-btn" id="sCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
@@ -576,7 +579,7 @@ ${postArticlesHtml}
     <div class="modal-box l-modal-box">
       <div class="y2k-titlebar">
         <div class="y2k-tb-left">
-          <img src="/img/win98/network-neighborhood.png?v=2.1.2" alt="" loading="lazy">
+          <img src="/img/win98/network-neighborhood.png?v=2.1.3" alt="" loading="lazy">
           <span class="y2k-tb-title">网上邻居向导 — 申请交换友链</span>
         </div>
         <button class="w98-btn" id="lCloseTop" type="button" title="关闭"><svg viewBox="0 0 9 9" fill="#000"><path d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"/></svg></button>
@@ -630,23 +633,23 @@ ${postArticlesHtml}
         <aside class="wel-nav" aria-label="欢迎目录">
           <div class="wel-nav-hd">目录</div>
           <button class="wel-item" type="button" data-wel="about">
-            <img src="/img/win98/users-2.png?v=2.1.2" alt="" loading="lazy"><span>认识本站与作者</span>
+            <img src="/img/win98/users-2.png?v=2.1.3" alt="" loading="lazy"><span>认识本站与作者</span>
           </button>
           <button class="wel-item" type="button" data-wel="friends">
-            <img src="/img/win98/network-neighborhood.png?v=2.1.2" alt="" loading="lazy"><span>连接到网上邻居</span>
+            <img src="/img/win98/network-neighborhood.png?v=2.1.3" alt="" loading="lazy"><span>连接到网上邻居</span>
           </button>
           <button class="wel-item" type="button" data-wel="discover">
             <img src="/img/win98/win98-flag-0.png" alt="" loading="lazy"><span>探索 98 主题彩蛋</span>
           </button>
           <button class="wel-item" type="button" data-wel="music">
-            <img src="/img/win98/wmp64-icon.png?v=2.1.2" alt="" loading="lazy"><span>开启千禧音乐电台</span>
+            <img src="/img/win98/wmp64-icon.png?v=2.1.3" alt="" loading="lazy"><span>开启千禧音乐电台</span>
           </button>
         </aside>
         <div class="wel-stage">
           <h3 class="wel-stage-title" id="welStageTitle">欢迎使用 LiNSO ARCHIVE 98</h3>
           <p class="wel-stage-desc" id="welStageDesc">欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。</p>
           <div class="wel-stage-hint" id="welStageHint">提示：请不要害怕让我们相遇的这个世界 ^^</div>
-          <img class="wel-watermark" id="welStageWatermark" src="/img/favicon.png?v=2.1.2" alt="" aria-hidden="true" loading="lazy">
+          <img class="wel-watermark" id="welStageWatermark" src="/img/favicon.png?v=2.1.3" alt="" aria-hidden="true" loading="lazy">
         </div>
       </div>
       <div class="wel-foot">
@@ -800,22 +803,22 @@ ${postArticlesHtml}
   <!-- Authentic Win98 Desktop Icons (Visible when Main Window is Minimized) -->
   <div class="w98-desktop-icons" id="w98DesktopIcons" aria-label="Windows 98 桌面图标">
     <button class="w98-dicon" type="button" data-dicon="restore" title="双击还原 LiNSO_ARCHIVE.exe">
-      <img src="/img/favicon.png?v=2.1.2" alt="" loading="lazy"><span>LiNSO_ARCHIVE.exe</span>
+      <img src="/img/favicon.png?v=2.1.3" alt="" loading="lazy"><span>LiNSO_ARCHIVE.exe</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="computer" title="双击查看系统属性">
-      <img src="/img/win98/computer_explorer_cool-0.png?v=2.1.2" alt="" loading="lazy"><span>我的电脑</span>
+      <img src="/img/win98/computer_explorer_cool-0.png?v=2.1.3" alt="" loading="lazy"><span>我的电脑</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="network" title="双击打开网上邻居向导">
-      <img src="/img/win98/network-neighborhood.png?v=2.1.2" alt="" loading="lazy"><span>网上邻居</span>
+      <img src="/img/win98/network-neighborhood.png?v=2.1.3" alt="" loading="lazy"><span>网上邻居</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="wmp" title="双击播放 / 暂停音乐">
-      <img src="/img/win98/wmp64-icon.png?v=2.1.2" alt="" loading="lazy"><span>WMP 6.4</span>
+      <img src="/img/win98/wmp64-icon.png?v=2.1.3" alt="" loading="lazy"><span>WMP 6.4</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="welcome" title="双击打开欢迎向导">
-      <img src="/img/win98/tip.png?v=2.1.2" alt="" loading="lazy"><span>欢迎向导</span>
+      <img src="/img/win98/tip.png?v=2.1.3" alt="" loading="lazy"><span>欢迎向导</span>
     </button>
     <button class="w98-dicon" type="button" data-dicon="readme" title="双击打开记事本">
-      <img src="/img/win98/notepad_file-0.png?v=2.1.2" alt="" loading="lazy"><span>README_2005.txt</span>
+      <img src="/img/win98/notepad_file-0.png?v=2.1.3" alt="" loading="lazy"><span>README_2005.txt</span>
     </button>
   </div>
 
@@ -823,19 +826,19 @@ ${postArticlesHtml}
   <div class="w98-startmenu" id="w98StartMenu" role="menu" aria-label="Windows 98 开始菜单">
     <div class="w98-sm-side"><span>LiNSO<b>98</b></span></div>
     <div class="w98-sm-list">
-      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/favicon.png?v=2.1.2" alt="" loading="lazy"><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
+      <button class="w98-sm-item" type="button" data-sm="toggle"><img src="/img/favicon.png?v=2.1.3" alt="" loading="lazy"><span id="smToggleLbl">最小化 LiNSO_ARCHIVE.exe</span></button>
       <div class="w98-sm-sep"></div>
-      <a class="w98-sm-item" href="/archives/"><img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.2" alt="" loading="lazy"><span>文档(<u>D</u>) · 全部归档</span></a>
-      <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png?v=2.1.2" alt="" loading="lazy"><span>关于我 · 正经简介</span></a>
-      <a class="w98-sm-item" href="/posts/kai-zhang/"><img src="/img/win98/write_wordpad-0.png?v=2.1.2" alt="" loading="lazy"><span>开篇自述 · 碎碎念</span></a>
-      <button class="w98-sm-item" type="button" data-sm="search"><img src="/img/win98/search.png?v=2.1.2" alt="" loading="lazy"><span>查找(<u>F</u>) · 站内搜索</span></button>
-      <button class="w98-sm-item" type="button" data-sm="welcome"><img src="/img/win98/tip.png?v=2.1.2" alt="" loading="lazy"><span>欢迎使用(<u>W</u>) · welcome</span></button>
-      <button class="w98-sm-item" type="button" data-sm="winver"><img src="/img/win98/msinfo32-0.png?v=2.1.2" alt="" loading="lazy"><span>关于本机(<u>H</u>) · winver</span></button>
-      <a class="w98-sm-item" href="/404.html"><img src="/img/win98/console_prompt-0.png?v=2.1.2" alt="" loading="lazy"><span>未知扇区(<u>4</u>) · 404.exe</span></a>
+      <a class="w98-sm-item" href="/archives/"><img src="/img/win98/directory_open_file_mydocs-4.png?v=2.1.3" alt="" loading="lazy"><span>文档(<u>D</u>) · 全部归档</span></a>
+      <a class="w98-sm-item" href="/about/"><img src="/img/win98/users-2.png?v=2.1.3" alt="" loading="lazy"><span>关于我 · 正经简介</span></a>
+      <a class="w98-sm-item" href="/posts/kai-zhang/"><img src="/img/win98/write_wordpad-0.png?v=2.1.3" alt="" loading="lazy"><span>开篇自述 · 碎碎念</span></a>
+      <button class="w98-sm-item" type="button" data-sm="search"><img src="/img/win98/search.png?v=2.1.3" alt="" loading="lazy"><span>查找(<u>F</u>) · 站内搜索</span></button>
+      <button class="w98-sm-item" type="button" data-sm="welcome"><img src="/img/win98/tip.png?v=2.1.3" alt="" loading="lazy"><span>欢迎使用(<u>W</u>) · welcome</span></button>
+      <button class="w98-sm-item" type="button" data-sm="winver"><img src="/img/win98/msinfo32-0.png?v=2.1.3" alt="" loading="lazy"><span>关于本机(<u>H</u>) · winver</span></button>
+      <a class="w98-sm-item" href="/404.html"><img src="/img/win98/console_prompt-0.png?v=2.1.3" alt="" loading="lazy"><span>未知扇区(<u>4</u>) · 404.exe</span></a>
       <div class="w98-sm-sep"></div>
-      <button class="w98-sm-item" type="button" data-sm="light"><img src="/img/win98/standby_monitor_moon_cool-0.png?v=2.1.2" alt="" loading="lazy"><span>切换开关灯(<u>T</u>)</span></button>
-      <button class="w98-sm-item" type="button" data-sm="reboot"><img src="/img/win98/restart_monitor_cool-0.png?v=2.1.2" alt="" loading="lazy"><span>重新启动(<u>R</u>)...</span></button>
-      <button class="w98-sm-item" type="button" data-sm="shutdown"><img src="/img/win98/shut_down_cool-0.png?v=2.1.2" alt="" loading="lazy"><span>关闭系统(<u>U</u>)...</span></button>
+      <button class="w98-sm-item" type="button" data-sm="light"><img src="/img/win98/standby_monitor_moon_cool-0.png?v=2.1.3" alt="" loading="lazy"><span>切换开关灯(<u>T</u>)</span></button>
+      <button class="w98-sm-item" type="button" data-sm="reboot"><img src="/img/win98/restart_monitor_cool-0.png?v=2.1.3" alt="" loading="lazy"><span>重新启动(<u>R</u>)...</span></button>
+      <button class="w98-sm-item" type="button" data-sm="shutdown"><img src="/img/win98/shut_down_cool-0.png?v=2.1.3" alt="" loading="lazy"><span>关闭系统(<u>U</u>)...</span></button>
     </div>
   </div>
 
@@ -843,7 +846,7 @@ ${postArticlesHtml}
   <div class="w98-notepad" id="w98Notepad" role="region" aria-label="README_2005.txt - 记事本">
     <div class="y2k-titlebar w98-np-bar" id="npTitlebar">
       <div class="y2k-tb-left">
-        <img src="/img/win98/notepad_file-0.png?v=2.1.2" alt="" loading="lazy">
+        <img src="/img/win98/notepad_file-0.png?v=2.1.3" alt="" loading="lazy">
         <span class="y2k-tb-title">README_2005.txt - 记事本</span>
       </div>
       <div class="w98-controls">
@@ -882,10 +885,10 @@ ${postArticlesHtml}
         <img src="/img/win98/win98-flag-0.png" alt=""><span>开始</span>
       </button>
       <button class="w98-task-item active" id="tbRestoreBtn" type="button" title="点击最小化 / 还原 LiNSO_ARCHIVE.exe">
-        <img src="/img/favicon-16.png?v=2.1.2" alt=""><span>LiNSO_ARCHIVE.exe</span>
+        <img src="/img/favicon-16.png?v=2.1.3" alt=""><span>LiNSO_ARCHIVE.exe</span>
       </button>
       <button class="w98-task-item np-task-btn" id="tbNotepadBtn" type="button" title="点击最小化 / 还原 README_2005.txt">
-        <img src="/img/win98/notepad_file-0.png?v=2.1.2" alt="" loading="lazy"><span>README_2005.txt</span>
+        <img src="/img/win98/notepad_file-0.png?v=2.1.3" alt="" loading="lazy"><span>README_2005.txt</span>
       </button>
     </div>
     <div class="w98-tray" id="tbClock">00:00</div>
@@ -902,12 +905,12 @@ ${postArticlesHtml}
     <div class="w98-ctx-subwrap" id="ctxWpWrap">
       <button class="w98-ctx-item" type="button" id="ctxWpTrigger"><span>更换壁纸 (W)</span><span class="w98-ctx-arrow">▸</span></button>
       <div class="w98-ctx-submenu" id="ctxWpSubmenu" role="menu">
-        <button class="w98-ctx-item" type="button" data-wp="default"><span class="w98-wp-chk"></span><span>默认青绿桌面</span></button>
+        <button class="w98-ctx-item" type="button" data-wp="default"><span class="w98-wp-chk"></span><span>Windows 98 默认</span></button>
         <div class="w98-ctx-sep"></div>
-        <button class="w98-ctx-item" type="button" data-wp="setup"><span class="w98-wp-chk"></span><span>Windows 98 Setup</span></button>
-        <button class="w98-ctx-item" type="button" data-wp="clouds"><span class="w98-wp-chk"></span><span>Windows 98 Clouds</span></button>
+        <button class="w98-ctx-item" type="button" data-wp="setup"><span class="w98-wp-chk"></span><span>Windows 95</span></button>
+        <button class="w98-ctx-item" type="button" data-wp="clouds"><span class="w98-wp-chk"></span><span>Windows 98</span></button>
         <button class="w98-ctx-item" type="button" data-wp="winme"><span class="w98-wp-chk"></span><span>Windows Me</span></button>
-        <button class="w98-ctx-item" type="button" data-wp="bliss"><span class="w98-wp-chk"></span><span>Windows XP Bliss</span></button>
+        <button class="w98-ctx-item" type="button" data-wp="bliss"><span class="w98-wp-chk"></span><span>Windows XP</span></button>
         <div class="w98-ctx-sep"></div>
         <button class="w98-ctx-item" type="button" data-wp="random"><span class="w98-wp-chk"></span><span>随机换一张</span></button>
       </div>
@@ -921,8 +924,8 @@ ${postArticlesHtml}
   </div>
 
   <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="/js/win98-sfx.js?v=2.1.2"></script>
-  <script src="/js/wmp64.js?v=2.1.2"></script>
+  <script src="/js/win98-sfx.js?v=2.1.3"></script>
+  <script src="/js/wmp64.js?v=2.1.3"></script>
   <script>
     (function () {
       const root = document.documentElement;
@@ -1801,7 +1804,7 @@ ${postArticlesHtml}
               const stateSvg = info.playing
                 ? '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,2 8,5 2,8"/></svg>'
                 : '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="2" height="6"/><rect x="6" y="2" width="2" height="6"/></svg>';
-              showToast((info.playing ? '正在播放：' : '已暂停：') + info.label, '<img class="w98-toast-ico" src="/img/win98/wmp64-icon.png?v=2.1.2" alt="">' + stateSvg);
+              showToast((info.playing ? '正在播放：' : '已暂停：') + info.label, '<img class="w98-toast-ico" src="/img/win98/wmp64-icon.png?v=2.1.3" alt="">' + stateSvg);
             }
           }, 120);
           return;
@@ -1934,17 +1937,18 @@ ${postArticlesHtml}
         });
       }
 
-      // 7) Authentic Win98 Desktop Context Menu + On-Demand Pixel-SVG Wallpaper Switcher
+      // 7) Authentic Win98 Desktop Context Menu + On-Demand Crisp Wallpaper Switcher
       const WP_KEY = 'w98-wallpaper';
       const WALLPAPERS = {
-        default: { name: '默认青绿桌面', url: '' },
-        setup:   { name: 'Windows 98 Setup',  url: '/img/wallpapers/wp-setup.svg?v=2.1.2' },
-        clouds:  { name: 'Windows 98 Clouds', url: '/img/wallpapers/wp-clouds.svg?v=2.1.2' },
-        winme:   { name: 'Windows Me',        url: '/img/wallpapers/wp-winme.svg?v=2.1.2' },
-        bliss:   { name: 'Windows XP Bliss',  url: '/img/wallpapers/wp-bliss.svg?v=2.1.2' }
+        default: { name: 'Windows 98 默认', url: '' },
+        setup:   { name: 'Windows 95',     url: '/img/wallpapers/wp-win95.png?v=2.1.3' },
+        clouds:  { name: 'Windows 98',     url: '/img/wallpapers/wp-win98.jpg?v=2.1.3' },
+        winme:   { name: 'Windows Me',     url: '/img/wallpapers/wp-winme.jpg?v=2.1.3' },
+        bliss:   { name: 'Windows XP',     url: '/img/wallpapers/wp-winxp.jpg?v=2.1.3' }
       };
       const WP_POOL = ['setup', 'clouds', 'winme', 'bliss'];
       let currentWp = 'default';
+      const wpImgEl = document.getElementById('w98WpImg');
       const ctxMenu = document.getElementById('w98CtxMenu');
       const ctxWpWrap = document.getElementById('ctxWpWrap');
       const ctxWpTrigger = document.getElementById('ctxWpTrigger');
@@ -1959,11 +1963,11 @@ ${postArticlesHtml}
         const key = WALLPAPERS[id] ? id : 'default';
         currentWp = key;
         const info = WALLPAPERS[key];
-        if (info.url) {
-          document.body.style.setProperty('--w98-wallpaper', 'url("' + info.url + '")');
+        if (info.url && wpImgEl) {
+          wpImgEl.src = info.url;
           document.body.classList.add('has-wallpaper');
         } else {
-          document.body.style.removeProperty('--w98-wallpaper');
+          if (wpImgEl) wpImgEl.removeAttribute('src');
           document.body.classList.remove('has-wallpaper');
         }
         syncWpChecks();
@@ -2067,20 +2071,20 @@ ${postArticlesHtml}
         title: '欢迎使用 LiNSO ARCHIVE 98',
         desc: '欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。',
         hint: '提示：请不要害怕让我们相遇的这个世界 ^^',
-        ico: '/img/favicon.png?v=2.1.2'
+        ico: '/img/favicon.png?v=2.1.3'
       };
       const WEL_ITEMS = {
         about: {
           title: '认识本站与作者',
           desc: '了解站长泠潇（Linso / linsovo）的自我介绍、正在做的事、技能树与联系方式，或者顺路翻一翻开篇碎碎念《LiNSO Starter Edition》。',
           hint: '点击左侧此项，前往「关于我」页面 >>',
-          ico: '/img/win98/users-2.png?v=2.1.2'
+          ico: '/img/win98/users-2.png?v=2.1.3'
         },
         friends: {
           title: '连接到网上邻居',
           desc: '想和同样热爱折腾的个人博客交换友链吗？打开「网上邻居向导」，一键复制本站友链信息，或填写你的站点资料直接生成申请邮件。',
           hint: '点击左侧此项，打开「网上邻居向导」>>',
-          ico: '/img/win98/network-neighborhood.png?v=2.1.2'
+          ico: '/img/win98/network-neighborhood.png?v=2.1.3'
         },
         discover: {
           title: '探索 98 主题彩蛋',
@@ -2092,7 +2096,7 @@ ${postArticlesHtml}
           title: '开启千禧音乐电台',
           desc: '右侧停靠着 Windows Media Player 6.4 播放器，精选 13 首 1999–2011 年代复古金曲（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E 等），支持切页自动续播与马赛克专辑封面。',
           hint: '点击左侧此项，立即播放并定位到 WMP 6.4 >>',
-          ico: '/img/win98/wmp64-icon.png?v=2.1.2'
+          ico: '/img/win98/wmp64-icon.png?v=2.1.3'
         }
       };
       function renderWelcomeStage(info) {
@@ -2173,7 +2177,7 @@ ${postArticlesHtml}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 找不到文件 — LiNSO ARCHIVE 98</title>
-  <link rel="icon" href="/img/favicon.png?v=2.1.2">
+  <link rel="icon" href="/img/favicon.png?v=2.1.3">
   <link rel="stylesheet" href="/fonts/chill-bitmap/result.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/fonts/chill-bitmap/result.css"></noscript>
   <link rel="stylesheet" href="/css/win98-home.css">
