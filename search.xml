@@ -82,55 +82,6 @@
       </tags>
   </entry>
   <entry>
-    <title>LiNSO ARCHIVE 98 v2.0 SE 上线日志：把博客装回 2005 年的显像管里啦 ^^</title>
-    <url>/posts/v2-se-changelog/</url>
-    <content><![CDATA[<p>哈喽各位路过的电子邻居们~ (｡•̀ᴗ-)✧</p>
-<p>经过一整个通宵的疯狂折腾（我本人这个碳基大模型已经快 <code>429 Too Many Requests</code> 了 Orz），<strong>LiNSO ARCHIVE 98</strong> 终于正式迈入 <strong>v2.0 SE（Second Edition）</strong> 啦！！</p>
-<p>其实最早只是想把博客改得像科技官网一点，结果改着改着审美彻底跑偏——算了不装了，我就是无可救药地迷恋 1998–2005 年那种<strong>方方正正、3D 凸起边框、鼠标点下去会“啧”一声、右下角挂着播放器循环 BoA 和 Britney Spears</strong> 的千禧复古味！！所以一不做二不休，直接把整个站点塞进了 Windows 98 外壳里 XD</p>
-<hr>
-<h3 id="✦-历史版本存档（一路折腾过来的回忆杀）"><a href="#✦-历史版本存档（一路折腾过来的回忆杀）" class="headerlink" title="✦ 历史版本存档（一路折腾过来的回忆杀）"></a>✦ 历史版本存档（一路折腾过来的回忆杀）</h3><ul>
-<li><strong>v1.0 (2026.11.22)</strong>：正式通电建站！基于 Hexo 8 + Butterfly 5.7.2 搭起第一版小窝，配好站内本地搜索、不蒜子访问统计和关于页；强迫症发作把「我的技能 &#x2F; 我的设备 &#x2F; 友链」三张卡硬生生从侧栏搬到了首页正文底下，顺手把文章网址改成 <code>posts/:title/</code> 与日期解耦，补齐分类&#x2F;标签总览页。</li>
-<li><strong>v1.0.1 (2026.11.23)</strong>：上完线的第二天疯狂修锅——补上缺失的 <code>favicon.png</code>（直接拿头像缩的）、修好部署 commit 时间戳变成 <code>YYYY-11-2026</code> 乱码的 Luxon 坑、把开篇文里漏闭合的 3 个 <code>&lt;span&gt;</code> 挨个抓出来补齐，还顺手写了第一版站点维护手册。</li>
-<li><strong>v1.1 (2026.11.29)</strong>：嫌原版配色太花，全站洗成低饱和雾青蓝（<code>#5FA8B0</code>），自托管了一整套 <code>OPPO Sans 4.0</code> 按需分片字体并微调字间距；技能卡改成单色 SVG 图标 + 熟练度进度条，设备卡改成清爽的两行圆点列表。</li>
-<li><strong>v1.2 (2026.12.16)</strong>：细节强迫症微调期——深色页脚换成暗雾青灰底、公告卡小喇叭同步主题色，干掉侧栏重复的「最新文章」卡。</li>
-<li><strong>v1.5 (2026.12.17)</strong>：短暂变身过一天「轻头图独立数码杂志（方案 3）」：220px 轻横幅、1360px 宽屏、还做了个「正经版 &#x2F; 不正经版」双面关于卡——结果还没捂热就彻底倒向千禧复古阵营了哈哈哈哈！</li>
-</ul>
-<hr>
-<h3 id="✦-v2-0-SE-2026-12-18-更新清单-——-这次真的玩大了！"><a href="#✦-v2-0-SE-2026-12-18-更新清单-——-这次真的玩大了！" class="headerlink" title="✦ v2.0 SE (2026.12.18) 更新清单 —— 这次真的玩大了！"></a>✦ v2.0 SE (2026.12.18) 更新清单 —— 这次真的玩大了！</h3><h4 id="1-视觉大换血：Windows-98-SE-×-QQ-2005"><a href="#1-视觉大换血：Windows-98-SE-×-QQ-2005" class="headerlink" title="1. 视觉大换血：Windows 98 SE × QQ 2005"></a>1. 视觉大换血：Windows 98 SE × QQ 2005</h4><ul>
-<li><strong>首页重构</strong>：干掉传统瀑布流，改成经典 MDI 多窗口工作区——<strong>我的文档、系统属性、日期&#x2F;时间属性、设备管理器、网上邻居</strong>一屏装下！</li>
-<li><strong>QQ 2005 经典资料卡</strong>：去掉花里胡哨的高光，挂上我的 <strong>1 皇冠 2 月亮 3 星星</strong>，鼠标移上去会从左侧滑出详细资料，右上角在线状态还能点着切换（在线 &#x2F; 忙碌 &#x2F; 离开 &#x2F; 隐身，懂的都懂 ^^）。</li>
-<li><strong>字体混搭</strong>：外框、菜单栏、状态栏、打字机和网上邻居全换上原生点阵体 <code>ChillBitmap16</code>；主标题和文章正文保留 <code>OPPO Sans 4.0</code>，复古归复古，眼睛还是要爱的~</li>
-<li><strong>1994–2005 考古级原版图标</strong>：PPT 94、PS 7.0、OS 8 笑脸访达、老版 Python、Dev-C++、FL Studio 像素水果、Win98 斜旗帜……为了找正版素材和抠白底差点看瞎。</li>
-<li><strong>全站统一 &amp; 自动日夜切换</strong>：文章页、归档、分类、标签、关于页和 <strong>404 找不到文件弹窗</strong> 全部同步 Win98 皮肤；默认<strong>自动跟随系统深浅色模式</strong>实时切换，也可以随时手动点「开灯 &#x2F; 关灯」零位移锁定。</li>
-</ul>
-<h4 id="2-灵魂注入：真·Win98-音效-Windows-Media-Player-6-4"><a href="#2-灵魂注入：真·Win98-音效-Windows-Media-Player-6-4" class="headerlink" title="2. 灵魂注入：真·Win98 音效 + Windows Media Player 6.4"></a>2. 灵魂注入：真·Win98 音效 + Windows Media Player 6.4</h4><ul>
-<li><strong>开机仪式感</strong>：首次进站自带 0.2s BIOS 自检「滴！」声 + 3 秒登录条 + Win98 开机音乐（赶时间按任意键直接跳过）。</li>
-<li><strong>WMP 6.4 播放器</strong>：接入 Cloudflare R2，精选了 <strong>13 首 1999–2011 千禧神曲</strong>（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E、BIGBANG、东方神起、Taylor Swift、少女时代、Katy Perry、KARA、Rihanna——没错，歌单品味就是这么复古且抓耳！）。</li>
-<li>支持<strong>自动读取 MP3 内嵌封面转马赛克像素图</strong>、随机起播、25% 柔和渐入、切页无缝续播；首页贴靠在右侧窗口里，进了文章页就乖乖缩到右下角陪你读文章。</li>
-</ul>
-<h4 id="3-藏满整个桌面的小彩蛋（不剧透完，自己挖！）"><a href="#3-藏满整个桌面的小彩蛋（不剧透完，自己挖！）" class="headerlink" title="3. 藏满整个桌面的小彩蛋（不剧透完，自己挖！）"></a>3. 藏满整个桌面的小彩蛋（不剧透完，自己挖！）</h4><ul>
-<li>顶栏的 <strong><code>_</code></strong> 和 <strong><code>□</code></strong> 不是摆设！点最小化会缩进屏幕底部的 <strong>Win98 任务栏</strong>，点 <strong><code>×</code></strong> 会弹出灵魂拷问「你确定要离开 2005 年吗？」还能假装关机看黑屏橙字。</li>
-<li>菜单栏点 <strong>关于(H)</strong>、双击标题栏、或点左下角 <code>Hello World</code> 状态栏，都能触发 <strong><code>winver.exe</code></strong>——悬停硬件配置有真相，声卡还会实时同步正在放哪首歌，点 <strong>蓝屏测试</strong> 更是直接奉上 <code>LINSO.VXD</code> 原味蓝屏（别怕，按任意键就回来，不会弄丢作业的）。</li>
-<li>右下角 <strong>千禧徽章墙</strong> 7 枚 88×31 像素徽章全都能点，点 <strong><code>HEXO 8.1 / CRT</code></strong> 那枚可以一键开关<strong>显像管扫描线滤镜</strong>！</li>
-<li>在窗口外的<strong>青色桌面空白处点右键</strong>，有正宗 Win98 桌面右键菜单；站内搜索框（<code>Ctrl+K</code>）里偷偷塞了 <code>winver</code> &#x2F; <code>bsod</code> &#x2F; <code>tada</code> &#x2F; <code>cmd</code> 四个隐藏指令。</li>
-<li>菜单栏新增 <strong>重启(R)</strong>：伴随 Win98 经典的逐行变灰棋盘特效，一键清空本地缓存从开机重温一遍。</li>
-</ul>
-<hr>
-<p>好了不写了，再写天要亮了……欢迎大家多来「网上邻居向导」找我换友链，也欢迎在电脑前慢慢戳遍每一个按钮。</p>
-<blockquote>
-<p>请不要害怕让我们相遇的这个世界。<br>—— 泠潇 @ 海口，2026.12.18 04:00 AM</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>碎碎念</category>
-      </categories>
-      <tags>
-        <tag>建站日志</tag>
-        <tag>复古科技</tag>
-        <tag>碎碎念</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>LiNSO Starter Edition</title>
     <url>/posts/kai-zhang/</url>
     <content><![CDATA[<div class="note primary flat"><p>LiNSO ARCHIVE欢迎您来~</p>
@@ -253,6 +204,55 @@
         <tag>vivo</tag>
         <tag>折叠屏</tag>
         <tag>手机评测</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>LiNSO ARCHIVE 98 v2.0 SE 上线日志：把博客装回 2005 年的显像管里啦 ^^</title>
+    <url>/posts/v2-se-changelog/</url>
+    <content><![CDATA[<p>哈喽各位路过的电子邻居们~ (｡•̀ᴗ-)✧</p>
+<p>经过一整个通宵的疯狂折腾（我本人这个碳基大模型已经快 <code>429 Too Many Requests</code> 了 Orz），<strong>LiNSO ARCHIVE 98</strong> 终于正式迈入 <strong>v2.0 SE（Second Edition）</strong> 啦！！</p>
+<p>其实最早只是想把博客改得像科技官网一点，结果改着改着审美彻底跑偏——算了不装了，我就是无可救药地迷恋 1998–2005 年那种<strong>方方正正、3D 凸起边框、鼠标点下去会“啧”一声、右下角挂着播放器循环 BoA 和 Britney Spears</strong> 的千禧复古味！！所以一不做二不休，直接把整个站点塞进了 Windows 98 外壳里 XD</p>
+<hr>
+<h3 id="✦-历史版本存档（一路折腾过来的回忆杀）"><a href="#✦-历史版本存档（一路折腾过来的回忆杀）" class="headerlink" title="✦ 历史版本存档（一路折腾过来的回忆杀）"></a>✦ 历史版本存档（一路折腾过来的回忆杀）</h3><ul>
+<li><strong>v1.0 (2026.11.22)</strong>：正式通电建站！基于 Hexo 8 + Butterfly 5.7.2 搭起第一版小窝，配好站内本地搜索、不蒜子访问统计和关于页；强迫症发作把「我的技能 &#x2F; 我的设备 &#x2F; 友链」三张卡硬生生从侧栏搬到了首页正文底下，顺手把文章网址改成 <code>posts/:title/</code> 与日期解耦，补齐分类&#x2F;标签总览页。</li>
+<li><strong>v1.0.1 (2026.11.23)</strong>：上完线的第二天疯狂修锅——补上缺失的 <code>favicon.png</code>（直接拿头像缩的）、修好部署 commit 时间戳变成 <code>YYYY-11-2026</code> 乱码的 Luxon 坑、把开篇文里漏闭合的 3 个 <code>&lt;span&gt;</code> 挨个抓出来补齐，还顺手写了第一版站点维护手册。</li>
+<li><strong>v1.1 (2026.11.29)</strong>：嫌原版配色太花，全站洗成低饱和雾青蓝（<code>#5FA8B0</code>），自托管了一整套 <code>OPPO Sans 4.0</code> 按需分片字体并微调字间距；技能卡改成单色 SVG 图标 + 熟练度进度条，设备卡改成清爽的两行圆点列表。</li>
+<li><strong>v1.2 (2026.12.16)</strong>：细节强迫症微调期——深色页脚换成暗雾青灰底、公告卡小喇叭同步主题色，干掉侧栏重复的「最新文章」卡。</li>
+<li><strong>v1.5 (2026.12.17)</strong>：短暂变身过一天「轻头图独立数码杂志（方案 3）」：220px 轻横幅、1360px 宽屏、还做了个「正经版 &#x2F; 不正经版」双面关于卡——结果还没捂热就彻底倒向千禧复古阵营了哈哈哈哈！</li>
+</ul>
+<hr>
+<h3 id="✦-v2-0-SE-2026-12-18-更新清单-——-这次真的玩大了！"><a href="#✦-v2-0-SE-2026-12-18-更新清单-——-这次真的玩大了！" class="headerlink" title="✦ v2.0 SE (2026.12.18) 更新清单 —— 这次真的玩大了！"></a>✦ v2.0 SE (2026.12.18) 更新清单 —— 这次真的玩大了！</h3><h4 id="1-视觉大换血：Windows-98-SE-×-QQ-2005"><a href="#1-视觉大换血：Windows-98-SE-×-QQ-2005" class="headerlink" title="1. 视觉大换血：Windows 98 SE × QQ 2005"></a>1. 视觉大换血：Windows 98 SE × QQ 2005</h4><ul>
+<li><strong>首页重构</strong>：干掉传统瀑布流，改成经典 MDI 多窗口工作区——<strong>我的文档、系统属性、日期&#x2F;时间属性、设备管理器、网上邻居</strong>一屏装下！</li>
+<li><strong>QQ 2005 经典资料卡</strong>：去掉花里胡哨的高光，挂上我的 <strong>1 皇冠 2 月亮 3 星星</strong>，鼠标移上去会从左侧滑出详细资料，右上角在线状态还能点着切换（在线 &#x2F; 忙碌 &#x2F; 离开 &#x2F; 隐身，懂的都懂 ^^）。</li>
+<li><strong>字体混搭</strong>：外框、菜单栏、状态栏、打字机和网上邻居全换上原生点阵体 <code>ChillBitmap16</code>；主标题和文章正文保留 <code>OPPO Sans 4.0</code>，复古归复古，眼睛还是要爱的~</li>
+<li><strong>1994–2005 考古级原版图标</strong>：PPT 94、PS 7.0、OS 8 笑脸访达、老版 Python、Dev-C++、FL Studio 像素水果、Win98 斜旗帜……为了找正版素材和抠白底差点看瞎。</li>
+<li><strong>全站统一 &amp; 自动日夜切换</strong>：文章页、归档、分类、标签、关于页和 <strong>404 找不到文件弹窗</strong> 全部同步 Win98 皮肤；默认<strong>自动跟随系统深浅色模式</strong>实时切换，也可以随时手动点「开灯 &#x2F; 关灯」零位移锁定。</li>
+</ul>
+<h4 id="2-灵魂注入：真·Win98-音效-Windows-Media-Player-6-4"><a href="#2-灵魂注入：真·Win98-音效-Windows-Media-Player-6-4" class="headerlink" title="2. 灵魂注入：真·Win98 音效 + Windows Media Player 6.4"></a>2. 灵魂注入：真·Win98 音效 + Windows Media Player 6.4</h4><ul>
+<li><strong>开机仪式感</strong>：首次进站自带 0.2s BIOS 自检「滴！」声 + 3 秒登录条 + Win98 开机音乐（赶时间按任意键直接跳过）。</li>
+<li><strong>WMP 6.4 播放器</strong>：接入 Cloudflare R2，精选了 <strong>13 首 1999–2011 千禧神曲</strong>（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E、BIGBANG、东方神起、Taylor Swift、少女时代、Katy Perry、KARA、Rihanna——没错，歌单品味就是这么复古且抓耳！）。</li>
+<li>支持<strong>自动读取 MP3 内嵌封面转马赛克像素图</strong>、随机起播、25% 柔和渐入、切页无缝续播；首页贴靠在右侧窗口里，进了文章页就乖乖缩到右下角陪你读文章。</li>
+</ul>
+<h4 id="3-藏满整个桌面的小彩蛋（不剧透完，自己挖！）"><a href="#3-藏满整个桌面的小彩蛋（不剧透完，自己挖！）" class="headerlink" title="3. 藏满整个桌面的小彩蛋（不剧透完，自己挖！）"></a>3. 藏满整个桌面的小彩蛋（不剧透完，自己挖！）</h4><ul>
+<li>顶栏的 <strong><code>_</code></strong> 和 <strong><code>□</code></strong> 不是摆设！点最小化会缩进屏幕底部的 <strong>Win98 任务栏</strong>，点 <strong><code>×</code></strong> 会弹出灵魂拷问「你确定要离开 2005 年吗？」还能假装关机看黑屏橙字。</li>
+<li>菜单栏点 <strong>关于(H)</strong>、双击标题栏、或点左下角 <code>Hello World</code> 状态栏，都能触发 <strong><code>winver.exe</code></strong>——悬停硬件配置有真相，声卡还会实时同步正在放哪首歌，点 <strong>蓝屏测试</strong> 更是直接奉上 <code>LINSO.VXD</code> 原味蓝屏（别怕，按任意键就回来，不会弄丢作业的）。</li>
+<li>右下角 <strong>千禧徽章墙</strong> 7 枚 88×31 像素徽章全都能点，点 <strong><code>HEXO 8.1 / CRT</code></strong> 那枚可以一键开关<strong>显像管扫描线滤镜</strong>！</li>
+<li>在窗口外的<strong>青色桌面空白处点右键</strong>，有正宗 Win98 桌面右键菜单；站内搜索框（<code>Ctrl+K</code>）里偷偷塞了 <code>winver</code> &#x2F; <code>bsod</code> &#x2F; <code>tada</code> &#x2F; <code>cmd</code> 四个隐藏指令。</li>
+<li>菜单栏新增 <strong>重启(R)</strong>：伴随 Win98 经典的逐行变灰棋盘特效，一键清空本地缓存从开机重温一遍。</li>
+</ul>
+<hr>
+<p>好了不写了，再写天要亮了……欢迎大家多来「网上邻居向导」找我换友链，也欢迎在电脑前慢慢戳遍每一个按钮。</p>
+<blockquote>
+<p>请不要害怕让我们相遇的这个世界。<br>—— 泠潇 @ 海口，2026.12.18 04:00 AM</p>
+</blockquote>
+]]></content>
+      <categories>
+        <category>碎碎念</category>
+      </categories>
+      <tags>
+        <tag>建站日志</tag>
+        <tag>复古科技</tag>
+        <tag>碎碎念</tag>
       </tags>
   </entry>
 </search>
