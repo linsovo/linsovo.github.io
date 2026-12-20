@@ -1,6 +1,6 @@
 /* ============================================================
    LiNSO ARCHIVE 98 — Homepage Interactive Desktop Engine
-   Externalized for browser cacheability (?v=2.2.0)
+   Externalized for browser cacheability (?v=2.3.0)
    ============================================================ */
 (function () {
   const root = document.documentElement;
@@ -542,10 +542,10 @@
   const qqTxt = document.getElementById('qqStatusTxt');
   if (qqToggle && qqDot && qqTxt) {
     const STATES = [
-      { t: '在线', ico: '/img/qq/st-online.png?v=2.2.0' },
-      { t: '忙碌', ico: '/img/qq/st-busy.png?v=2.2.0' },
-      { t: '离开', ico: '/img/qq/st-away.png?v=2.2.0' },
-      { t: '隐身', ico: '/img/qq/st-invisible.png?v=2.2.0' }
+      { t: '在线', ico: '/img/qq/st-online.png?v=2.3.0' },
+      { t: '忙碌', ico: '/img/qq/st-busy.png?v=2.3.0' },
+      { t: '离开', ico: '/img/qq/st-away.png?v=2.3.0' },
+      { t: '隐身', ico: '/img/qq/st-invisible.png?v=2.3.0' }
     ];
     let stIdx = 0;
     qqToggle.addEventListener('click', (e) => {
@@ -934,7 +934,7 @@
           const stateSvg = info.playing
             ? '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="2,2 8,5 2,8"/></svg>'
             : '<svg class="w98-toast-svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="2" height="6"/><rect x="6" y="2" width="2" height="6"/></svg>';
-          showToast((info.playing ? '正在播放：' : '已暂停：') + info.label, '<img class="w98-toast-ico" src="/img/win98/wmp64-icon.png?v=2.2.0" alt="">' + stateSvg);
+          showToast((info.playing ? '正在播放：' : '已暂停：') + info.label, '<img class="w98-toast-ico" src="/img/win98/wmp64-icon.png?v=2.3.0" alt="">' + stateSvg);
         }
       }, 120);
       return;
@@ -1105,12 +1105,12 @@
 
   // 6d) Authentic Windows 98 Recycle Bin (Full/Empty Icons + Empty SFX + Nostalgic Items)
   const RC_KEY = 'w98-recycle-empty';
-  const RC_ICO_FULL = '/img/win98/recycle_bin_full_cool-0.png?v=2.2.0';
-  const RC_ICO_EMPTY = '/img/win98/recycle_bin_empty_cool-0.png?v=2.2.0';
+  const RC_ICO_FULL = '/img/win98/recycle_bin_full_cool-0.png?v=2.3.0';
+  const RC_ICO_EMPTY = '/img/win98/recycle_bin_empty_cool-0.png?v=2.3.0';
   const RC_DEFAULT_ITEMS = [
-    { name: '未发布的鸽子测评_v3_最终版.doc', loc: 'C:\\我的文档', size: '128 KB', ico: '/img/win98/write_wordpad-0.png?v=2.2.0', tip: '咕咕咕…寒假一定发，真的！(｡•̀ᴗ-)✧' },
+    { name: '未发布的鸽子测评_v3_最终版.doc', loc: 'C:\\我的文档', size: '128 KB', ico: '/img/win98/write_wordpad-0.png?v=2.3.0', tip: '咕咕咕…寒假一定发，真的！(｡•̀ᴗ-)✧' },
     { name: '2005年的烦恼.tmp', loc: 'C:\\WINDOWS\\Temp', size: '64 KB', ico: '/img/win98/file_lines-0.png', tip: '已过期的临时烦恼文件，建议点击「清空回收站」直接倒掉。' },
-    { name: '半夜三点的胡思乱想.txt', loc: 'C:\\桌面', size: '17 KB', ico: '/img/win98/notepad_file-0.png?v=2.2.0', tip: '来自凌晨 03:00 的草稿：早点睡觉比啥都强。' }
+    { name: '半夜三点的胡思乱想.txt', loc: 'C:\\桌面', size: '17 KB', ico: '/img/win98/notepad_file-0.png?v=2.3.0', tip: '来自凌晨 03:00 的草稿：早点睡觉比啥都强。' }
   ];
   const rcWin = document.getElementById('w98Recycle');
   const rcBar = document.getElementById('rcTitlebar');
@@ -1310,7 +1310,7 @@
   }
   function dosBanner() {
     dosAppend('<span class="dos-hi">Microsoft(R) Windows 98</span>');
-    dosAppend('   (C)Copyright Microsoft Corp 1981-1998.  LiNSO ARCHIVE 98 [v2.2.0]');
+    dosAppend('   (C)Copyright Microsoft Corp 1981-1998.  LiNSO ARCHIVE 98 [v2.3.0]');
     dosAppend('<span class="dos-grn">输入 help 查看可用指令（支持 dir / neofetch / ping / matrix / open）</span><br>');
   }
   function runDosCommand(raw) {
@@ -1344,7 +1344,7 @@
       return;
     }
     if (cmd === 'ver') {
-      dosAppend('<span class="dos-grn">Windows 98 [Version 4.10.2222 A] — LiNSO ARCHIVE 98 v2.2.0</span>');
+      dosAppend('<span class="dos-grn">Windows 98 [Version 4.10.2222 A] — LiNSO ARCHIVE 98 v2.3.0</span>');
       return;
     }
     if (cmd === 'date' || cmd === 'time') {
@@ -1388,7 +1388,7 @@
       dosAppend(
         '<span class="dos-cyn">   _____ ____</span>     <span class="dos-hi">linso@LiNSO-Workstation</span>\n' +
         '<span class="dos-cyn">  |  _  |  _ |</span>    -----------------------\n' +
-        '<span class="dos-cyn">  |_| |_|_| |_|</span>   <span class="dos-ylw">OS:</span> Windows 98 SE × QQ 2005 (v2.2.0)\n' +
+        '<span class="dos-cyn">  |_| |_|_| |_|</span>   <span class="dos-ylw">OS:</span> Windows 98 SE × QQ 2005 (v2.3.0)\n' +
         '<span class="dos-grn">  |  _  |  _ |</span>    <span class="dos-ylw">Host:</span> BEVERLY ITX / HP Dragonfly G2\n' +
         '<span class="dos-grn">  |_| |_|_| |_|</span>   <span class="dos-ylw">CPU:</span> AMD Ryzen 7 5700X / i5-1135G7\n' +
         '                  <span class="dos-ylw">GPU:</span> AMD Radeon RX 6600 XT\n' +
@@ -1632,8 +1632,8 @@
   const trayModemBtn = document.getElementById('trayModem');
   const trayVolBtn = document.getElementById('trayVol');
   const trayVolImg = document.getElementById('trayVolImg');
-  const VOL_ICO_ON = '/img/win98/loudspeaker_rays-1.png?v=2.2.0';
-  const VOL_ICO_MUTE = '/img/win98/loudspeaker_muted-1.png?v=2.2.0';
+  const VOL_ICO_ON = '/img/win98/loudspeaker_rays-1.png?v=2.3.0';
+  const VOL_ICO_MUTE = '/img/win98/loudspeaker_muted-1.png?v=2.3.0';
   function syncTrayModemTip() {
     if (!trayModemBtn) return;
     const d = document.getElementById('siteRunDays') ? document.getElementById('siteRunDays').textContent : '0001';
@@ -1717,10 +1717,10 @@
   const WP_KEY = 'w98-wallpaper';
   const WALLPAPERS = {
     default: { name: 'Windows 98 默认', url: '' },
-    setup:   { name: 'Windows 95',     url: '/img/wallpapers/wp-win95.png?v=2.2.0' },
-    clouds:  { name: 'Windows 98',     url: '/img/wallpapers/wp-win98.jpg?v=2.2.0' },
-    winme:   { name: 'Windows Me',     url: '/img/wallpapers/wp-winme.jpg?v=2.2.0' },
-    bliss:   { name: 'Windows XP',     url: '/img/wallpapers/wp-winxp.jpg?v=2.2.0' }
+    setup:   { name: 'Windows 95',     url: '/img/wallpapers/wp-win95.png?v=2.3.0' },
+    clouds:  { name: 'Windows 98',     url: '/img/wallpapers/wp-win98.jpg?v=2.3.0' },
+    winme:   { name: 'Windows Me',     url: '/img/wallpapers/wp-winme.jpg?v=2.3.0' },
+    bliss:   { name: 'Windows XP',     url: '/img/wallpapers/wp-winxp.jpg?v=2.3.0' }
   };
   const WP_POOL = ['setup', 'clouds', 'winme', 'bliss'];
   let currentWp = 'default';
@@ -1848,20 +1848,20 @@
     title: '欢迎使用 LiNSO ARCHIVE 98',
     desc: '欢迎来到泠潇的千禧复古电子档案室！这里收录了数码冷饭测评、硬件折腾记录与碎碎念，外覆 Windows 98 SE × QQ 2005 原味外壳。<br><br>将鼠标移到左侧「目录」各项上查看说明，点击即可直达对应功能。',
     hint: '提示：请不要害怕让我们相遇的这个世界 ^^',
-    ico: '/img/favicon.png?v=2.2.0'
+    ico: '/img/favicon.png?v=2.3.0'
   };
   const WEL_ITEMS = {
     about: {
       title: '认识本站与作者',
       desc: '了解站长泠潇（Linso / linsovo）的自我介绍、正在做的事、技能树与联系方式，或者顺路翻一翻开篇碎碎念《LiNSO Starter Edition》。',
       hint: '点击左侧此项，前往「关于我」页面 >>',
-      ico: '/img/win98/users-2.png?v=2.2.0'
+      ico: '/img/win98/users-2.png?v=2.3.0'
     },
     friends: {
       title: '连接到网上邻居',
       desc: '想和同样热爱折腾的个人博客交换友链吗？打开「网上邻居向导」，一键复制本站友链信息，或填写你的站点资料直接生成申请邮件。',
       hint: '点击左侧此项，打开「网上邻居向导」>>',
-      ico: '/img/win98/network-neighborhood.png?v=2.2.0'
+      ico: '/img/win98/network-neighborhood.png?v=2.3.0'
     },
     discover: {
       title: '探索 98 主题彩蛋',
@@ -1873,7 +1873,7 @@
       title: '开启千禧音乐电台',
       desc: '右侧停靠着 Windows Media Player 6.4 播放器，精选 13 首 1999–2011 年代复古金曲（宇多田光、梁静茹、孙燕姿、BoA、Britney、S.H.E 等），支持切页自动续播与马赛克专辑封面。',
       hint: '点击左侧此项，立即播放并定位到 WMP 6.4 >>',
-      ico: '/img/win98/wmp64-icon.png?v=2.2.0'
+      ico: '/img/win98/wmp64-icon.png?v=2.3.0'
     }
   };
   function renderWelcomeStage(info) {
@@ -1932,6 +1932,681 @@
     });
   }
 
+  // ============================================================
+  // QQ 2005 Guestbook (Stepped Auto-Scroll + Turnstile + Admin)
+  // ============================================================
+  let closeGbModal = function () {};
+  (function initGuestbook() {
+    const gbFeed = document.getElementById('gbFeed');
+    const gbForm = document.getElementById('gbForm');
+    const gbNick = document.getElementById('gbNick');
+    const gbMsg = document.getElementById('gbMsg');
+    const gbChar = document.getElementById('gbChar');
+    const gbCount = document.getElementById('gbCount');
+    const gbStatusTxt = document.getElementById('gbStatusTxt');
+    const gbPauseBtn = document.getElementById('gbPauseBtn');
+    const gbTitlebar = document.getElementById('gbTitlebar');
+    const gbLimitMeta = document.getElementById('gbLimitMeta');
+    const gbAdminToggle = document.getElementById('gbAdminToggle');
+    const gbModal = document.getElementById('gbModal');
+    if (!gbFeed || !gbForm || !gbModal) return;
+
+    const cfg = Object.assign(
+      { apiBase: '', turnstileSiteKey: '', maxLen: 100, dailyLimit: 3, stepIntervalMs: 3600 },
+      HOME_DATA.guestbook || {}
+    );
+    const apiBase = String(cfg.apiBase || '').replace(/\/+$/, '');
+    const isLocalPreview = !apiBase;
+
+    const gbModalTitle = document.getElementById('gbModalTitle');
+    const gbPreview = document.getElementById('gbPreview');
+    const gbPrevNick = document.getElementById('gbPrevNick');
+    const gbPrevMsg = document.getElementById('gbPrevMsg');
+    const gbVerifyBox = document.getElementById('gbVerifyBox');
+    const gbVerifyTip = document.getElementById('gbVerifyTip');
+    const gbTurnstileMount = document.getElementById('gbTurnstileMount');
+    const gbAdminPanel = document.getElementById('gbAdminPanel');
+    const gbAdminKeyInput = document.getElementById('gbAdminKeyInput');
+    const gbModalErr = document.getElementById('gbModalErr');
+    const gbConfirmBtn = document.getElementById('gbConfirmBtn');
+    const gbCancelBtn = document.getElementById('gbCancelBtn');
+    const gbCloseTop = document.getElementById('gbCloseTop');
+
+    const LOCAL_STORE_KEY = 'w98-gb-preview-msgs-v1';
+    const LOCAL_RATE_KEY = 'w98-gb-preview-rate-v1';
+    const ADMIN_KEY_SESSION = 'w98-gb-admin-key';
+
+    const SEED_MESSAGES = [
+      { id: 'seed-1', nick: '泠潇', is_host: 1, created_at: '2026-12-20 22:00', content: '欢迎来到 LiNSO ARCHIVE 98！欢迎在这里留个脚印，顺便听听右边 WMP 6.4 的歌单~' },
+      { id: 'seed-2', nick: 'Aloe', is_host: 0, created_at: '2026-12-20 22:14', content: '这版 Win98 皮肤的 1px 像素指针和 AMIBIOS 自检太有味儿了，串门打卡！' },
+      { id: 'seed-3', nick: 'Clover Yan', is_host: 0, created_at: '2026-12-20 22:28', content: '看到左下角日期时钟下面终于有新邻居了，提前占个前排沙发。' },
+      { id: 'seed-4', nick: '奔腾III 800MHz', is_host: 0, created_at: '2026-12-20 22:41', content: '从 B 站程泠潇Lab 摸过来的，P30 那篇冷饭测评写得很戳老旗舰党。' },
+      { id: 'seed-5', nick: '千禧冲浪手', is_host: 0, created_at: '2026-12-20 23:01', content: '踩一踩空间！逐条切换加上悬停暂停比匀速滚舒服太多了。' }
+    ];
+
+    let messages = [];
+    let manualPaused = false;
+    let hoverPaused = false;
+    let inputPaused = false;
+    let modalMode = 'post'; // 'post' | 'admin'
+    let pendingPayload = null;
+    let verifyToken = '';
+    let tsWidgetId = null;
+    let tsScriptPromise = null;
+    let stepTimer = null;
+    let animRaf = 0;
+    let wheelCooldownUntil = 0;
+    let submitting = false;
+
+    const prefersReducedMotion = () =>
+      Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    const escHtml = (s) =>
+      String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const getAdminKey = () => {
+      try { return sessionStorage.getItem(ADMIN_KEY_SESSION) || ''; } catch (_) { return ''; }
+    };
+    const setAdminKey = (val) => {
+      try {
+        if (val) sessionStorage.setItem(ADMIN_KEY_SESSION, val);
+        else sessionStorage.removeItem(ADMIN_KEY_SESSION);
+      } catch (_) {}
+      syncAdminUi();
+    };
+
+    const getTodayCst = () => {
+      const d = new Date(Date.now() + 8 * 3600 * 1000);
+      return d.toISOString().slice(0, 10);
+    };
+    const formatShortTime = (raw) => {
+      const s = String(raw || '');
+      if (s.length >= 16) return s.slice(5, 16);
+      return s;
+    };
+    const nowCstFull = () => {
+      const d = new Date(Date.now() + 8 * 3600 * 1000);
+      return d.toISOString().slice(0, 16).replace('T', ' ');
+    };
+
+    // Keep both nickname and message inputs empty by default
+    if (gbNick) gbNick.value = '';
+    if (gbMsg) gbMsg.value = '';
+
+    function syncAdminUi() {
+      const unlocked = Boolean(getAdminKey());
+      if (gbAdminToggle) {
+        gbAdminToggle.hidden = !unlocked;
+        gbAdminToggle.classList.toggle('unlocked', unlocked);
+        gbAdminToggle.textContent = '站长模式(已解锁)';
+      }
+      if (gbLimitMeta) {
+        gbLimitMeta.hidden = unlocked;
+      }
+      renderMessages();
+    }
+
+    function updateCharCount() {
+      if (!gbMsg || !gbChar) return;
+      const len = gbMsg.value.length;
+      gbChar.textContent = len + '/' + cfg.maxLen;
+      gbChar.classList.toggle('near', len >= Math.floor(cfg.maxLen * 0.85) && len < cfg.maxLen);
+      gbChar.classList.toggle('full', len >= cfg.maxLen);
+    }
+    if (gbMsg) {
+      gbMsg.setAttribute('maxlength', String(cfg.maxLen));
+      gbMsg.addEventListener('input', updateCharCount);
+      updateCharCount();
+    }
+
+    function updateStatusText() {
+      if (!gbStatusTxt) return;
+      const suffix = isLocalPreview ? ' [本地预览]' : '';
+      if (prefersReducedMotion()) {
+        gbStatusTxt.textContent = '⏹ 已遵循系统减弱动态效果' + suffix;
+        return;
+      }
+      if (manualPaused) {
+        gbStatusTxt.textContent = '⏸ 已手动暂停轮播' + suffix;
+      } else if (hoverPaused || inputPaused || gbModal.classList.contains('open')) {
+        gbStatusTxt.textContent = '⏸ 已暂停（浏览或输入中）' + suffix;
+      } else {
+        gbStatusTxt.textContent = '▶ 逐条轮播中 · 悬停或输入时暂停' + suffix;
+      }
+    }
+
+    function renderMessages() {
+      const isAdmin = Boolean(getAdminKey());
+      if (!messages.length) {
+        gbFeed.innerHTML = '<div class="gb-empty">还没有留言，来抢个 2005 年的沙发吧 ^^</div>';
+        if (gbCount) gbCount.textContent = '0 条';
+        return;
+      }
+      gbFeed.innerHTML = messages.map((m) => {
+        const host = Boolean(m.is_host);
+        return (
+          '<article class="gb-item" data-id="' + escHtml(m.id) + '">' +
+            '<div class="gb-item-hd">' +
+              '<span class="gb-nick-name' + (host ? ' is-host' : '') + '">' + escHtml(m.nick) + '</span>' +
+              (host ? '<span class="gb-host-tag">站长</span>' : '') +
+              '<span class="gb-time">' + escHtml(formatShortTime(m.created_at)) + '</span>' +
+              (isAdmin ? '<button class="gb-del-btn" type="button" data-del-id="' + escHtml(m.id) + '" title="删除此条留言">删</button>' : '') +
+            '</div>' +
+            '<div class="gb-item-txt">' + escHtml(m.content) + '</div>' +
+          '</article>'
+        );
+      }).join('');
+      if (gbCount) gbCount.textContent = messages.length + ' 条';
+    }
+
+    // Stepped Per-Item Auto-Scroll ("慢慢的一条切下一条")
+    function cancelScrollAnim() {
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+    }
+
+    function smoothScrollTo(targetTop, durationMs) {
+      cancelScrollAnim();
+      const startTop = gbFeed.scrollTop;
+      const delta = targetTop - startTop;
+      if (Math.abs(delta) < 1) {
+        gbFeed.scrollTop = targetTop;
+        return;
+      }
+      const startTime = performance.now();
+      function frame(now) {
+        if (manualPaused || hoverPaused || inputPaused || gbModal.classList.contains('open')) {
+          animRaf = 0;
+          return;
+        }
+        const t = Math.min(1, (now - startTime) / durationMs);
+        // Smooth cubic ease-in-out
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        gbFeed.scrollTop = startTop + delta * eased;
+        if (t < 1) {
+          animRaf = requestAnimationFrame(frame);
+        } else {
+          animRaf = 0;
+        }
+      }
+      animRaf = requestAnimationFrame(frame);
+    }
+
+    function stepNextItem() {
+      if (manualPaused || hoverPaused || inputPaused || gbModal.classList.contains('open')) return;
+      if (prefersReducedMotion()) return;
+      if (Date.now() < wheelCooldownUntil) return;
+      const maxScroll = gbFeed.scrollHeight - gbFeed.clientHeight;
+      if (maxScroll <= 6) return;
+
+      const curTop = gbFeed.scrollTop;
+      if (curTop >= maxScroll - 6) {
+        smoothScrollTo(0, 720);
+        return;
+      }
+      const items = gbFeed.querySelectorAll('.gb-item');
+      let nextTop = null;
+      for (let i = 0; i < items.length; i++) {
+        const top = items[i].offsetTop;
+        if (top > curTop + 6) {
+          nextTop = Math.min(top, maxScroll);
+          break;
+        }
+      }
+      smoothScrollTo(nextTop !== null ? nextTop : 0, 680);
+    }
+
+    function startStepTicker() {
+      if (stepTimer) clearInterval(stepTimer);
+      stepTimer = setInterval(stepNextItem, cfg.stepIntervalMs);
+    }
+
+    // Pause bindings
+    ['mouseenter', 'touchstart'].forEach((ev) => {
+      gbFeed.addEventListener(ev, () => {
+        hoverPaused = true;
+        cancelScrollAnim();
+        updateStatusText();
+      }, { passive: true });
+    });
+    ['mouseleave', 'touchend'].forEach((ev) => {
+      gbFeed.addEventListener(ev, () => {
+        hoverPaused = false;
+        updateStatusText();
+      }, { passive: true });
+    });
+    gbFeed.addEventListener('wheel', () => {
+      cancelScrollAnim();
+      wheelCooldownUntil = Date.now() + 6500;
+    }, { passive: true });
+
+    [gbNick, gbMsg].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('focus', () => {
+        inputPaused = true;
+        cancelScrollAnim();
+        updateStatusText();
+      });
+      el.addEventListener('blur', () => {
+        inputPaused = false;
+        updateStatusText();
+      });
+    });
+
+    if (gbPauseBtn) {
+      gbPauseBtn.addEventListener('click', () => {
+        manualPaused = !manualPaused;
+        if (manualPaused) cancelScrollAnim();
+        gbPauseBtn.textContent = manualPaused ? '▶ 恢复' : '⏸ 暂停';
+        updateStatusText();
+      });
+    }
+
+    // Load messages (Remote Worker API or Local Preview fallback)
+    async function loadMessages() {
+      if (isLocalPreview) {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          messages = Array.isArray(parsed) && parsed.length ? parsed : SEED_MESSAGES.slice();
+        } catch (_) {
+          messages = SEED_MESSAGES.slice();
+        }
+        renderMessages();
+        updateStatusText();
+        return;
+      }
+      try {
+        const res = await fetch(apiBase + '/api/messages?page=home', { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        messages = Array.isArray(data.messages) ? data.messages : [];
+        renderMessages();
+        updateStatusText();
+      } catch (_) {
+        gbFeed.innerHTML = '<div class="gb-empty">留言服务器连接超时，请稍后再试 (56K 拨号中...)</div>';
+        if (gbCount) gbCount.textContent = '离线';
+      }
+    }
+
+    // Lazy-load Cloudflare Turnstile script only when needed
+    function ensureTurnstileScript() {
+      if (window.turnstile) return Promise.resolve(window.turnstile);
+      if (tsScriptPromise) return tsScriptPromise;
+      tsScriptPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.defer = true;
+        s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile init failed')));
+        s.onerror = () => reject(new Error('无法加载 Cloudflare Turnstile 验证组件'));
+        document.head.appendChild(s);
+      });
+      return tsScriptPromise;
+    }
+
+    function clearTurnstile() {
+      if (window.turnstile && tsWidgetId !== null) {
+        try { window.turnstile.remove(tsWidgetId); } catch (_) {}
+      }
+      tsWidgetId = null;
+      verifyToken = '';
+      if (gbTurnstileMount) gbTurnstileMount.innerHTML = '';
+    }
+
+    async function mountVerifyWidget() {
+      clearTurnstile();
+      if (isLocalPreview || !cfg.turnstileSiteKey) {
+        gbVerifyTip.textContent = '当前为本地预览模式（尚未接入 Cloudflare），点击下方按钮模拟通过人机验证：';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gb-sim-check';
+        btn.textContent = '☐ 点此通过模拟人机验证';
+        btn.addEventListener('click', () => {
+          verifyToken = 'local-preview-ok';
+          btn.classList.add('passed');
+          btn.textContent = '☑ 验证已通过，可点击「确认发送」';
+          gbModalErr.textContent = '';
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        });
+        gbTurnstileMount.appendChild(btn);
+        return;
+      }
+      gbVerifyTip.textContent = '请完成下方 Cloudflare Turnstile 验证，通过后留言立即上墙（每人每天最多 ' + cfg.dailyLimit + ' 条）：';
+      gbTurnstileMount.innerHTML = '<span style="font-size:12px;color:var(--text-2)">正在加载人机验证...</span>';
+      try {
+        const ts = await ensureTurnstileScript();
+        gbTurnstileMount.innerHTML = '';
+        const mode = root.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
+        tsWidgetId = ts.render(gbTurnstileMount, {
+          sitekey: cfg.turnstileSiteKey,
+          theme: mode,
+          callback: (token) => {
+            verifyToken = token;
+            gbModalErr.textContent = '';
+          },
+          'expired-callback': () => {
+            verifyToken = '';
+            gbModalErr.textContent = '验证已过期，请重新勾选。';
+          },
+          'error-callback': () => {
+            verifyToken = '';
+            gbModalErr.textContent = '验证加载失败，请检查网络后重试。';
+          }
+        });
+      } catch (err) {
+        gbTurnstileMount.innerHTML = '';
+        gbModalErr.textContent = err && err.message ? err.message : '验证组件加载失败';
+      }
+    }
+
+    function openGbModal(mode, payload) {
+      modalMode = mode;
+      pendingPayload = payload || null;
+      gbModalErr.textContent = '';
+      cancelScrollAnim();
+
+      if (mode === 'admin') {
+        gbModalTitle.textContent = '站长通道 — 管理口令';
+        gbPreview.style.display = 'none';
+        gbVerifyBox.style.display = 'none';
+        gbAdminPanel.classList.add('show');
+        gbAdminKeyInput.value = getAdminKey();
+        gbConfirmBtn.textContent = getAdminKey() ? '保存 / 清空退出' : '解锁站长模式';
+        gbModal.classList.add('open');
+        setTimeout(() => gbAdminKeyInput.focus(), 30);
+      } else {
+        gbModalTitle.textContent = '安全验证 — 访客留言室';
+        gbPreview.style.display = '';
+        gbVerifyBox.style.display = '';
+        gbPrevNick.textContent = payload.nick;
+        gbPrevMsg.textContent = payload.content;
+        const savedAdmin = getAdminKey();
+        gbAdminPanel.classList.toggle('show', Boolean(savedAdmin));
+        gbAdminKeyInput.value = savedAdmin;
+        gbConfirmBtn.textContent = '确认发送 >>';
+        gbModal.classList.add('open');
+        mountVerifyWidget();
+      }
+      updateStatusText();
+    }
+
+    closeGbModal = function () {
+      if (!gbModal.classList.contains('open')) return;
+      gbModal.classList.remove('open');
+      clearTurnstile();
+      pendingPayload = null;
+      submitting = false;
+      gbConfirmBtn.disabled = false;
+      updateStatusText();
+    };
+
+    gbCloseTop.addEventListener('click', closeGbModal);
+    gbCancelBtn.addEventListener('click', closeGbModal);
+    gbModal.addEventListener('click', (e) => { if (e.target === gbModal) closeGbModal(); });
+
+    if (gbAdminToggle) {
+      gbAdminToggle.addEventListener('click', () => openGbModal('admin'));
+    }
+
+    // Hidden trigger: double-click guestbook titlebar (or 3 quick taps on mobile) to open admin passphrase modal
+    if (gbTitlebar) {
+      gbTitlebar.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button')) return;
+        openGbModal('admin');
+      });
+      let tapCount = 0;
+      let tapResetTimer = null;
+      gbTitlebar.addEventListener('touchend', (e) => {
+        if (e.target.closest('button')) return;
+        tapCount += 1;
+        if (tapResetTimer) clearTimeout(tapResetTimer);
+        if (tapCount >= 3) {
+          tapCount = 0;
+          openGbModal('admin');
+        } else {
+          tapResetTimer = setTimeout(() => { tapCount = 0; }, 550);
+        }
+      }, { passive: true });
+    }
+
+    // Inline form submit -> open verification modal
+    gbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nick = (gbNick.value || '').trim().slice(0, 16);
+      const content = (gbMsg.value || '').trim();
+      if (!nick) {
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (typeof showToast === 'function') showToast('先填个昵称再发送吧 ^^');
+        gbNick.focus();
+        return;
+      }
+      if (!content) {
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (typeof showToast === 'function') showToast('先写点什么再发送吧 ^^');
+        gbMsg.focus();
+        return;
+      }
+      if (content.length > cfg.maxLen) {
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (typeof showToast === 'function') showToast('留言不能超过 ' + cfg.maxLen + ' 字哦');
+        return;
+      }
+      openGbModal('post', { nick, content });
+    });
+
+    // Confirm button inside modal
+    gbConfirmBtn.addEventListener('click', async () => {
+      if (submitting) return;
+      if (modalMode === 'admin') {
+        const key = (gbAdminKeyInput.value || '').trim();
+        setAdminKey(key);
+        if (typeof showToast === 'function') {
+          showToast(key ? '已启用站长通道（发帖自动带 [站长] 标识并开启删帖）' : '已退出站长通道');
+        }
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        closeGbModal();
+        return;
+      }
+      if (!pendingPayload) return;
+      if (!verifyToken) {
+        gbModalErr.textContent = '请先完成上方人机验证再发送。';
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        return;
+      }
+
+      const adminKey = (gbAdminKeyInput.value || '').trim();
+      submitting = true;
+      gbConfirmBtn.disabled = true;
+      gbConfirmBtn.textContent = '发送中...';
+      gbModalErr.textContent = '';
+
+      if (isLocalPreview) {
+        // Local preview mode: enforce daily 3-message limit unless admin key provided
+        const today = getTodayCst();
+        let rateObj = { day: today, count: 0 };
+        try {
+          const r = JSON.parse(localStorage.getItem(LOCAL_RATE_KEY) || '{}');
+          if (r.day === today) rateObj = r;
+        } catch (_) {}
+
+        if (!adminKey && rateObj.count >= cfg.dailyLimit) {
+          submitting = false;
+          gbConfirmBtn.disabled = false;
+          gbConfirmBtn.textContent = '确认发送 >>';
+          gbModalErr.textContent = '今天已经留满 ' + cfg.dailyLimit + ' 条啦，明天再来串门吧 ^^';
+          if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+          return;
+        }
+
+        const newItem = {
+          id: 'local-' + Date.now(),
+          nick: pendingPayload.nick,
+          is_host: adminKey ? 1 : 0,
+          created_at: nowCstFull(),
+          content: pendingPayload.content
+        };
+        messages.unshift(newItem);
+        try {
+          localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(messages.slice(0, 60)));
+          if (!adminKey) {
+            localStorage.setItem(LOCAL_RATE_KEY, JSON.stringify({ day: today, count: rateObj.count + 1 }));
+          }
+        } catch (_) {}
+        renderMessages();
+        gbFeed.scrollTop = 0;
+        gbNick.value = '';
+        gbMsg.value = '';
+        updateCharCount();
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        if (typeof showToast === 'function') showToast('留言已上墙！（本地预览模式）');
+        closeGbModal();
+        return;
+      }
+
+      try {
+        const res = await fetch(apiBase + '/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nick: pendingPayload.nick,
+            content: pendingPayload.content,
+            page: 'home',
+            turnstileToken: verifyToken,
+            adminKey: adminKey || undefined
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || ('发送失败 (HTTP ' + res.status + ')'));
+        }
+        if (data.message) {
+          messages.unshift(data.message);
+          renderMessages();
+          gbFeed.scrollTop = 0;
+        } else {
+          await loadMessages();
+          gbFeed.scrollTop = 0;
+        }
+        gbNick.value = '';
+        gbMsg.value = '';
+        updateCharCount();
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        if (typeof showToast === 'function') showToast('留言成功，已立刻上墙！');
+        closeGbModal();
+      } catch (err) {
+        submitting = false;
+        gbConfirmBtn.disabled = false;
+        gbConfirmBtn.textContent = '确认发送 >>';
+        gbModalErr.textContent = err && err.message ? err.message : '发送失败，请稍后重试';
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (window.turnstile && tsWidgetId !== null) {
+          try { window.turnstile.reset(tsWidgetId); } catch (_) {}
+          verifyToken = '';
+        }
+      }
+    });
+
+    // Admin delete delegation
+    gbFeed.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.gb-del-btn[data-del-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-del-id');
+      const key = getAdminKey();
+      if (!id || !key) return;
+      if (!window.confirm('确认删除这条留言吗？')) return;
+
+      if (isLocalPreview) {
+        messages = messages.filter((m) => String(m.id) !== String(id));
+        try { localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(messages)); } catch (_) {}
+        renderMessages();
+        if (window.Win98SFX && window.Win98SFX.recycle) window.Win98SFX.recycle();
+        if (typeof showToast === 'function') showToast('已删除该条留言（本地预览）');
+        return;
+      }
+
+      try {
+        const res = await fetch(apiBase + '/api/messages/' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: { 'X-Admin-Key': key }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ('删除失败 (HTTP ' + res.status + ')'));
+        messages = messages.filter((m) => String(m.id) !== String(id));
+        renderMessages();
+        if (window.Win98SFX && window.Win98SFX.recycle) window.Win98SFX.recycle();
+        if (typeof showToast === 'function') showToast('已从服务器删除该条留言');
+      } catch (err) {
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (typeof showToast === 'function') showToast(err && err.message ? err.message : '删除失败，请检查站长口令');
+      }
+    });
+
+    syncAdminUi();
+    loadMessages();
+    startStepTicker();
+  })();
+
+  // ============================================================
+  // Tray Clock Popup (TIMEDATE.cpl, Reuses Win98 Stepped Zoom Bar)
+  // ============================================================
+  const tbClockBtn = document.getElementById('tbClock');
+  const clockPopEl = document.getElementById('w98ClockPop');
+  const clockPopClose = document.getElementById('clkPopClose');
+  const clockPopBar = clockPopEl ? clockPopEl.querySelector('.w98-sw-bar') : null;
+
+  function openClockPop() {
+    if (!clockPopEl || clockPopEl.classList.contains('open')) return;
+    if (typeof closeStartMenu === 'function') closeStartMenu();
+    if (typeof hideCtx === 'function') hideCtx();
+    if (tbClockBtn) tbClockBtn.classList.add('active');
+    if (window.Win98SFX && window.Win98SFX.restore) window.Win98SFX.restore();
+    const fromRect = tbClockBtn ? tbClockBtn.getBoundingClientRect() : null;
+    clockPopEl.style.visibility = 'hidden';
+    clockPopEl.classList.add('open');
+    const toRect = (clockPopBar || clockPopEl).getBoundingClientRect();
+    clockPopEl.classList.remove('open');
+    clockPopEl.style.visibility = '';
+    animateWin98Bar(fromRect, toRect, () => {
+      clockPopEl.classList.add('open');
+    });
+  }
+
+  function closeClockPop(silent) {
+    if (!clockPopEl || !clockPopEl.classList.contains('open')) return;
+    const fromRect = (clockPopBar || clockPopEl).getBoundingClientRect();
+    const toRect = tbClockBtn ? tbClockBtn.getBoundingClientRect() : null;
+    if (tbClockBtn) tbClockBtn.classList.remove('active');
+    clockPopEl.classList.remove('open');
+    if (!silent && window.Win98SFX && window.Win98SFX.minimize) window.Win98SFX.minimize();
+    animateWin98Bar(fromRect, toRect);
+  }
+
+  if (tbClockBtn && clockPopEl) {
+    tbClockBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (clockPopEl.classList.contains('open')) closeClockPop();
+      else openClockPop();
+    });
+    if (clockPopClose) {
+      clockPopClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeClockPop();
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!clockPopEl.classList.contains('open')) return;
+      if (clockPopEl.contains(e.target) || tbClockBtn.contains(e.target)) return;
+      closeClockPop(true);
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (ssEl && ssEl.classList.contains('open')) {
       if (Date.now() - ssOpenAt < 220) return;
@@ -1955,6 +2630,6 @@
       return;
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
-    if (e.key === 'Escape') { closeStartMenu(); hideCtx(); close(); closeSearch(); closeAddLink(); closeWelcome(); closeWinver(); closeQ(); closeReboot(); closeNotepad(); closeRecycle(); closeDos(); }
+    if (e.key === 'Escape') { closeStartMenu(); closeClockPop(true); hideCtx(); close(); closeSearch(); closeAddLink(); closeGbModal(); closeWelcome(); closeWinver(); closeQ(); closeReboot(); closeNotepad(); closeRecycle(); closeDos(); }
   });
 })();

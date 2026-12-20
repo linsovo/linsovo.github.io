@@ -57,7 +57,7 @@ social:
 # Image Settings
 # --------------------------------------
 
-favicon: /img/favicon.png?v=2.2.0
+favicon: /img/favicon.png?v=2.3.0
 
 avatar:
   img: /img/mayadajie-2005.png
@@ -1099,8 +1099,8 @@ inject:
       .ly-flink-d{font-size:11.5px;opacity:.65;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       </style>
     - <link rel="stylesheet" href="/fonts/chill-bitmap/result.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/chill-bitmap/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/win98-subpages.css?v=2.2.0">
-    - <link rel="stylesheet" href="/css/wmp64.css?v=2.2.0">
+    - <link rel="stylesheet" href="/css/win98-subpages.css?v=2.3.0">
+    - <link rel="stylesheet" href="/css/wmp64.css?v=2.3.0">
     - |
       <script>
       (function () {
@@ -1139,9 +1139,9 @@ inject:
       </script>
   bottom:
     # - <script src="xxxx"></script>
-    - <script src="/js/win98-sfx.js?v=2.2.0"></script>
-    - <script src="/js/wmp64.js?v=2.2.0"></script>
-    - <script src="/js/qq05-aside.js?v=2.2.0"></script>
+    - <script src="/js/win98-sfx.js?v=2.3.0"></script>
+    - <script src="/js/wmp64.js?v=2.3.0"></script>
+    - <script src="/js/qq05-aside.js?v=2.3.0"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

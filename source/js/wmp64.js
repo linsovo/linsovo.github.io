@@ -99,15 +99,15 @@
   var ICON_LIST_OPEN = '<svg width="9" height="8" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="2" y="3" width="5" height="1"/><rect x="1" y="4" width="7" height="1"/><rect x="0" y="5" width="9" height="1"/></svg>';
   var ICON_MIN = '<svg width="10" height="8" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="6" height="2"/></svg>';
   var ICON_RESTORE = '<svg width="10" height="8" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="3" width="6" height="2"/><rect x="4" y="1" width="2" height="6"/></svg>';
-  var ICON_VOL_ON = '<img src="/img/win98/loudspeaker_rays-1.png?v=2.2.0" alt="音量">';
-  var ICON_VOL_OFF = '<img src="/img/win98/loudspeaker_muted-1.png?v=2.2.0" alt="静音">';
+  var ICON_VOL_ON = '<img src="/img/win98/loudspeaker_rays-1.png?v=2.3.0" alt="音量">';
+  var ICON_VOL_OFF = '<img src="/img/win98/loudspeaker_muted-1.png?v=2.3.0" alt="静音">';
 
   var box = document.createElement('aside');
   box.className = 'wmp-box';
   box.setAttribute('aria-label', 'Windows Media Player 6.4');
   box.innerHTML =
     '<div class="wmp-bar">' +
-      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.2.0" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
+      '<span class="wmp-bar-l"><img src="/img/win98/wmp64-icon.png?v=2.3.0" alt=""><span class="wmp-bar-t">Windows Media Player 6.4</span></span>' +
       '<span class="wmp-bar-r">' +
         '<button class="wmp-bar-btn" id="wmpListBtn" type="button" data-sfx="custom" title="展开/收起歌单 (' + PLAYLIST.length + ' 首)" aria-label="展开或收起歌单">' + ICON_LIST + '</button>' +
         '<button class="wmp-min-btn" id="wmpMinBtn" type="button" data-sfx="custom" title="折叠/展开" aria-label="折叠或展开播放器">' + ICON_MIN + '</button>' +
@@ -122,7 +122,7 @@
             '<span class="wmp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           '</div>' +
         '</div>' +
-        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD"></div>' +
+        '<div class="wmp-cover" id="wmpCover" title="专辑封面"><img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.3.0" alt="CD"></div>' +
       '</div>' +
       '<div class="wmp-seek" id="wmpSeek" title="点击跳转进度"><div class="wmp-seek-fill" id="wmpFill"></div></div>' +
       '<div class="wmp-ctrls">' +
@@ -238,7 +238,7 @@
 
   function renderMosaicCover(coverUrl) {
     if (!coverUrl) {
-      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD">';
+      coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.3.0" alt="CD">';
       return;
     }
     // Pre-rendered local 48x48 covers: render directly to reuse browser disk cache across pages
@@ -249,7 +249,7 @@
       directImg.width = 48;
       directImg.height = 48;
       directImg.onerror = function () {
-        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.2.0" alt="CD">';
+        coverEl.innerHTML = '<img class="wmp-cover-fallback" src="/img/win98/cd_audio_cd_a-4.png?v=2.3.0" alt="CD">';
       };
       coverEl.innerHTML = '';
       coverEl.appendChild(directImg);
