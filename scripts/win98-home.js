@@ -320,6 +320,8 @@ ${postArticlesHtml}
               <span>访客留言室</span>
             </span>
             <div class="w98-sw-actions">
+              <button class="w98-sw-link gb-step-btn" id="gbPrevBtn" type="button" title="上一条留言" aria-label="上一条留言">▲</button>
+              <button class="w98-sw-link gb-step-btn" id="gbNextBtn" type="button" title="下一条留言" aria-label="下一条留言">▼</button>
               <button class="w98-sw-link" id="gbPauseBtn" type="button" title="暂停 / 恢复自动切换">⏸ 暂停</button>
               <span class="w98-sw-meta" id="gbCount">加载中...</span>
             </div>

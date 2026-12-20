@@ -2078,8 +2078,11 @@ body.has-wallpaper .w98-dicon.selected span {
 .gb-feed {
   height: 224px;
   overflow-y: auto;
-  overscroll-behavior: contain;
   position: relative;
+}
+.gb-step-btn {
+  padding: 2px 5px !important;
+  font-size: 10px !important;
 }
 .gb-feed::-webkit-scrollbar { width: 15px; }
 .gb-feed::-webkit-scrollbar-track {
@@ -2343,6 +2346,12 @@ body.has-wallpaper .w98-dicon.selected span {
 [data-skin="colorful"][data-mode="light"] .gb-turnstile-mount { background: #ffffff; border-color: #808080; }
 [data-skin="colorful"][data-mode="light"] .gb-modal-msg { color: #b91c1c; }
 
+@media (pointer: coarse), (max-width: 640px) {
+  .gb-feed {
+    overflow-y: hidden;
+    touch-action: pan-y;
+  }
+}
 @media (max-width: 640px) {
   .gb-feed { height: 204px; }
   .gb-form { flex-wrap: wrap; }

@@ -1944,6 +1944,8 @@
     const gbChar = document.getElementById('gbChar');
     const gbCount = document.getElementById('gbCount');
     const gbStatusTxt = document.getElementById('gbStatusTxt');
+    const gbPrevBtn = document.getElementById('gbPrevBtn');
+    const gbNextBtn = document.getElementById('gbNextBtn');
     const gbPauseBtn = document.getElementById('gbPauseBtn');
     const gbTitlebar = document.getElementById('gbTitlebar');
     const gbLimitMeta = document.getElementById('gbLimitMeta');
@@ -2111,7 +2113,7 @@
       }
     }
 
-    function smoothScrollTo(targetTop, durationMs) {
+    function smoothScrollTo(targetTop, durationMs, force) {
       cancelScrollAnim();
       const startTop = gbFeed.scrollTop;
       const delta = targetTop - startTop;
@@ -2121,7 +2123,7 @@
       }
       const startTime = performance.now();
       function frame(now) {
-        if (manualPaused || hoverPaused || inputPaused || gbModal.classList.contains('open')) {
+        if (!force && (manualPaused || hoverPaused || inputPaused || gbModal.classList.contains('open'))) {
           animRaf = 0;
           return;
         }
@@ -2138,28 +2140,47 @@
       animRaf = requestAnimationFrame(frame);
     }
 
+    function stepByDirection(dir, force) {
+      const maxScroll = gbFeed.scrollHeight - gbFeed.clientHeight;
+      if (maxScroll <= 6) return;
+      const curTop = gbFeed.scrollTop;
+      const items = gbFeed.querySelectorAll('.gb-item');
+      if (dir > 0) {
+        if (curTop >= maxScroll - 6) {
+          smoothScrollTo(0, force ? 420 : 720, force);
+          return;
+        }
+        let nextTop = null;
+        for (let i = 0; i < items.length; i++) {
+          const top = items[i].offsetTop;
+          if (top > curTop + 6) {
+            nextTop = Math.min(top, maxScroll);
+            break;
+          }
+        }
+        smoothScrollTo(nextTop !== null ? nextTop : 0, force ? 360 : 680, force);
+      } else {
+        if (curTop <= 6) {
+          smoothScrollTo(maxScroll, 420, force);
+          return;
+        }
+        let prevTop = 0;
+        for (let i = items.length - 1; i >= 0; i--) {
+          const top = items[i].offsetTop;
+          if (top < curTop - 6) {
+            prevTop = top;
+            break;
+          }
+        }
+        smoothScrollTo(prevTop, 360, force);
+      }
+    }
+
     function stepNextItem() {
       if (manualPaused || hoverPaused || inputPaused || gbModal.classList.contains('open')) return;
       if (prefersReducedMotion()) return;
       if (Date.now() < wheelCooldownUntil) return;
-      const maxScroll = gbFeed.scrollHeight - gbFeed.clientHeight;
-      if (maxScroll <= 6) return;
-
-      const curTop = gbFeed.scrollTop;
-      if (curTop >= maxScroll - 6) {
-        smoothScrollTo(0, 720);
-        return;
-      }
-      const items = gbFeed.querySelectorAll('.gb-item');
-      let nextTop = null;
-      for (let i = 0; i < items.length; i++) {
-        const top = items[i].offsetTop;
-        if (top > curTop + 6) {
-          nextTop = Math.min(top, maxScroll);
-          break;
-        }
-      }
-      smoothScrollTo(nextTop !== null ? nextTop : 0, 680);
+      stepByDirection(1, false);
     }
 
     function startStepTicker() {
@@ -2175,7 +2196,7 @@
         updateStatusText();
       }, { passive: true });
     });
-    ['mouseleave', 'touchend'].forEach((ev) => {
+    ['mouseleave', 'touchend', 'touchcancel'].forEach((ev) => {
       gbFeed.addEventListener(ev, () => {
         hoverPaused = false;
         updateStatusText();
@@ -2199,6 +2220,18 @@
       });
     });
 
+    if (gbPrevBtn) {
+      gbPrevBtn.addEventListener('click', () => {
+        wheelCooldownUntil = Date.now() + 6500;
+        stepByDirection(-1, true);
+      });
+    }
+    if (gbNextBtn) {
+      gbNextBtn.addEventListener('click', () => {
+        wheelCooldownUntil = Date.now() + 6500;
+        stepByDirection(1, true);
+      });
+    }
     if (gbPauseBtn) {
       gbPauseBtn.addEventListener('click', () => {
         manualPaused = !manualPaused;
