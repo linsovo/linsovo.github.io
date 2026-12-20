@@ -332,7 +332,8 @@ ${postArticlesHtml}
             </div>
           </div>
           <form class="gb-form" id="gbForm" autocomplete="off">
-            <input class="gb-input gb-nick" id="gbNick" type="text" maxlength="16" placeholder="昵称" aria-label="你的昵称">
+            <input class="gb-hp" id="gbHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="gb-input gb-nick" id="gbNick" type="text" maxlength="16" placeholder="昵称(选填)" aria-label="你的昵称（选填）">
             <div class="gb-msg-wrap">
               <input class="gb-input gb-msg" id="gbMsg" type="text" maxlength="100" placeholder="留句话吧（限 100 字）" aria-label="留言内容">
               <span class="gb-char" id="gbChar">0/100</span>

@@ -1941,6 +1941,8 @@
     const gbForm = document.getElementById('gbForm');
     const gbNick = document.getElementById('gbNick');
     const gbMsg = document.getElementById('gbMsg');
+    const gbHp = document.getElementById('gbHp');
+    const gbSendBtn = document.getElementById('gbSendBtn');
     const gbChar = document.getElementById('gbChar');
     const gbCount = document.getElementById('gbCount');
     const gbStatusTxt = document.getElementById('gbStatusTxt');
@@ -2090,9 +2092,11 @@
       }
       gbFeed.innerHTML = messages.map((m) => {
         const host = Boolean(m.is_host);
+        const pinned = Boolean(m.is_pinned);
         return (
-          '<article class="gb-item" data-id="' + escHtml(m.id) + '">' +
+          '<article class="gb-item' + (pinned ? ' is-pinned' : '') + '" data-id="' + escHtml(m.id) + '">' +
             '<div class="gb-item-hd">' +
+              (pinned ? '<span class="gb-pin-tag">置顶</span>' : '') +
               '<span class="gb-nick-name' + (host ? ' is-host' : '') + '">' + escHtml(m.nick) + '</span>' +
               (host ? '<span class="gb-host-tag">站长</span>' : '') +
               '<span class="gb-time">' + escHtml(formatShortTime(m.created_at)) + '</span>' +
@@ -2409,17 +2413,13 @@
       }, { passive: true });
     }
 
-    // Inline form submit -> open verification modal
-    gbForm.addEventListener('submit', (e) => {
+    // Inline form submit -> direct instant post (no Turnstile modal friction)
+    gbForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nick = (gbNick.value || '').trim().slice(0, 16);
+      if (submitting) return;
+      const nick = (gbNick.value || '').trim().slice(0, 16) || '匿名网友';
       const content = (gbMsg.value || '').trim();
-      if (!nick) {
-        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
-        if (typeof showToast === 'function') showToast('先填个昵称再发送吧 ^^');
-        gbNick.focus();
-        return;
-      }
+      const website = gbHp ? (gbHp.value || '').trim() : '';
       if (!content) {
         if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
         if (typeof showToast === 'function') showToast('先写点什么再发送吧 ^^');
@@ -2431,7 +2431,90 @@
         if (typeof showToast === 'function') showToast('留言不能超过 ' + cfg.maxLen + ' 字哦');
         return;
       }
-      openGbModal('post', { nick, content });
+
+      const adminKey = getAdminKey();
+      submitting = true;
+      if (gbSendBtn) { gbSendBtn.disabled = true; gbSendBtn.textContent = '发送中'; }
+
+      if (isLocalPreview) {
+        const today = getTodayCst();
+        let rateObj = { day: today, count: 0 };
+        try {
+          const r = JSON.parse(localStorage.getItem(LOCAL_RATE_KEY) || '{}');
+          if (r.day === today) rateObj = r;
+        } catch (_) {}
+        if (!adminKey && rateObj.count >= cfg.dailyLimit) {
+          submitting = false;
+          if (gbSendBtn) { gbSendBtn.disabled = false; gbSendBtn.textContent = '发送'; }
+          if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+          if (typeof showToast === 'function') showToast('今天已经留满 ' + cfg.dailyLimit + ' 条啦，明天再来串门吧 ^^');
+          return;
+        }
+        const newItem = {
+          id: 'local-' + Date.now(),
+          nick,
+          is_host: adminKey ? 1 : 0,
+          is_pinned: 0,
+          created_at: nowCstFull(),
+          content
+        };
+        let insertAt = 0;
+        while (insertAt < messages.length && messages[insertAt].is_pinned) insertAt++;
+        messages.splice(insertAt, 0, newItem);
+        try {
+          localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(messages.slice(0, 60)));
+          if (!adminKey) localStorage.setItem(LOCAL_RATE_KEY, JSON.stringify({ day: today, count: rateObj.count + 1 }));
+        } catch (_) {}
+        renderMessages();
+        gbFeed.scrollTop = 0;
+        gbNick.value = '';
+        gbMsg.value = '';
+        updateCharCount();
+        submitting = false;
+        if (gbSendBtn) { gbSendBtn.disabled = false; gbSendBtn.textContent = '发送'; }
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        if (typeof showToast === 'function') showToast('留言已上墙！（本地预览模式）');
+        return;
+      }
+
+      try {
+        const res = await fetch(apiBase + '/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nick,
+            content,
+            page: 'home',
+            website,
+            adminKey: adminKey || undefined
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || ('发送失败 (HTTP ' + res.status + ')'));
+        }
+        if (data.message) {
+          let insertAt = 0;
+          while (insertAt < messages.length && messages[insertAt].is_pinned) insertAt++;
+          messages.splice(insertAt, 0, data.message);
+          renderMessages();
+          gbFeed.scrollTop = 0;
+        } else {
+          await loadMessages();
+          gbFeed.scrollTop = 0;
+        }
+        gbNick.value = '';
+        gbMsg.value = '';
+        updateCharCount();
+        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+        if (typeof showToast === 'function') showToast('留言成功，已立刻上墙！');
+      } catch (err) {
+        if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+        if (typeof showToast === 'function') showToast(err && err.message ? err.message : '发送失败，请稍后重试');
+      } finally {
+        submitting = false;
+        if (gbSendBtn) { gbSendBtn.disabled = false; gbSendBtn.textContent = '发送'; }
+      }
     });
 
     // Confirm button inside modal
@@ -2520,7 +2603,9 @@
           throw new Error(data.error || ('发送失败 (HTTP ' + res.status + ')'));
         }
         if (data.message) {
-          messages.unshift(data.message);
+          let insertAt = 0;
+          while (insertAt < messages.length && messages[insertAt].is_pinned) insertAt++;
+          messages.splice(insertAt, 0, data.message);
           renderMessages();
           gbFeed.scrollTop = 0;
         } else {

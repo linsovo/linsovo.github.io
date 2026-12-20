@@ -2133,6 +2133,19 @@ body.has-wallpaper .w98-dicon.selected span {
   color: #ffffff;
   -webkit-font-smoothing: none;
 }
+.gb-pin-tag {
+  flex: none;
+  padding: 0 4px;
+  font-family: var(--font-win98);
+  font-size: 11px;
+  line-height: 1.35;
+  background: #c2410c;
+  color: #ffffff;
+  -webkit-font-smoothing: none;
+}
+.gb-item.is-pinned {
+  background: rgba(121, 189, 196, 0.06);
+}
 .gb-time {
   margin-left: auto;
   flex: none;
@@ -2167,6 +2180,15 @@ body.has-wallpaper .w98-dicon.selected span {
   align-items: center;
   gap: 5px;
   padding: 0 6px 6px;
+  position: relative;
+}
+.gb-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 .gb-input {
   height: 27px;
@@ -2335,6 +2357,8 @@ body.has-wallpaper .w98-dicon.selected span {
 [data-skin="colorful"][data-mode="light"] .gb-nick-name { color: #0000a8; }
 [data-skin="colorful"][data-mode="light"] .gb-nick-name.is-host { color: #006644; }
 [data-skin="colorful"][data-mode="light"] .gb-host-tag { background: #006644; color: #ffffff; }
+[data-skin="colorful"][data-mode="light"] .gb-pin-tag { background: #b45309; color: #ffffff; }
+[data-skin="colorful"][data-mode="light"] .gb-item.is-pinned { background: #fffbeb; }
 [data-skin="colorful"][data-mode="light"] .gb-time { color: #666666; }
 [data-skin="colorful"][data-mode="light"] .gb-del-btn { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
 [data-skin="colorful"][data-mode="light"] .gb-del-btn:hover { background: #dc2626; color: #ffffff; }
