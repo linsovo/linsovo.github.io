@@ -2391,6 +2391,14 @@
     if (gbAdminToggle) {
       gbAdminToggle.addEventListener('click', () => openGbModal('admin'));
     }
+    if (gbAdminKeyInput) {
+      gbAdminKeyInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && modalMode === 'admin') {
+          e.preventDefault();
+          gbConfirmBtn.click();
+        }
+      });
+    }
 
     // Hidden trigger: double-click guestbook titlebar (or 3 quick taps on mobile) to open admin passphrase modal
     if (gbTitlebar) {
@@ -2522,12 +2530,57 @@
       if (submitting) return;
       if (modalMode === 'admin') {
         const key = (gbAdminKeyInput.value || '').trim();
-        setAdminKey(key);
-        if (typeof showToast === 'function') {
-          showToast(key ? '已启用站长通道（发帖自动带 [站长] 标识并开启删帖）' : '已退出站长通道');
+        if (!key) {
+          if (getAdminKey()) {
+            setAdminKey('');
+            if (typeof showToast === 'function') showToast('已退出站长通道');
+            if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+            closeGbModal();
+          } else {
+            gbModalErr.textContent = '请输入站长口令。';
+            if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+            gbAdminKeyInput.focus();
+          }
+          return;
         }
-        if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
-        closeGbModal();
+        if (isLocalPreview) {
+          setAdminKey(key);
+          if (typeof showToast === 'function') {
+            showToast('已启用站长通道（本地预览模式）');
+          }
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          closeGbModal();
+          return;
+        }
+        submitting = true;
+        gbConfirmBtn.disabled = true;
+        gbConfirmBtn.textContent = '验证中...';
+        gbModalErr.textContent = '';
+        try {
+          const res = await fetch(apiBase + '/api/admin/verify', {
+            method: 'POST',
+            headers: { 'X-Admin-Key': key }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.error || ('口令验证失败 (HTTP ' + res.status + ')'));
+          }
+          setAdminKey(key);
+          if (typeof showToast === 'function') {
+            showToast('口令验证通过，已启用站长通道（发帖自动带 [站长] 标识并开启删帖）');
+          }
+          if (window.Win98SFX && window.Win98SFX.ding) window.Win98SFX.ding();
+          closeGbModal();
+        } catch (err) {
+          gbModalErr.textContent = err && err.message ? err.message : '口令验证失败，请重试';
+          if (window.Win98SFX && window.Win98SFX.error) window.Win98SFX.error();
+          gbAdminKeyInput.focus();
+          gbAdminKeyInput.select();
+        } finally {
+          submitting = false;
+          gbConfirmBtn.disabled = false;
+          gbConfirmBtn.textContent = getAdminKey() ? '保存 / 清空退出' : '解锁站长模式';
+        }
         return;
       }
       if (!pendingPayload) return;
@@ -2655,7 +2708,10 @@
           headers: { 'X-Admin-Key': key }
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || ('删除失败 (HTTP ' + res.status + ')'));
+        if (!res.ok) {
+          if (res.status === 403) setAdminKey('');
+          throw new Error(data.error || ('删除失败 (HTTP ' + res.status + ')'));
+        }
         messages = messages.filter((m) => String(m.id) !== String(id));
         renderMessages();
         if (window.Win98SFX && window.Win98SFX.recycle) window.Win98SFX.recycle();
