@@ -1,0 +1,289 @@
+/* ============================================================
+   Windows Media Player 6.4 Mini Floating Player (Win98 SE Style)
+   Supports Dark/Light Mode + Cross-Page Session Resume
+   ============================================================ */
+.wmp-box {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 950;
+  width: 276px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px outset #ffffff;
+  background: #c0c0c0;
+  color: #000000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  font-family: 'ChillBitmap16', 'SimSun', '宋体', monospace;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  user-select: none;
+}
+[data-mode="dark"] .wmp-box,
+[data-theme="dark"] .wmp-box {
+  background: #2b2b2b;
+  border-color: #666666;
+  color: #eaeaea;
+}
+.wmp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.wmp-bar-l { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.wmp-bar-l img { width: 16px; height: 16px; object-fit: contain; image-rendering: auto; flex: none; }
+.wmp-bar-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wmp-bar-r { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.wmp-bar-btn,
+.wmp-min-btn {
+  width: 16px; height: 14px; padding: 0; border: none;
+  background: #c0c0c0; color: #000; font-size: 10px; line-height: 1; font-weight: 700;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-hand, var(--w98-cur-hand, pointer)); flex: none;
+}
+.wmp-bar-btn svg,
+.wmp-min-btn svg { width: auto; height: 8px; fill: currentColor; display: block; flex: none; pointer-events: none; }
+.wmp-bar-btn:active,
+.wmp-bar-btn.active,
+.wmp-min-btn:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
+.wmp-bar-btn.active { background: #dfdfdf; color: #000080; }
+
+.wmp-body { padding: 7px 8px 8px; }
+.wmp-box.collapsed { width: 230px; }
+.wmp-box.collapsed .wmp-body { display: none; }
+
+/* Docked Inside Homepage MDI Workspace (Not Floating Over Corner) */
+.wmp-box.wmp-docked {
+  position: static;
+  width: 100%;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.wmp-box.wmp-docked.collapsed { width: 100%; }
+
+/* Classic Black LCD Screen + Right Pixel Mosaic Album Cover */
+.wmp-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  gap: 7px;
+  align-items: stretch;
+}
+.wmp-lcd {
+  background: #050a06;
+  border: 2px inset #808080;
+  padding: 6px 8px;
+  color: #4ade80;
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.wmp-cover {
+  width: 48px;
+  height: 48px;
+  box-sizing: content-box;
+  border: 2px inset #808080;
+  background: #050a06;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+}
+.wmp-cover canvas,
+.wmp-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+.wmp-cover img.wmp-cover-fallback {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.wmp-track {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #86efac; font-weight: 700;
+}
+.wmp-lcd-row {
+  margin-top: 4px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: #4ade80;
+}
+.wmp-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.wmp-eq i { display: block; width: 3px; height: 3px; background: #22c55e; }
+.wmp-box.playing .wmp-eq i:nth-child(1) { animation: wmpEq .45s infinite alternate; }
+.wmp-box.playing .wmp-eq i:nth-child(2) { animation: wmpEq .32s .12s infinite alternate; }
+.wmp-box.playing .wmp-eq i:nth-child(3) { animation: wmpEq .52s .2s infinite alternate; }
+.wmp-box.playing .wmp-eq i:nth-child(4) { animation: wmpEq .38s .06s infinite alternate; }
+@keyframes wmpEq { from { height: 2px; } to { height: 10px; } }
+
+/* Seek Bar */
+.wmp-seek {
+  margin-top: 7px; height: 10px; border: 2px inset #808080; background: #141414;
+  position: relative; cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+}
+[data-mode="light"] .wmp-seek,
+[data-theme="light"] .wmp-seek { background: #ffffff; }
+.wmp-seek-fill {
+  height: 100%; width: 0%; background: #1084d0; pointer-events: none;
+}
+
+/* Classic Win98 3D Transport Buttons + Volume Slider */
+.wmp-ctrls {
+  margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.wmp-btns { display: inline-flex; gap: 3px; flex: none; }
+.wmp-vol-wrap {
+  display: inline-flex; align-items: center; gap: 4px; flex: 1; min-width: 0; justify-content: flex-end;
+}
+.wmp-vol-slider {
+  -webkit-appearance: none; appearance: none;
+  flex: 1 1 56px; min-width: 36px; max-width: 72px; width: auto; height: 8px; padding: 0; margin: 0;
+  background: #141414; border: 2px inset #808080; outline: none; cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+}
+[data-mode="light"] .wmp-vol-slider,
+[data-theme="light"] .wmp-vol-slider { background: #ffffff; }
+.wmp-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 10px; height: 16px; background: #d4d0c8; cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+[data-mode="dark"] .wmp-vol-slider::-webkit-slider-thumb,
+[data-theme="dark"] .wmp-vol-slider::-webkit-slider-thumb {
+  background: #4a4a4a;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #777, inset -2px -2px #222;
+}
+.wmp-vol-slider::-moz-range-thumb {
+  width: 10px; height: 16px; border: none; border-radius: 0; background: #d4d0c8; cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+[data-mode="dark"] .wmp-vol-slider::-moz-range-thumb,
+[data-theme="dark"] .wmp-vol-slider::-moz-range-thumb {
+  background: #4a4a4a;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #777, inset -2px -2px #222;
+}
+.wmp-vol-pct { font-size: 10px; min-width: 28px; flex: none; text-align: right; opacity: 0.8; }
+.wmp-btn {
+  width: 26px; height: 22px; padding: 0; border: none; line-height: 1;
+  box-sizing: border-box; flex: none;
+  background: #d4d0c8; color: #000000; font-family: inherit; font-size: 11px; font-weight: 700;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+}
+.wmp-btn svg {
+  width: 10px; height: 10px; fill: currentColor; display: block; flex: none; pointer-events: none;
+}
+.wmp-btn img {
+  width: 16px; height: 16px; image-rendering: pixelated; display: block; flex: none; pointer-events: none;
+}
+[data-mode="dark"] .wmp-btn,
+[data-theme="dark"] .wmp-btn {
+  background: #3a3a3a; color: #eaeaea;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d;
+}
+.wmp-btn:hover { background: #000080 !important; color: #ffffff !important; }
+.wmp-btn:active,
+.wmp-btn.active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
+.wmp-btn.active { background: #e4e1d8; }
+[data-mode="dark"] .wmp-btn.active,
+[data-theme="dark"] .wmp-btn.active { background: #262626; box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #666; }
+.wmp-note {
+  margin-top: 5px; font-size: 10.5px; color: #555; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+[data-mode="dark"] .wmp-note,
+[data-theme="dark"] .wmp-note { color: #9a9a9a; }
+
+/* Collapsible Win98 Track Playlist Drawer */
+.wmp-playlist {
+  display: none;
+  margin-top: 6px;
+  max-height: 126px;
+  overflow-y: auto;
+  border: 2px inset #808080;
+  background: #ffffff;
+  padding: 2px;
+}
+.wmp-playlist.open { display: block; }
+.wmp-playlist::-webkit-scrollbar { width: 14px; }
+.wmp-playlist::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(#dfdfdf 0% 25%, #ffffff 0% 50%) 50% / 2px 2px;
+}
+[data-mode="dark"] .wmp-playlist::-webkit-scrollbar-track,
+[data-theme="dark"] .wmp-playlist::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(#303030 0% 25%, #242424 0% 50%) 50% / 2px 2px;
+}
+.wmp-playlist::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+[data-mode="dark"] .wmp-playlist::-webkit-scrollbar-thumb,
+[data-theme="dark"] .wmp-playlist::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #666, inset -2px -2px #1f1f1f, inset 2px 2px #4d4d4d;
+}
+.wmp-box.collapsed .wmp-playlist { display: none; }
+[data-mode="dark"] .wmp-playlist,
+[data-theme="dark"] .wmp-playlist {
+  background: #0a0f0b;
+  border-color: #4d4d4d;
+}
+.wmp-pl-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 5px;
+  border: none;
+  background: transparent;
+  color: #111111;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: var(--cur-hand, var(--w98-cur-hand, pointer));
+}
+[data-mode="dark"] .wmp-pl-item,
+[data-theme="dark"] .wmp-pl-item { color: #86efac; }
+.wmp-pl-item:hover {
+  background: #000080;
+  color: #ffffff;
+}
+.wmp-pl-item.active {
+  background: #000080;
+  color: #ffffff;
+  font-weight: 700;
+}
+.wmp-pl-num {
+  width: 16px;
+  flex: none;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.wmp-pl-txt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .wmp-box { right: 8px; bottom: 8px; width: min(264px, calc(100vw - 16px)); }
+  .wmp-box.wmp-docked { width: 100%; }
+  .wmp-ctrls { gap: 4px; }
+  .wmp-btn { width: 24px; height: 22px; }
+}
