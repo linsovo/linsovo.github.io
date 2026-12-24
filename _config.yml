@@ -113,7 +113,7 @@ search:
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repo: https://github.com/linsovo/linsovo.github.io.git
+  repo: https://github.com/linsovo/linso-archive-98.git
   branch: main
   # 注意：hexo-deployer-git 的 now() 用 Luxon 格式化（不是 Moment），
   # 必须写 yyyy-MM-dd；写成 YYYY-MM-DD 会得到 "YYYY-11-2026年11月22日" 这种乱码。
